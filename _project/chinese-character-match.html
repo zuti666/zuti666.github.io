@@ -1,0 +1,34 @@
+---
+layout: profile
+title: Ziyu · Chinese Character Match · Liying Wang
+description: A multilingual Chinese-character learning app connecting pictures, teaching forms, and modern characters through matching games.
+project_id: chinese-character-match
+section: projects
+---
+{% assign project = site.data.projects | where: 'id', page.project_id | first %}
+<article class="project-page project-detail profile-shell" aria-labelledby="project-detail-title">
+  <a class="project-back" href="{{ '/project/' | relative_url }}">All projects</a>
+  <header class="project-detail-heading">
+    <div>
+      <p class="section-kicker">{{ project.type }}</p>
+      <h1 id="project-detail-title"><span lang="zh">{{ project.chinese_name }}</span> / Ziyu</h1>
+      <p class="project-subtitle">Chinese Character Match</p>
+      <p class="project-lead">{{ project.summary }}</p>
+      <div class="research-links">
+        <a href="{{ project.demo }}" target="_blank" rel="noopener noreferrer">Try the app</a>
+        <a href="{{ project.repository }}" target="_blank" rel="noopener noreferrer">Release repository</a>
+      </div>
+    </div>
+    <img class="project-detail-icon" src="{{ project.image | relative_url }}" width="512" height="512" alt="{{ project.image_alt | escape }}" decoding="async">
+  </header>
+  <section class="project-features" aria-labelledby="project-features-title">
+    <h2 id="project-features-title">A visual way to explore Chinese characters</h2>
+    <div class="project-feature-grid">
+      {% for feature in project.features %}<div><h3>{{ feature.title }}</h3><p>{{ feature.description }}</p></div>{% endfor %}
+    </div>
+  </section>
+  <div class="project-context">
+    <p>Practice records are saved in the current browser. Offline use becomes available after the initial online cache is complete; browser storage can be cleared by the user or device.</p>
+    <p>The linked GitHub repository contains the published website and release assets. See the app for its learning materials, sources, and review notes.</p>
+  </div>
+</article>

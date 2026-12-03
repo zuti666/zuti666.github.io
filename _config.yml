@@ -77,6 +77,10 @@ navs:
     label: Research
 
   -
+    href: /project/
+    label: Projects
+
+  -
     href: /blog/
     label: Notes
 

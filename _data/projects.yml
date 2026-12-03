@@ -1,0 +1,27 @@
+- id: chinese-character-match
+  name: Ziyu · Chinese Character Match
+  chinese_name: 字遇
+  type: Interactive learning app
+  summary: >-
+    A multilingual Chinese character learning game connecting pictures,
+    teaching forms, and modern characters. Explore simplified and traditional
+    scripts, pinyin and stories, a character atlas, favorites, and local progress
+    through a responsive web app with PWA support.
+  image: /assets/images/projects/ziyu-icon.png
+  image_alt: Ziyu app icon
+  demo: https://zuti666.github.io/ChineseCharacterMatch-web/?lang=en
+  repository: https://github.com/zuti666/ChineseCharacterMatch-web
+  url: /project/chinese-character-match/
+  tags:
+    - Language learning
+    - English · Español · 中文
+    - Web · PWA
+  features:
+    - title: Connect pictures, forms, and meaning
+      description: Practice with three-card or four-card matching rounds, simplified and traditional characters, pinyin, and stories.
+    - title: Explore and return
+      description: Browse the character atlas, save favorites, and revisit progress and practice records in the current browser.
+    - title: Learn across languages and devices
+      description: Use English, Spanish, or Chinese explanations with layouts designed for touch navigation. Supporting browsers can add the app to the home screen.
+    - title: Keep practicing offline
+      description: After the app reports that it is ready offline, matching, the atlas, and guest records can work without a connection.

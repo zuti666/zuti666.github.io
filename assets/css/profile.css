@@ -597,6 +597,168 @@
   border-top: 1px solid var(--line);
 }
 
+.profile-page .projects-section {
+  margin-top: 24px;
+  padding-top: 46px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 32px;
+}
+
+.profile-page .project-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 300px;
+  padding: 32px 24px;
+  border: 1px solid #d6e5dc;
+  border-radius: 12px;
+  color: #244f43;
+  background: #edf5f0;
+  text-align: center;
+  text-decoration: none;
+}
+
+.profile-page .project-identity img {
+  display: block;
+  width: 112px;
+  height: 112px;
+  margin-bottom: 18px;
+  border-radius: 24px;
+}
+
+.profile-page .project-wordmark {
+  margin-bottom: 4px;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.profile-page .project-identity > span:last-child {
+  font-size: 15px;
+}
+
+.profile-page .project-type {
+  margin-bottom: 12px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.profile-page .all-projects-link,
+.profile-page .project-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.profile-page .project-page {
+  padding-top: 48px;
+  padding-bottom: 76px;
+}
+
+.profile-page .project-page-heading {
+  margin-bottom: 10px;
+}
+
+.profile-page .project-page-heading h1,
+.profile-page .project-detail-heading h1 {
+  margin-bottom: 20px;
+  font-size: clamp(42px, 5vw, 62px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.05em;
+}
+
+.profile-page .project-page-heading > p:last-child,
+.profile-page .project-lead {
+  max-width: 720px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.profile-page .project-archive {
+  margin-top: 42px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.profile-page .project-archive h2,
+.profile-page .project-features h2 {
+  margin-bottom: 25px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+}
+
+.profile-page .project-archive ul {
+  padding-left: 22px;
+}
+
+.profile-page .project-archive li {
+  padding-block: 6px;
+}
+
+.profile-page .project-detail-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  align-items: start;
+  gap: 64px;
+  margin-top: 30px;
+  padding-bottom: 42px;
+}
+
+.profile-page .project-subtitle {
+  margin-bottom: 22px;
+  color: var(--muted);
+  font-size: 25px;
+  letter-spacing: -0.02em;
+}
+
+.profile-page .project-detail-icon {
+  display: block;
+  width: 180px;
+  height: 180px;
+  margin-top: 10px;
+  border-radius: 32px;
+}
+
+.profile-page .project-features {
+  padding-top: 38px;
+  border-top: 1px solid var(--line);
+}
+
+.profile-page .project-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 48px;
+}
+
+.profile-page .project-feature-grid h3 {
+  margin-bottom: 12px;
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.profile-page .project-feature-grid p,
+.profile-page .project-context {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.profile-page .project-context {
+  max-width: 850px;
+  margin-top: 32px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
 .profile-page .notes-intro {
   max-width: 670px;
   margin-bottom: 30px;
@@ -802,6 +964,38 @@
 }
 
 @media (max-width: 640px) {
+  .profile-page .projects-section {
+    padding-top: 32px;
+  }
+
+  .profile-page .project-identity {
+    min-height: 260px;
+    padding: 26px 20px;
+  }
+
+  .profile-page .project-page {
+    padding-top: 30px;
+    padding-bottom: 48px;
+  }
+
+  .profile-page .project-detail-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .profile-page .project-detail-icon {
+    grid-row: 1;
+    width: 96px;
+    height: 96px;
+    border-radius: 20px;
+  }
+
+  .profile-page .project-feature-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
   .profile-page .profile-cover {
     margin-top: 4px;
     margin-bottom: 44px;
