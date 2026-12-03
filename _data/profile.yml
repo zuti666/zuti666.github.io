@@ -6,6 +6,8 @@ whatsapp: https://wa.me/34645962515
 email: liying@cvc.uab.cat
 personal_email: li.ying.wang@outlook.com
 github: https://github.com/zuti666
+portrait: /assets/images/profile/portrait.jpg
+cover: /assets/images/profile/cover.jpg
 summary: >-
   I study how models can learn new tasks while retaining earlier knowledge.
   My research connects continual learning, parameter-efficient adaptation,

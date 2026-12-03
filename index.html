@@ -4,7 +4,15 @@ title: Liying Wang · Continual Learning & Efficient Adaptation
 description: Liying Wang is a PhD researcher at CVC and UAB, working on continual learning, parameter-efficient adaptation, and retrieval embedding compatibility.
 ---
 {% assign profile = site.data.profile %}
-<section class="hero profile-shell" aria-labelledby="profile-name">
+<div class="profile-cover profile-shell">
+  <div class="profile-cover-frame">
+    <img class="profile-cover-photo" src="{{ profile.cover | relative_url }}" width="4080" height="3060" alt="" fetchpriority="high" decoding="async">
+  </div>
+  <div class="profile-avatar">
+    <img src="{{ profile.portrait | relative_url }}" width="1280" height="1337" alt="Liying Wang" decoding="async">
+  </div>
+</div>
+<section class="hero hero--with-cover profile-shell" aria-labelledby="profile-name">
   <div class="hero-copy">
     <p class="eyebrow">Continual learning & efficient adaptation</p>
     <h1 id="profile-name">{{ profile.name }}</h1>

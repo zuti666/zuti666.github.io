@@ -190,6 +190,55 @@
   padding-bottom: 88px;
 }
 
+.profile-page .profile-cover {
+  position: relative;
+  margin-top: 8px;
+  margin-bottom: 64px;
+}
+
+.profile-page .profile-cover-frame {
+  height: 240px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--blue-wash);
+}
+
+.profile-page .profile-cover-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 65%;
+}
+
+.profile-page .profile-avatar {
+  position: absolute;
+  bottom: -64px;
+  left: 28px;
+  width: 184px;
+  height: 184px;
+  overflow: hidden;
+  border: 7px solid var(--paper);
+  border-radius: 50%;
+  background: var(--soft);
+  box-shadow: 0 3px 14px rgb(23 36 59 / 9%);
+}
+
+.profile-page .profile-avatar img {
+  position: absolute;
+  top: -7%;
+  left: -4%;
+  display: block;
+  width: 140%;
+  max-width: none;
+  height: 140%;
+  object-fit: cover;
+}
+
+.profile-page .hero.hero--with-cover {
+  padding-top: 28px;
+}
+
 .profile-page .eyebrow,
 .profile-page .section-kicker {
   margin: 0 0 20px;
@@ -753,6 +802,28 @@
 }
 
 @media (max-width: 640px) {
+  .profile-page .profile-cover {
+    margin-top: 4px;
+    margin-bottom: 44px;
+  }
+
+  .profile-page .profile-cover-frame {
+    height: 150px;
+    border-radius: 10px;
+  }
+
+  .profile-page .profile-cover-photo {
+    object-position: 50% 72%;
+  }
+
+  .profile-page .profile-avatar {
+    bottom: -44px;
+    left: 20px;
+    width: 132px;
+    height: 132px;
+    border-width: 5px;
+  }
+
   .profile-page .profile-shell {
     width: calc(100% - 40px);
   }
@@ -911,6 +982,7 @@
   }
 
   .profile-page .skip-link,
+  .profile-page .profile-cover,
   .profile-page .profile-nav,
   .profile-page .notes-section,
   .profile-page .profile-footer {
