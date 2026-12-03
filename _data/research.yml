@@ -15,8 +15,12 @@
     - CV + NLP
   paper: https://arxiv.org/abs/2610.37145
   note: CV and NLP experiments are being consolidated for the code release.
-  illustration: profile-fisher.svg
-  caption: Shaping new learning. Retaining earlier knowledge.
+  image: /assets/images/research/fs-ewc.png
+  image_width: 2400
+  image_height: 1055
+  image_alt: "FS-EWC paper figure comparing task performance around EWC and Fisher-shaped solutions, with finetuning, EWC, and FS-EWC update trajectories."
+  image_credit: Wang et al. · FS-EWC
+  caption: Fisher shaping and knowledge retention.
 - id: qdc
   class: retrieval
   short_title: Query Drift Compensation
@@ -34,5 +38,9 @@
   paper: https://proceedings.mlr.press/v330/goswami26a.html
   code: https://github.com/dipamgoswami/QDC
   note: Published in PMLR 330 (2026).
-  illustration: profile-retrieval.svg
-  caption: Updated queries. The same document index.
+  image: /assets/images/research/qdc.png
+  image_width: 1637
+  image_height: 479
+  image_alt: "QDC paper figure showing query drift estimation between successive models and compensation when searching an existing document index."
+  image_credit: Goswami et al. · QDC, Figure 2 · CC BY 4.0
+  caption: Query drift estimation and compensation.

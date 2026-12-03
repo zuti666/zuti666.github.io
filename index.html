@@ -28,7 +28,12 @@ description: Liying Wang is a PhD researcher at CVC and UAB, working on continua
   <div class="section-heading"><p class="section-kicker">Selected work</p><h2 id="research-title">Research</h2><p>Learning new tasks while keeping earlier knowledge and existing systems useful.</p></div>
   {% for work in site.data.research %}
   <article class="research-card research-card--{{ work.class }}" id="{{ work.id }}" aria-labelledby="{{ work.id }}-title">
-    <div class="research-visual">{% include {{ work.illustration }} %}<p class="visual-caption">{{ work.caption }}</p></div>
+    <figure class="research-visual research-visual--paper">
+      <a class="research-figure-link" href="{{ work.image | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="View the {{ work.short_title | escape }} paper figure at full size">
+        <img src="{{ work.image | relative_url }}" width="{{ work.image_width }}" height="{{ work.image_height }}" alt="{{ work.image_alt | escape }}" loading="lazy" decoding="async">
+      </a>
+      <figcaption class="visual-caption">{{ work.caption }} <a href="{{ work.image | relative_url }}" target="_blank" rel="noopener noreferrer">View full size</a><span class="figure-credit"><a href="{{ work.paper }}" target="_blank" rel="noopener noreferrer">{{ work.image_credit }}</a></span></figcaption>
+    </figure>
     <div class="research-content">
       <div class="research-meta"><span>{{ work.role }}</span><span>{{ work.venue }}</span></div>
       <h3 class="research-title" id="{{ work.id }}-title"><a href="{{ work.paper }}" target="_blank" rel="noopener noreferrer">{{ work.short_title }}</a></h3>

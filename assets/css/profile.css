@@ -419,6 +419,30 @@
   object-fit: contain;
 }
 
+.profile-page .research-visual.research-visual--paper {
+  min-height: 0;
+  margin: 0;
+  background: #fff;
+}
+
+.profile-page .research-figure-link {
+  padding: 14px;
+  cursor: zoom-in;
+}
+
+.profile-page .research-figure-link:focus-visible {
+  outline-offset: -4px;
+}
+
+.profile-page .figure-credit {
+  display: block;
+  margin-top: 5px;
+}
+
+.profile-page .figure-credit a {
+  color: inherit;
+}
+
 .profile-page .visual-caption {
   margin: 0;
   padding: 13px 20px;
