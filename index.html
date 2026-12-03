@@ -1,218 +1,51 @@
 ---
-layout: default
-class: home
-comments: false
+layout: profile
+title: Liying Wang · Continual Learning & Efficient Adaptation
+description: Liying Wang is a PhD researcher at CVC and UAB, working on continual learning, parameter-efficient adaptation, and retrieval embedding compatibility.
 ---
-
-<style>
-.home .banner,
-.home .site-header,
-.home .banner .collection-head,
-.home .banner .collection-head a,
-.home .site-header h1 a,
-.home .site-header .site-header-nav-item:hover {
-    color: {{ site.index.banner.color | default: '#fff' }};
-}
-
-.home .site-header .site-header-nav-item {
-    color: {{ site.index.banner.nav-color | default: 'rgba(255, 255, 255, .5)' }};
-}
-
-.home .banner,
-.home .site-header {
-    background-color: {{ site.index.banner.background-color | default: '#4183c4'}};
-}
-
-{% if site.index.banner.background-image %}
-.home .banner {
-    background-image: url("{{ site.index.banner.background-image }}");
-    background-repeat: {{ site.index.banner.background-repeat | default: 'no-repeat' }};
-    background-size: {{ site.index.banner.background-size | default: 'cover' }};
-}
-{% endif %}
-
-.home .banner .collection-head {
-    background: 0 0;
-    box-shadow: none;
-    -webkit-box-shadow: none
-}
-
-.home .site-header {
-    border-bottom: none
-}
-
-@media (max-width:50em) {
-  .home .collapsed .icon-bar {
-    background-color: white;
-  }
-
-  .home .collection-head .collection-header {
-    font-size: 1.25em;
-  }
-}
-</style>
-
-{% assign assets_base_url = site.url %}
-{% if site.cdn.jsdelivr.enabled %}
-{% assign assets_base_url = "https://fastly.jsdelivr.net/gh/" | append: site.repository | append: '@master' %}
-{% endif %}
-<section class="banner">
-    <div class="collection-head">
-      <div class="container">
-        <div class="columns">
-          <div class="column two-thirds">
-            <div class="collection-title">
-              <h1 class="collection-header" id="sub-title"><span>{{ site.subtitle }}</span></h1>
-              <div class="collection-info">
-                <span class="meta-info mobile-hidden">
-                  <span class="octicon octicon-location"></span>
-                  {{ site.location }}
-                </span>
-                {% if site.organization %}
-                <span class="meta-info">
-                  <span class="octicon octicon-organization"></span>
-                  <a href="{{ site.organization_url }}" target="_blank">{{ site.organization }}</a>
-                </span>
-                {% endif %}
-                <span class="meta-info">
-                  <span class="octicon octicon-mark-github"></span>
-                  <a href="https://github.com/{{ site.github_username }}" target="_blank">{{ site.github_username }}</a>
-                </span>
-              </div>
-            </div>
-          </div>
-          <div class="column one-third mobile-hidden">
-            <div class="collection-title">
-              {% include sidebar-qrcode.html %}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+{% assign profile = site.data.profile %}
+<section class="hero profile-shell" aria-labelledby="profile-name">
+  <div class="hero-copy">
+    <p class="eyebrow">Continual learning & efficient adaptation</p>
+    <h1 id="profile-name">{{ profile.name }}</h1>
+    <p class="hero-role">{{ profile.role }} · CVC / UAB</p>
+    <p class="hero-summary">{{ profile.summary }}</p>
+    <p class="hero-summary">I’m based at the <a href="https://www.cvc.uab.es/" target="_blank" rel="noopener noreferrer">Computer Vision Center</a> and <a href="https://www.uab.cat/" target="_blank" rel="noopener noreferrer">Universitat Autònoma de Barcelona</a>, working across vision and language models.</p>
+    <div class="research-topics" aria-label="Research interests">{% for topic in profile.topics %}<span>{{ topic }}</span>{% endfor %}</div>
+    <div class="hero-links"><a href="#research">Explore my research</a><a href="{{ '/blog/' | relative_url }}">Read my notes</a></div>
+  </div>
+  <aside class="education-panel" id="education" aria-labelledby="education-title">
+    <p class="section-kicker">Background</p>
+    <h2 id="education-title">Education</h2>
+    <ol class="education-list">
+      {% for item in profile.education %}
+      <li><span class="education-date">{{ item.date }}</span><span class="education-school">{% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.school }}</a>{% else %}{{ item.school }}{% endif %}</span><p class="education-degree">{{ item.degree }}</p></li>
+      {% endfor %}
+    </ol>
+  </aside>
 </section>
-<!-- /.banner -->
-<section class="container content">
-    <div class="columns">
-        <div class="column two-thirds" >
-            <ol class="repo-list">
-              {% for post in site.posts %}
-              {% if paginator.page == 1 %}
-              {% if post.topmost == true %}
-              <li class="repo-list-item">
-                <h3 class="repo-list-name">
-                  <a href="{{ site.url }}{{ post.url }}"><span class="top-most-flag">[置顶]</span>{{ post.title }}</a>
-                </h3>
-                <p class="repo-list-description">
-                {{  post.excerpt | default: "No description available." | strip_html | strip | truncate: 150 }}
-                </p>
-                <p class="repo-list-meta">
-                <span class="meta-info">
-                  <span class="octicon octicon-calendar"></span> {{ post.date | date: "%Y/%m/%d" }}
-                </span>
-                {% for cat in post.categories %}
-                <span class="meta-info">
-                  <span class="octicon octicon-file-directory"></span>
-                  <a href="{{ site.url }}/categories/#{{ cat }}" title="{{ cat }}">{{ cat }}</a>
-                </span>
-                {% endfor %}
-                </p>
-              </li>
-              {% endif %}
-              {% endif %}
-              {% endfor %}
-
-              {% for post in paginator.posts %}
-              {% if post.topmost != true %}
-              <li class="repo-list-item">
-                <h3 class="repo-list-name">
-                  <a href="{{ site.url }}{{ post.url }}">{{ post.title }}</a>
-                </h3>
-                <p class="repo-list-description">
-                {{ post.excerpt | strip_html | strip | truncate: 100 }}
-                </p>
-                <p class="repo-list-meta">
-                <span class="meta-info">
-                  <span class="octicon octicon-calendar"></span> {{ post.date | date: "%Y/%m/%d" }}
-                </span>
-                {% for cat in post.categories %}
-                <span class="meta-info">
-                  <span class="octicon octicon-file-directory"></span>
-                  <a href="{{ site.url }}/categories/#{{ cat }}" title="{{ cat }}">{{ cat }}</a>
-                </span>
-                {% endfor %}
-                </p>
-              </li>
-              {% endif %}
-              {% endfor %}
-            </ol>
-        </div>
-        <div class="column one-third">
-            {% include sidebar-search.html %}
-            {% include sidebar-categories-cloud.html %}
-            {% include sidebar-ad.html %}
-            {% include sidebar-popular-repo.html %}
-        </div>
+<section class="research-section profile-shell" id="research" aria-labelledby="research-title">
+  <div class="section-heading"><p class="section-kicker">Selected work</p><h2 id="research-title">Research</h2><p>Learning new tasks while keeping earlier knowledge and existing systems useful.</p></div>
+  {% for work in site.data.research %}
+  <article class="research-card research-card--{{ work.class }}" id="{{ work.id }}" aria-labelledby="{{ work.id }}-title">
+    <div class="research-visual">{% include {{ work.illustration }} %}<p class="visual-caption">{{ work.caption }}</p></div>
+    <div class="research-content">
+      <div class="research-meta"><span>{{ work.role }}</span><span>{{ work.venue }}</span></div>
+      <h3 class="research-title" id="{{ work.id }}-title"><a href="{{ work.paper }}" target="_blank" rel="noopener noreferrer">{{ work.short_title }}</a></h3>
+      <p class="research-subtitle">{{ work.subtitle }}</p>
+      <p class="research-description">{{ work.description }}</p>
+      <div class="research-tags">{% for tag in work.tags %}<span>{{ tag }}</span>{% endfor %}</div>
+      <div class="research-links"><a href="{{ work.paper }}" target="_blank" rel="noopener noreferrer">Read paper</a>{% if work.code %}<a href="{{ work.code }}" target="_blank" rel="noopener noreferrer">Code</a>{% endif %}</div>
+      <p class="research-note">{{ work.note }}</p>
     </div>
-    <div class="pagination text-align">
-      <div class="btn-group">
-        {% if paginator.previous_page %}
-          {% if paginator.previous_page == 1 %}
-              <a href="{{ site.url }}/" class="btn btn-outline">&laquo;</a>
-          {% else %}
-              <a href="{{ site.url }}/page{{paginator.previous_page}}"  class="btn btn-outline">&laquo;</a>
-          {% endif %}
-        {% else %}
-            <button disabled="disabled" href="javascript:;" class="btn btn-outline">&laquo;</button>
-        {% endif %}
-
-        {% if paginator.page == 1 %}
-            <a href="javascript:;" class="active btn btn-outline">1</a>
-        {% else %}
-            <a href="{{ site.url }}/"  class="btn btn-outline">1</a>
-        {% endif %}
-
-        {% assign aroundSize = 2 %}
-        {% assign midStartPage = paginator.page | minus: aroundSize %}
-        {% if 2 > midStartPage %}
-            {% assign midStartPage = 2 %}
-        {% endif %}
-        {% assign midEndPage = paginator.page | plus: aroundSize %}
-        {% if midEndPage >= paginator.total_pages %}
-            {% assign midEndPage = paginator.total_pages | minus:1 %}
-        {% endif %}
-        {% assign tmpPage = aroundSize | plus: 2 %}
-        {% if paginator.page > tmpPage %}
-          <button disabled="disabled" href="javascript:;" class="btn btn-outline">...</button>
-        {% endif %}
-
-        {% for count in (midStartPage..midEndPage) %}
-          {% if count == paginator.page %}
-            <a href="jaavascript:;" class="active btn btn-outline">{{count}}</a>
-          {% else %}
-            <a href="{{ site.url }}/page{{count}}"  class="btn btn-outline">{{count}}</a>
-          {% endif %}
-        {% endfor %}
-
-        {% assign tmpPage = paginator.page | plus: aroundSize | plus: 1 %}
-        {% if paginator.total_pages > tmpPage %}
-          <button disabled="disabled" href="javascript:;" class="btn btn-outline">...</button>
-        {% endif %}
-
-        {% if paginator.total_pages > 1 %}
-          {% if paginator.page == paginator.total_pages %}
-              <a href="jaavascript:;" class="active btn btn-outline">{{paginator.total_pages}}</a>
-          {% else %}
-              <a href="{{ site.url }}/page{{paginator.total_pages}}"  class="btn btn-outline">{{paginator.total_pages}}</a>
-          {% endif %}
-        {% endif %}
-
-        {% if paginator.next_page %}
-            <a href="{{ site.url }}/page{{paginator.next_page}}"  class="btn btn-outline">&raquo;</a>
-        {% else %}
-            <button disabled="disabled" href="javascript:;" class="btn btn-outline">&raquo;</button>
-        {% endif %}
-        </div>
-    </div>
-    <!-- /pagination -->
+  </article>
+  {% endfor %}
 </section>
-<!-- /section.content -->
+<section class="notes-section profile-shell" aria-labelledby="notes-title">
+  <div class="notes-intro"><p class="section-kicker">Thinking in public</p><h2 id="notes-title">Notes & explorations</h2><p>Chinese-language reading notes, mathematical intuition, and experiments behind my research.</p></div>
+  <div class="note-links">
+    <a href="{{ '/categories/#Continual Learning' | relative_url }}"><span class="note-topic">Continual learning</span><strong>Learning without forgetting</strong><span>Research questions, methods, and paper notes.</span></a>
+    <a href="{{ '/2025/09/12/理解二阶曲率1-数据-模型与求导/' | relative_url }}"><span class="note-topic">Optimization</span><strong>Curvature, Fisher & LoRA</strong><span>A mathematical route into model adaptation.</span></a>
+    <a href="{{ '/categories/#IR' | relative_url }}"><span class="note-topic">Retrieval</span><strong>Embeddings that evolve</strong><span>Retrieval, compatibility, and evaluation.</span></a>
+  </div>
+</section>

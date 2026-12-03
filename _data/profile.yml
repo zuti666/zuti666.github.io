@@ -1,0 +1,27 @@
+name: Liying Wang
+role: PhD researcher
+institution: Computer Vision Center · UAB
+linkedin: https://www.linkedin.com/in/liying-wang-075026454/
+whatsapp: https://wa.me/34645962515
+email: liying@cvc.uab.cat
+personal_email: li.ying.wang@outlook.com
+github: https://github.com/zuti666
+summary: >-
+  I study how models can learn new tasks while retaining earlier knowledge.
+  My research connects continual learning, parameter-efficient adaptation,
+  and retrieval systems that remain compatible as their models evolve.
+topics:
+  - Continual learning
+  - LoRA & efficient adaptation
+  - Retrieval compatibility
+education:
+  - date: Present
+    school: Universitat Autònoma de Barcelona
+    degree: PhD research · Computer Vision Center
+    url: https://www.uab.cat/
+  - date: 2021–2024
+    school: Northwestern Polytechnical University
+    degree: MSc · Electronic Information
+  - date: 2017–2021
+    school: Nanjing Tech University
+    degree: BSc · Information and Computational Science

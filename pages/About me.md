@@ -12,19 +12,28 @@ permalink: /about me/
 
 # Liying Wang
 
+PhD researcher at the **Computer Vision Center (CVC)** and **Universitat Autònoma de Barcelona (UAB)**.
+
+I study how models can learn new tasks while retaining earlier knowledge. My work focuses on continual learning, parameter-efficient adaptation, and retrieval embedding compatibility across vision and language models.
+
+[LinkedIn](https://www.linkedin.com/in/liying-wang-075026454/) · [WhatsApp](https://wa.me/34645962515) · [Academic email](mailto:liying@cvc.uab.cat) · [Personal email](mailto:li.ying.wang@outlook.com)
 
 
 ## Research Interests
 
--  Operations Research,  Game Theory
--   Multi-agent systems
-- Reinforcement Learning,  AI-Based Methods
--  AI-enabled robots,  Autopilot
-- Generative Adversarial Networks (GAN)
--  Counterfactual Regret Minimization (CFR)
--  Countinual Learning
+- Continual learning and knowledge retention
+- Parameter-efficient adaptation and LoRA optimization
+- Retrieval embedding compatibility
+- Earlier work: multi-agent systems, reinforcement learning, and game theory
 
 ## Publications
+
+### Selected recent research
+
+- **Liying Wang**, Simone Magistri, Joost van de Weijer. [Beyond Parameter Protection: Fisher-Shaped EWC for Replay-Free Continual Learning](https://arxiv.org/abs/2610.37145). **arXiv preprint, 2026.** CV and NLP experiments are being consolidated for the code release.
+- Dipam Goswami, **Liying Wang**, Bartłomiej Twardowski, Joost van de Weijer. [Query Drift Compensation: Enabling Compatibility in Continual Learning of Retrieval Embedding Models](https://proceedings.mlr.press/v330/goswami26a.html). **CoLLAs 2025**, PMLR 330 (2026). [Code](https://github.com/dipamgoswami/QDC).
+
+### Earlier publications and research records
 
 ### Paper
 
@@ -62,6 +71,11 @@ permalink: /about me/
 
 
 ## Education
+
+### Universitat Autònoma de Barcelona / Computer Vision Center
+
+- **PhD research**, present
+- Continual learning and parameter-efficient adaptation
 
 ### Northwestern Polytechnical University (Xi'an, CHINA)
 
@@ -102,4 +116,5 @@ permalink: /about me/
 ## Contact
 
 - Email: li.ying.wang@outlook.com
-- phone: (+86) 187-616-06609
+- Academic email: [liying@cvc.uab.cat](mailto:liying@cvc.uab.cat)
+- WhatsApp: [+34 645 962 515](https://wa.me/34645962515)

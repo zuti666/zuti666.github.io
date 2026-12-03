@@ -1,0 +1,38 @@
+- id: fs-ewc
+  class: fisher
+  short_title: FS-EWC
+  title: Beyond Parameter Protection
+  subtitle: Fisher-Shaped EWC for Replay-Free Continual Learning
+  role: First author
+  venue: arXiv preprint · 2026
+  description: >-
+    How can a model learn new tasks without storing old training data?
+    FS-EWC combines Fisher-guided solution shaping with consolidation
+    to study knowledge retention across vision and language models.
+  tags:
+    - Continual learning
+    - LoRA
+    - CV + NLP
+  paper: https://arxiv.org/abs/2610.37145
+  note: CV and NLP experiments are being consolidated for the code release.
+  illustration: profile-fisher.svg
+  caption: Shaping new learning. Retaining earlier knowledge.
+- id: qdc
+  class: retrieval
+  short_title: Query Drift Compensation
+  title: Keeping retrieval compatible
+  subtitle: "Query Drift Compensation: Enabling Compatibility in Continual Learning of Retrieval Embedding Models"
+  role: Co-author
+  venue: CoLLAs 2025
+  description: >-
+    Updating a retrieval model can make new queries incompatible with an existing
+    document index. QDC uses embedding distillation and query drift compensation
+    to preserve compatibility with previously indexed document embeddings.
+  tags:
+    - Dense retrieval
+    - Embedding compatibility
+  paper: https://proceedings.mlr.press/v330/goswami26a.html
+  code: https://github.com/dipamgoswami/QDC
+  note: Published in PMLR 330 (2026).
+  illustration: profile-retrieval.svg
+  caption: Updated queries. The same document index.

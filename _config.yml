@@ -4,9 +4,11 @@
 baseurl:
 url: https://zuti666.github.io
 date_format: "ordinal"
-title: 英飞
-subtitle: "the more hardworking, the luckier"
-description: "Zuti's personal page"
+title: Liying Wang
+blog_title: 英飞
+blog_subtitle: "Notes on learning, research, and everything in between"
+subtitle: "Continual learning · Efficient adaptation · Compatible retrieval"
+description: "Liying Wang · PhD researcher at CVC / UAB. Continual learning, parameter-efficient adaptation, and retrieval compatibility."
 timezone: Europe/Madrid
 encoding: "utf-8"
 # 页面左下角显示的年份
@@ -30,7 +32,7 @@ components:
         start_date: 2020-05-03
     # My Popular Repositories
     side_bar_repo:
-        enabled: true
+        enabled: false
         limit: 5
     # 文章字数统计
     word_count:
@@ -55,12 +57,12 @@ compress_html:
 # ---------------- #
 #      Author      #
 # ---------------- #
-author: zuti666
-organization:
-organization_url:
+author: Liying Wang
+organization: Computer Vision Center · UAB
+organization_url: https://www.cvc.uab.es/
 github_username:  zuti666
-location: China
-email:
+location: Barcelona, Spain
+email: liying@cvc.uab.cat
 
 # ---------------- #
 #    Navigation    #
@@ -68,16 +70,15 @@ email:
 navs:
   -
     href: /
-    label: Homepage
+    label: Home
 
   -
-    href: /categories/
-    label: Blogs
+    href: /#research
+    label: Research
 
   -
-    href: /project/
-    label: Project
-    mobile-hidden: true
+    href: /blog/
+    label: Notes
 
   -
     href: /wiki/
@@ -126,6 +127,7 @@ kramdown:
 #highlight_theme: base16.monokai
 
 paginate: 10
+paginate_path: /blog/page:num/
 lsi: false
 quiet: false
 excerpt_separator: "\n\n\n\n"

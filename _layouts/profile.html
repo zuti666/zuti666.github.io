@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{{ page.title | default: site.data.profile.name | escape }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ page.title | default: site.data.profile.name | escape }}">
+  <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:site_name" content="Liying Wang">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/profile.css' | relative_url }}">
+</head>
+<body class="profile-page">
+  {% assign profile = site.data.profile %}
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="contact-strip">
+    <div class="profile-shell">
+      <nav class="contact-links" aria-label="Contact Liying">
+        <a class="contact-link" href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer">{% include profile-icon.html name="linkedin" %}LinkedIn</a>
+        <a class="contact-link" href="{{ profile.whatsapp }}" target="_blank" rel="noopener noreferrer">{% include profile-icon.html name="whatsapp" %}WhatsApp</a>
+        <a class="contact-link" href="mailto:{{ profile.email }}">{% include profile-icon.html name="mail" %}Academic email</a>
+        <a class="contact-link" href="mailto:{{ profile.personal_email }}">{% include profile-icon.html name="mail" %}Personal email</a>
+      </nav>
+    </div>
+  </div>
+  <header class="profile-header">
+    <div class="profile-shell">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="Liying Wang home"><span class="brand-mark" aria-hidden="true">LW</span><span class="brand-name">Liying Wang</span></a>
+      <nav class="profile-nav" aria-label="Main navigation">
+        <a href="{{ '/#research' | relative_url }}">Research</a>
+        <a href="{{ '/#education' | relative_url }}">Education</a>
+        <a href="{{ '/blog/' | relative_url }}">Notes</a>
+        <a href="{{ profile.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">{{ content }}</main>
+  <footer class="profile-footer">
+    <div class="profile-shell">
+      <div>
+        <p class="footer-name">Liying Wang</p>
+        <p>Continual learning · Efficient adaptation · Compatible retrieval</p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+        <a href="{{ '/blog/' | relative_url }}">英飞 · Notes</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
