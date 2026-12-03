@@ -14,7 +14,9 @@
     - LoRA
     - CV + NLP
   paper: https://arxiv.org/abs/2610.37145
-  note: CV and NLP experiments are being consolidated for the code release.
+  code: https://github.com/zuti666/FS-EWC
+  code_label: Code (private)
+  note: Code access is currently restricted. CV and NLP experiments are being consolidated for release.
   image: /assets/images/research/fs-ewc.png
   image_width: 2400
   image_height: 1055

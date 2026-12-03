@@ -48,7 +48,7 @@ description: Liying Wang is a PhD researcher at CVC and UAB, working on continua
       <p class="research-subtitle">{{ work.subtitle }}</p>
       <p class="research-description">{{ work.description }}</p>
       <div class="research-tags">{% for tag in work.tags %}<span>{{ tag }}</span>{% endfor %}</div>
-      <div class="research-links"><a href="{{ work.paper }}" target="_blank" rel="noopener noreferrer">Read paper</a>{% if work.code %}<a href="{{ work.code }}" target="_blank" rel="noopener noreferrer">Code</a>{% endif %}</div>
+      <div class="research-links"><a href="{{ work.paper }}" target="_blank" rel="noopener noreferrer">Read paper</a>{% if work.code %}<a href="{{ work.code }}" target="_blank" rel="noopener noreferrer">{{ work.code_label | default: 'Code' | escape }}</a>{% endif %}</div>
       <p class="research-note">{{ work.note }}</p>
     </div>
   </article>
