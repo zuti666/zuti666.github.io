@@ -1,20 +1,31 @@
 {% assign project = include.project %}
 {% assign project_heading = include.heading_tag | default: 'h3' %}
+{% capture project_identity %}
+  {% if project.image %}<img src="{{ project.image | relative_url }}" width="{{ project.image_width | default: 512 }}" height="{{ project.image_height | default: 512 }}" alt="{{ project.image_alt | escape }}" loading="lazy" decoding="async">{% elsif project.visual == 'fisher' %}{% include profile-fisher.svg %}{% endif %}
+  {% if project.wordmark %}<span class="project-wordmark"{% if project.wordmark_lang %} lang="{{ project.wordmark_lang | escape }}"{% endif %}>{{ project.wordmark | escape }}</span>{% endif %}
+  {% if project.identity_caption %}<span class="project-identity-caption">{{ project.identity_caption | escape }}</span>{% endif %}
+{% endcapture %}
 <article class="research-card project-card" id="{{ project.id }}" aria-labelledby="{{ project.id }}-title">
-  <a class="project-identity" href="{{ project.demo }}" target="_blank" rel="noopener noreferrer" aria-label="Try {{ project.name | escape }}">
-    <img src="{{ project.image | relative_url }}" width="512" height="512" alt="{{ project.image_alt | escape }}" loading="lazy" decoding="async">
-    <span class="project-wordmark" lang="zh">{{ project.chinese_name }}</span>
-    <span>Chinese Character Match</span>
-  </a>
+  {% if project.demo %}
+  <a class="project-identity{% if project.visual %} project-identity--{{ project.visual }}{% endif %}" href="{{ project.demo }}" target="_blank" rel="noopener noreferrer" aria-label="Try {{ project.name | escape }}">{{ project_identity }}</a>
+  {% elsif project.url %}
+  <a class="project-identity{% if project.visual %} project-identity--{{ project.visual }}{% endif %}" href="{{ project.url | relative_url }}" aria-label="About {{ project.name | escape }}">{{ project_identity }}</a>
+  {% else %}
+  <div class="project-identity{% if project.visual %} project-identity--{{ project.visual }}{% endif %}">{{ project_identity }}</div>
+  {% endif %}
   <div class="research-content">
     <p class="project-type">{{ project.type }}</p>
-    <{{ project_heading }} class="research-title" id="{{ project.id }}-title"><a href="{{ project.url | relative_url }}">{{ project.name }}</a></{{ project_heading }}>
+    <{{ project_heading }} class="research-title" id="{{ project.id }}-title">{% if project.url %}<a href="{{ project.url | relative_url }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</{{ project_heading }}>
     <p class="research-description">{{ project.summary }}</p>
+    {% if project.status %}<p class="project-status">{{ project.status | escape }}</p>{% endif %}
     <div class="research-tags">{% for tag in project.tags %}<span>{{ tag }}</span>{% endfor %}</div>
+    {% if project.demo or project.url or project.repository or project.paper %}
     <div class="research-links">
-      <a href="{{ project.demo }}" target="_blank" rel="noopener noreferrer">Try the app</a>
-      <a href="{{ project.url | relative_url }}">Project details</a>
-      <a href="{{ project.repository }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+      {% if project.demo %}<a href="{{ project.demo }}" target="_blank" rel="noopener noreferrer">Try the app</a>{% endif %}
+      {% if project.url %}<a href="{{ project.url | relative_url }}">Project details</a>{% endif %}
+      {% if project.repository %}<a href="{{ project.repository }}" target="_blank" rel="noopener noreferrer">GitHub</a>{% endif %}
+      {% if project.paper %}<a href="{{ project.paper }}" target="_blank" rel="noopener noreferrer">Related paper</a>{% endif %}
     </div>
+    {% endif %}
   </div>
 </article>
