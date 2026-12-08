@@ -1,7 +1,7 @@
 # ---------------- #
 #   Main Configs   #
 # ---------------- #
-baseurl:
+baseurl: ""
 url: https://zuti666.github.io
 date_format: "ordinal"
 title: Liying Wang
@@ -79,6 +79,10 @@ navs:
   -
     href: /project/
     label: Projects
+
+  -
+    href: /cv/
+    label: CV
 
   -
     href: /blog/
