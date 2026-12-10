@@ -1,69 +1,97 @@
 ---
 layout: profile
-title: Liying Wang · Continual Learning & Efficient Adaptation
-description: Liying Wang is a PhD researcher at CVC and UAB, working on continual learning, parameter-efficient adaptation, and retrieval embedding compatibility.
+title: Liying Wang · Continual Learning
+description: Liying Wang is a PhD researcher in the LAMP group at CVC and UAB, studying continual learning, parameter-efficient adaptation, and retrieval embedding compatibility.
 ---
 {% assign profile = site.data.profile %}
-<div class="profile-cover profile-shell">
-  <div class="profile-cover-frame">
-    <img class="profile-cover-photo" src="{{ profile.cover | relative_url }}" width="4080" height="3060" alt="" fetchpriority="high" decoding="async">
-  </div>
-  <div class="profile-avatar">
-    <img src="{{ profile.portrait | relative_url }}" width="1280" height="1337" alt="Liying Wang" decoding="async">
-  </div>
-</div>
-<section class="hero hero--with-cover profile-shell" aria-labelledby="profile-name">
+<section class="hero profile-shell" aria-labelledby="profile-name">
   <div class="hero-copy">
-    <p class="eyebrow">Continual learning & efficient adaptation</p>
     <h1 id="profile-name">{{ profile.name }}</h1>
-    <p class="hero-role">{{ profile.role }} · CVC / UAB</p>
+    <p class="hero-role">{{ profile.role }}</p>
+    <p class="hero-affiliation"><a href="https://www.cvc.uab.es/" target="_blank" rel="noopener noreferrer">Computer Vision Center</a> · <a href="https://www.uab.cat/" target="_blank" rel="noopener noreferrer">Universitat Autònoma de Barcelona</a></p>
+    <p class="hero-group">Member of the <a href="{{ profile.group_url }}" target="_blank" rel="noopener noreferrer">{{ profile.group }}</a> group.</p>
     <p class="hero-summary">{{ profile.summary }}</p>
-    <p class="hero-summary">I’m based at the <a href="https://www.cvc.uab.es/" target="_blank" rel="noopener noreferrer">Computer Vision Center</a> and <a href="https://www.uab.cat/" target="_blank" rel="noopener noreferrer">Universitat Autònoma de Barcelona</a>, working across vision and language models.</p>
-    <div class="research-topics" aria-label="Research interests">{% for topic in profile.topics %}<span>{{ topic }}</span>{% endfor %}</div>
-    <div class="hero-links"><a href="#research">Explore my research</a><a href="{{ '/cv/' | relative_url }}">View my CV</a><a href="{{ '/blog/' | relative_url }}">Read my notes</a></div>
+    <p class="group-context">LAMP studies continual learning and image generation.</p>
+    <nav class="hero-links" aria-label="Personal links">
+      <a href="mailto:{{ profile.email }}">Email</a>
+      <a href="{{ profile.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      {% if profile.cv %}<a href="{{ '/cv/' | relative_url }}">CV</a>{% endif %}
+    </nav>
   </div>
-  <aside class="education-panel" id="education" aria-labelledby="education-title">
-    <p class="section-kicker">Background</p>
-    <h2 id="education-title">Education</h2>
-    <ol class="education-list">
-      {% for item in profile.education %}
-      <li><span class="education-date">{{ item.date }}</span><span class="education-school">{% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.school }}</a>{% else %}{{ item.school }}{% endif %}</span><p class="education-degree">{{ item.degree }}</p></li>
-      {% endfor %}
-    </ol>
-  </aside>
+  <div class="hero-portrait">
+    <img src="{{ profile.portrait | relative_url }}" width="1280" height="1337" alt="Liying Wang" fetchpriority="high" decoding="async">
+  </div>
 </section>
+
 <section class="research-section profile-shell" id="research" aria-labelledby="research-title">
-  <div class="section-heading"><p class="section-kicker">Selected work</p><h2 id="research-title">Research</h2><p>Learning new tasks while keeping earlier knowledge and existing systems useful.</p></div>
+  <div class="section-heading"><h2 id="research-title">Selected publications</h2></div>
   {% for work in site.data.research %}
-  <article class="research-card research-card--{{ work.class }}" id="{{ work.id }}" aria-labelledby="{{ work.id }}-title">
-    <figure class="research-visual research-visual--paper">
-      <a class="research-figure-link" href="{{ work.image | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="View the {{ work.short_title | escape }} paper figure at full size">
+  <article class="research-card publication" id="{{ work.id }}" aria-labelledby="{{ work.id }}-title">
+    <figure class="research-visual">
+      <a class="research-figure-link" href="{{ work.image | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="View the {{ work.short_title | escape }} figure at full size">
         <img src="{{ work.image | relative_url }}" width="{{ work.image_width }}" height="{{ work.image_height }}" alt="{{ work.image_alt | escape }}" loading="lazy" decoding="async">
       </a>
-      <figcaption class="visual-caption">{{ work.caption }} <a href="{{ work.image | relative_url }}" target="_blank" rel="noopener noreferrer">View full size</a><span class="figure-credit"><a href="{{ work.paper }}" target="_blank" rel="noopener noreferrer">{{ work.image_credit }}</a></span></figcaption>
+      {% if work.image_credit %}<figcaption class="figure-credit"><a href="{{ work.paper }}" target="_blank" rel="noopener noreferrer">{{ work.image_credit }}</a>{% if work.image_license %} · <a href="{{ work.image_license_url }}" target="_blank" rel="noopener noreferrer">{{ work.image_license }}</a>{% endif %}</figcaption>{% endif %}
     </figure>
     <div class="research-content">
-      <div class="research-meta"><span>{{ work.role }}</span><span>{{ work.venue }}</span></div>
-      <h3 class="research-title" id="{{ work.id }}-title"><a href="{{ work.paper }}" target="_blank" rel="noopener noreferrer">{{ work.short_title }}</a></h3>
-      <p class="research-subtitle">{{ work.subtitle }}</p>
+      <h3 class="research-title" id="{{ work.id }}-title"><a href="{{ work.paper }}" target="_blank" rel="noopener noreferrer">{{ work.title }}</a></h3>
+      <p class="publication-authors">{% for author in work.authors %}{% if author.self %}<strong>{{ author.name }}</strong>{% else %}{{ author.name }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+      <p class="publication-venue">{{ work.venue }}</p>
       <p class="research-description">{{ work.description }}</p>
-      <div class="research-tags">{% for tag in work.tags %}<span>{{ tag }}</span>{% endfor %}</div>
-      <div class="research-links"><a href="{{ work.paper }}" target="_blank" rel="noopener noreferrer">Read paper</a>{% if work.code %}<a href="{{ work.code }}" target="_blank" rel="noopener noreferrer">{{ work.code_label | default: 'Code' | escape }}</a>{% endif %}</div>
-      <p class="research-note">{{ work.note }}</p>
+      <div class="research-links">
+        <a href="{{ work.paper }}" target="_blank" rel="noopener noreferrer">Paper</a>
+        {% if work.code %}<a href="{{ work.code }}" target="_blank" rel="noopener noreferrer">Code</a>{% endif %}
+      </div>
     </div>
   </article>
   {% endfor %}
 </section>
+
+{% assign featured_projects = site.data.projects | where: 'featured', true %}
+{% if featured_projects.size > 0 %}
 <section class="projects-section profile-shell" id="projects" aria-labelledby="projects-title">
-  <div class="section-heading"><p class="section-kicker">From ideas to tools</p><h2 id="projects-title">Selected projects</h2><p>Research frameworks, interactive simulations, and learning tools.</p></div>
-  {% for project in site.data.projects %}{% include project-card.html project=project %}{% endfor %}
-  <a class="all-projects-link" href="{{ '/project/' | relative_url }}">Explore all projects</a>
+  <div class="section-heading"><h2 id="projects-title">Projects</h2><a class="section-link" href="{{ '/project/' | relative_url }}">All projects <span aria-hidden="true">↗</span></a></div>
+  {% for project in featured_projects %}
+  <article class="featured-project" aria-labelledby="{{ project.id }}-title">
+    <a class="featured-project-image" href="{{ project.url | relative_url }}" aria-label="About {{ project.name | escape }}">
+      <img src="{{ project.image | relative_url }}" width="512" height="512" alt="{{ project.image_alt | escape }}" loading="lazy" decoding="async">
+    </a>
+    <div>
+      <h3 id="{{ project.id }}-title"><a href="{{ project.url | relative_url }}">{{ project.name }}</a></h3>
+      <p>{{ project.summary }}</p>
+      <div class="research-links">
+        {% if project.demo %}<a href="{{ project.demo }}" target="_blank" rel="noopener noreferrer">Try the app</a>{% endif %}
+        {% if project.url %}<a href="{{ project.url | relative_url }}">Details</a>{% endif %}
+        {% if project.repository %}<a href="{{ project.repository }}" target="_blank" rel="noopener noreferrer">Repository</a>{% endif %}
+      </div>
+    </div>
+  </article>
+  {% endfor %}
 </section>
-<section class="notes-section profile-shell" aria-labelledby="notes-title">
-  <div class="notes-intro"><p class="section-kicker">Thinking in public</p><h2 id="notes-title">Notes & explorations</h2><p>Chinese-language reading notes, mathematical intuition, and experiments behind my research.</p></div>
-  <div class="note-links">
-    <a href="{{ '/categories/#Continual Learning' | relative_url }}"><span class="note-topic">Continual learning</span><strong>Learning without forgetting</strong><span>Research questions, methods, and paper notes.</span></a>
-    <a href="{{ '/2025/09/12/理解二阶曲率1-数据-模型与求导/' | relative_url }}"><span class="note-topic">Optimization</span><strong>Curvature, Fisher & LoRA</strong><span>A mathematical route into model adaptation.</span></a>
-    <a href="{{ '/categories/#IR' | relative_url }}"><span class="note-topic">Retrieval</span><strong>Embeddings that evolve</strong><span>Retrieval, compatibility, and evaluation.</span></a>
+{% endif %}
+
+<section class="notes-section profile-shell" id="notes" aria-labelledby="notes-title">
+  <div class="section-heading"><h2 id="notes-title">Selected notes</h2><a class="section-link" href="{{ '/blog/' | relative_url }}">All notes <span aria-hidden="true">↗</span></a></div>
+  <p class="section-intro">Notes on mathematics and machine learning, written in Chinese.</p>
+  <div class="note-list">
+    {% for note in site.data.notes %}
+    {% assign note_post = site.posts | where: 'slug', note.post_slug | first %}
+    {% if note_post %}
+    <article class="note-item">
+      <time datetime="{{ note_post.date | date: '%Y-%m-%d' }}">{{ note_post.date | date: '%b %Y' }}</time>
+      <div><h3 lang="zh"><a href="{{ note_post.url | relative_url }}">{{ note.title | default: note_post.title }}</a></h3>{% if note.description %}<p>{{ note.description }}</p>{% endif %}</div>
+    </article>
+    {% endif %}
+    {% endfor %}
   </div>
+</section>
+
+<section class="education-section profile-shell" id="education" aria-labelledby="education-title">
+  <div class="section-heading"><h2 id="education-title">Education</h2>{% if profile.cv %}<a class="section-link" href="{{ '/cv/' | relative_url }}">Full CV <span aria-hidden="true">↗</span></a>{% endif %}</div>
+  <ol class="education-list">
+    {% for item in profile.education %}
+    <li><span class="education-date">{{ item.date }}</span><div><span class="education-school">{% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.school }}</a>{% else %}{{ item.school }}{% endif %}</span><p class="education-degree">{{ item.degree }}</p></div></li>
+    {% endfor %}
+  </ol>
 </section>

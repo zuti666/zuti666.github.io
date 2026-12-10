@@ -1,6 +1,8 @@
 name: Liying Wang
 role: PhD researcher
 institution: Computer Vision Center · UAB
+group: Learning and Machine Perception (LAMP)
+group_url: https://lamp.cvc.uab.es/
 linkedin: https://www.linkedin.com/in/liying-wang-075026454/
 whatsapp: https://wa.me/34645962515
 email: liying@cvc.uab.cat
@@ -10,9 +12,9 @@ cv: /assets/files/resume_wangliying_reviewed.pdf
 portrait: /assets/images/profile/portrait.jpg
 cover: /assets/images/profile/cover.jpg
 summary: >-
-  I study how models can learn new tasks while retaining earlier knowledge.
-  My research connects continual learning, parameter-efficient adaptation,
-  and retrieval systems that remain compatible as their models evolve.
+  I study continual learning and parameter-efficient adaptation: how models can
+  learn new tasks while retaining earlier knowledge, and how updated retrieval
+  models can remain compatible with existing document embeddings.
 topics:
   - Continual learning
   - LoRA & efficient adaptation

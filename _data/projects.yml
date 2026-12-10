@@ -1,38 +1,15 @@
-- id: fs-ewc-framework
-  name: FS-EWC · Continual Learning Framework
-  type: Research framework
-  summary: >-
-    A modular framework for exploring how Fisher information, solution shaping,
-    and parameter protection interact in continual learning. It brings together
-    vision and language pipelines, configurable update rules, and adapter/subspace
-    baselines for controlled comparisons of learning and retention.
-  visual: fisher
-  wordmark: FS-EWC
-  identity_caption: Fisher · Shaping · Protection
-  status: Code not yet public
-  paper: https://arxiv.org/abs/2610.37145
-  tags:
-    - Continual learning
-    - Fisher geometry
-    - Vision & language
-
 - id: terrain-impact-lab
   name: Terrain Impact Lab
   type: Interactive simulation lab
   summary: >-
-    A browser-based lab exploring how ball impact, material response, and initial
-    terrain jointly shape deformation, recovery, and residual dents. Compare
-    materials or independent single-ball drops, then inspect height, slope, and
-    curvature through shared-scale views. Simplified physical models support
-    geometric intuition and controlled parameter exploration.
+    A browser-based simulation for comparing how simplified material models and
+    terrain shapes respond to ball impacts. Inspect deformation, recovery, slope,
+    and curvature in shared-scale views.
   visual: terrain
   image: /assets/images/projects/terrain-impact-lab.png
   image_width: 1463
   image_height: 839
   image_alt: Two settled ball loads on elastic and viscoplastic surfaces in Terrain Impact Lab.
-  wordmark: Terrain Impact Lab
-  identity_caption: Impact · Deformation · Geometry
-  status: Code not yet public
   tags:
     - Material response
     - Terrain geometry
@@ -40,16 +17,15 @@
 
 - id: chinese-character-match
   name: Ziyu · Chinese Character Match
+  featured: true
   chinese_name: 字遇
   wordmark: 字遇
   wordmark_lang: zh
-  identity_caption: Chinese Character Match
   type: Interactive learning app
   summary: >-
-    A multilingual Chinese character learning game connecting pictures,
-    teaching forms, and modern characters. Explore simplified and traditional
-    scripts, pinyin and stories, a character atlas, favorites, and local progress
-    through a responsive web app with PWA support.
+    A Chinese-character learning app with matching games, pinyin, stories, and a
+    character atlas. Available in English, Spanish, and Chinese, with progress
+    saved in the current browser and offline practice after setup.
   image: /assets/images/projects/ziyu-icon.png
   image_alt: Ziyu app icon
   demo: https://zuti666.github.io/ChineseCharacterMatch-web/?lang=en

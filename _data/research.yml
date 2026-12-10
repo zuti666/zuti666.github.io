@@ -1,48 +1,51 @@
 - id: fs-ewc
   class: fisher
   short_title: FS-EWC
-  title: Beyond Parameter Protection
-  subtitle: Fisher-Shaped EWC for Replay-Free Continual Learning
-  role: First author
+  title: "Beyond Parameter Protection: Fisher-Shaped EWC for Replay-Free Continual Learning"
+  authors:
+    - name: Liying Wang
+      self: true
+    - name: Simone Magistri
+      self: false
+    - name: Joost van de Weijer
+      self: false
   venue: arXiv preprint · 2026
   description: >-
-    How can a model learn new tasks without storing old training data?
-    FS-EWC combines Fisher-guided solution shaping with consolidation
-    to study knowledge retention across vision and language models.
-  tags:
-    - Continual learning
-    - LoRA
-    - CV + NLP
+    Fisher-guided solution shaping and trajectory-based model merging prepare
+    retained solutions for subsequent consolidation in replay-free continual learning.
   paper: https://arxiv.org/abs/2610.37145
-  code: https://github.com/zuti666/FS-EWC
-  code_label: Code (private)
-  note: Code access is currently restricted. CV and NLP experiments are being consolidated for release.
   image: /assets/images/research/fs-ewc.png
   image_width: 2400
   image_height: 1055
   image_alt: "FS-EWC paper figure comparing task performance around EWC and Fisher-shaped solutions, with finetuning, EWC, and FS-EWC update trajectories."
   image_credit: Wang et al. · FS-EWC
+  image_license: CC BY-NC-SA 4.0
+  image_license_url: https://creativecommons.org/licenses/by-nc-sa/4.0/
   caption: Fisher shaping and knowledge retention.
 - id: qdc
   class: retrieval
   short_title: Query Drift Compensation
-  title: Keeping retrieval compatible
-  subtitle: "Query Drift Compensation: Enabling Compatibility in Continual Learning of Retrieval Embedding Models"
-  role: Co-author
-  venue: CoLLAs 2025
+  title: "Query Drift Compensation: Enabling Compatibility in Continual Learning of Retrieval Embedding Models"
+  authors:
+    - name: Dipam Goswami
+      self: false
+    - name: Liying Wang
+      self: true
+    - name: Bartłomiej Twardowski
+      self: false
+    - name: Joost van de Weijer
+      self: false
+  venue: CoLLAs 2025 · PMLR 330, 2026
   description: >-
-    Updating a retrieval model can make new queries incompatible with an existing
-    document index. QDC uses embedding distillation and query drift compensation
-    to preserve compatibility with previously indexed document embeddings.
-  tags:
-    - Dense retrieval
-    - Embedding compatibility
+    Embedding distillation and query drift compensation keep updated retrieval
+    models compatible with previously indexed document embeddings.
   paper: https://proceedings.mlr.press/v330/goswami26a.html
   code: https://github.com/dipamgoswami/QDC
-  note: Published in PMLR 330 (2026).
   image: /assets/images/research/qdc.png
   image_width: 1637
   image_height: 479
   image_alt: "QDC paper figure showing query drift estimation between successive models and compensation when searching an existing document index."
-  image_credit: Goswami et al. · QDC, Figure 2 · CC BY 4.0
+  image_credit: Goswami et al. · QDC, Figure 2
+  image_license: CC BY 4.0
+  image_license_url: https://creativecommons.org/licenses/by/4.0/
   caption: Query drift estimation and compensation.

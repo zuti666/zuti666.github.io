@@ -12,7 +12,7 @@ permalink: /about me/
 
 # Liying Wang
 
-PhD researcher at the **Computer Vision Center (CVC)** and **Universitat Autònoma de Barcelona (UAB)**.
+PhD researcher at the **Computer Vision Center (CVC)** and **Universitat Autònoma de Barcelona (UAB)**, and a member of the [Learning and Machine Perception (LAMP)](https://lamp.cvc.uab.es/) group.
 
 I study how models can learn new tasks while retaining earlier knowledge. My work focuses on continual learning, parameter-efficient adaptation, and retrieval embedding compatibility across vision and language models.
 
@@ -30,7 +30,7 @@ I study how models can learn new tasks while retaining earlier knowledge. My wor
 
 ### Selected recent research
 
-- **Liying Wang**, Simone Magistri, Joost van de Weijer. [Beyond Parameter Protection: Fisher-Shaped EWC for Replay-Free Continual Learning](https://arxiv.org/abs/2610.37145). **arXiv preprint, 2026.** CV and NLP experiments are being consolidated for the code release.
+- **Liying Wang**, Simone Magistri, Joost van de Weijer. [Beyond Parameter Protection: Fisher-Shaped EWC for Replay-Free Continual Learning](https://arxiv.org/abs/2610.37145). **arXiv preprint, 2026.**
 - Dipam Goswami, **Liying Wang**, Bartłomiej Twardowski, Joost van de Weijer. [Query Drift Compensation: Enabling Compatibility in Continual Learning of Retrieval Embedding Models](https://proceedings.mlr.press/v330/goswami26a.html). **CoLLAs 2025**, PMLR 330 (2026). [Code](https://github.com/dipamgoswami/QDC).
 
 ### Earlier publications and research records

@@ -1,0 +1,14 @@
+- title: 理解二阶曲率一
+  post_slug: " 理解二阶曲率1 数据 模型与求导"
+  post_path: "_posts/math/2025-9-12- 理解二阶曲率1 数据 模型与求导.md"
+  url: /2025/09/12/理解二阶曲率1-数据-模型与求导/
+  date: "2025-09-12"
+  topic: Optimization
+  description: Data assumptions, model decomposition, and the chain rule for neural-network losses.
+- title: 二阶曲率二 KL损失与CE损失一
+  post_slug: " 理解二阶曲率2 KL损失与CE损失md"
+  post_path: "_posts/math/2025-9-12- 理解二阶曲率2 KL损失与CE损失md.md"
+  url: /2025/09/12/理解二阶曲率2-KL损失与CE损失md/
+  date: "2025-09-12"
+  topic: Optimization
+  description: Cross-entropy and KL divergence, with gradients through a softmax classifier.
