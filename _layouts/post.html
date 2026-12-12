@@ -47,6 +47,19 @@ layout: default
   <div class="column three-fourths" >
     {% include content-header-ad.html %}
     <article class="article-content markdown-body">
+    {% case page.path %}
+      {% when '_posts/math/2025-3-30- Finsher信息矩阵.md' %}{% assign atlas_chapter = '06' %}
+      {% when '_posts/math/2025-9-12- 理解二阶曲率1 数据 模型与求导.md' %}{% assign atlas_chapter = '01' %}
+      {% when '_posts/math/2025-9-12- 理解二阶曲率2 KL损失与CE损失md.md' %}{% assign atlas_chapter = '02' %}
+      {% when '_posts/math/2025-9-12- 理解二阶曲率3 权重 二阶泰勒展开.md' %}{% assign atlas_chapter = '03' %}
+      {% when '_posts/math/2025-9-12- 理解二阶曲率4  二阶泰勒展开 logit空间-概率空间-损失函数.md' %}{% assign atlas_chapter = '04' %}
+      {% when '_posts/math/2025-9-13- Finsher信息矩阵2.md' %}{% assign atlas_chapter = '07' %}
+      {% when '_posts/math/2025-9-13- 理解二阶曲率5 二阶泰勒展开 特征空间-logit空间-概率空间-损失函数.md' %}{% assign atlas_chapter = '05' %}
+      {% else %}{% assign atlas_chapter = nil %}
+    {% endcase %}
+    {% if atlas_chapter %}
+      <p lang="zh" style="border-left:3px solid #08655f;padding:10px 14px;background:#edf5f2">本文保留原始推导。请同时参阅<a href="{{ '/atlas/' | relative_url }}#read-{{ atlas_chapter }}">《持续学习与数学》第 {{ atlas_chapter }} 篇修订笔记与自检</a>。</p>
+    {% endif %}
     {{ content }}
     {% include copyright.html %}
     </article>

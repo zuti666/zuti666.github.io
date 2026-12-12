@@ -1,0 +1,1694 @@
+{
+  "nodes": [
+    {
+      "id": "M01",
+      "group": "对象与分布",
+      "name": "集合、测度、概率空间",
+      "q": "样本、事件和分布各是什么？",
+      "desc": "样本空间 Ω、可测事件族与概率测度共同决定什么可以取期望。集合论三篇可作选读，读 EWC 不需要先完成序数理论。",
+      "eq": "P(A) = ∫ 1_A dP",
+      "test": "把随机性写完整。输入来自哪一任务？标签来自数据还是模型？",
+      "pre": [],
+      "src": [
+        "N48",
+        "N49",
+        "N50",
+        "N47",
+        "N46",
+        "A00",
+        "A15",
+        "A21"
+      ]
+    },
+    {
+      "id": "M02",
+      "group": "对象与分布",
+      "name": "随机向量与二阶矩",
+      "q": "平均梯度能代表每个样本吗？",
+      "desc": "均值保留共同方向，二阶矩还保留样本之间的差异。方差项采用总体归一化。",
+      "eq": "E[ggᵀ] = μμᵀ + Cov(g)",
+      "test": "用两条相反梯度检查实现。平均梯度为零时，逐样本能量仍可为正。",
+      "pre": [
+        "M01",
+        "M03"
+      ],
+      "src": [
+        "N46",
+        "N55",
+        "N61",
+        "N12",
+        "A12",
+        "A16",
+        "A17",
+        "D01",
+        "D06"
+      ]
+    },
+    {
+      "id": "M03",
+      "group": "对象与分布",
+      "name": "内积、投影、范数与谱",
+      "q": "长度、方向和秩分别约束什么？",
+      "desc": "从最小二乘投影到 PCA，再到正交子空间。矩阵的秩、谱范数和 Frobenius 范数回答不同问题。泛函分析提供更一般的语言。",
+      "eq": "‖H‖₂ = maxᵢ |λᵢ(H)|  （实对称 H）",
+      "test": "补齐 SVD、对偶范数和 Rayleigh 商。用 diag(−5,1) 区分最大代数特征值和谱范数。",
+      "pre": [],
+      "src": [
+        "N45",
+        "N51",
+        "N54",
+        "N38",
+        "N59",
+        "N40",
+        "A27",
+        "A28",
+        "A29",
+        "A30",
+        "A32",
+        "A33",
+        "A34",
+        "O09",
+        "O12",
+        "D00",
+        "A31",
+        "O11",
+        "O14",
+        "D13"
+      ]
+    },
+    {
+      "id": "M04",
+      "group": "从函数到损失",
+      "name": "复合映射与链式法则",
+      "q": "参数的改变如何传到输出？",
+      "desc": "沿参数、特征、logits、概率、标量损失逐层求导。写出每一层的输入输出维数，区分前向扰动与反向梯度。",
+      "eq": "∇θ L = Jᵀ ∇z ℓ，J = ∂z/∂θ",
+      "test": "在固定输入和模型状态下，先核验 Jacobian 的方向导数，再看二阶项。",
+      "pre": [
+        "M03",
+        "M13"
+      ],
+      "src": [
+        "N44",
+        "N57",
+        "N60",
+        "N62",
+        "D11",
+        "A36"
+      ]
+    },
+    {
+      "id": "M05",
+      "group": "从函数到损失",
+      "name": "似然、交叉熵与 KL",
+      "q": "监督信号来自真实标签还是软目标？",
+      "desc": "从 GLM 和 Gibbs 分布进入 softmax。目标分布固定时，交叉熵与正向 KL 只差目标熵。对齐类别及支持集是蒸馏的前提。",
+      "eq": "CE(p,q) = H(p) + KL(p ∥ q)",
+      "test": "先核对 p、q 的标签含义、温度和归一化范围。若 p 也参与求导，不能把它的熵当作常数。",
+      "pre": [
+        "M01",
+        "M04"
+      ],
+      "src": [
+        "N43",
+        "N56",
+        "N58",
+        "N60",
+        "A19",
+        "A13"
+      ]
+    },
+    {
+      "id": "M06",
+      "group": "从函数到损失",
+      "name": "Taylor 展开与梯度变化",
+      "q": "一阶预测在多大范围内可信？",
+      "desc": "沿给定方向，把实际损失变化拆为起点梯度预测和积分余项。局部 Hessian、路径曲率和邻域最坏值要分开。",
+      "eq": "R(d) = ∫₀¹ (1−t) dᵀH(θ+td)d dt",
+      "test": "在光滑区间比较真实更新和等长随机方向。只测起点时不能保证整条路径。",
+      "pre": [
+        "M03",
+        "M04"
+      ],
+      "src": [
+        "N57",
+        "N59",
+        "N60",
+        "N62",
+        "N39",
+        "A36",
+        "A37",
+        "A27",
+        "O11"
+      ]
+    },
+    {
+      "id": "M07",
+      "group": "敏感度与更新",
+      "name": "Fisher、GGN 与 Hessian",
+      "q": "三个矩阵各自测量什么？",
+      "desc": "对于 softmax 交叉熵及同一输入分布，模型 Fisher 等于 logits 上构造的 GGN。一般参数 Hessian 还含 logits 对参数的二阶导数项。经验 Fisher 使用观测标签。",
+      "eq": "F_model = Eₓ[Jᵀ(diag p − ppᵀ)J]",
+      "test": "标明坐标、采样分布与估计方式。把梯度二阶矩分解同 KL 的局部展开并列检查。",
+      "pre": [
+        "M02",
+        "M05",
+        "M06"
+      ],
+      "src": [
+        "N55",
+        "N61",
+        "N58",
+        "N60",
+        "N62",
+        "N64",
+        "A11",
+        "A17",
+        "A27",
+        "D01"
+      ]
+    },
+    {
+      "id": "M08",
+      "group": "敏感度与更新",
+      "name": "低秩映射与因子几何",
+      "q": "同一个有效权重为什么有不同训练轨迹？",
+      "desc": "固定基础权重且缩放取 1。两个因子同时移动会产生交叉项。等价缩放保持前向值，却可以改变因子 SGD 诱导的权重位移。",
+      "eq": "δ(BA) = BδA + δB A + δBδA",
+      "test": "分别分析 B 为零与两个因子均非零的情形。匹配有效更新长度后再讨论方向效应。",
+      "pre": [
+        "M03",
+        "M04",
+        "M06"
+      ],
+      "src": [
+        "N11",
+        "N15",
+        "N38",
+        "N64",
+        "N63",
+        "A33",
+        "O14"
+      ]
+    },
+    {
+      "id": "M09",
+      "group": "敏感度与更新",
+      "name": "最陡方向与 HVP",
+      "q": "选择什么方向，怎样低成本测量？",
+      "desc": "把更新、邻域探测和谱估计拆开。范数决定可行域，HVP 计算给定方向的 Hessian 作用，Lanczos 近似谱。",
+      "eq": "min_{‖d‖₂≤r} gᵀd = −r‖g‖₂",
+      "test": "非零梯度时最优步为 −rg/‖g‖₂。SGD 的学习率不等于给定半径。做有限差分时复用同一批数据与随机状态。",
+      "pre": [
+        "M03",
+        "M06"
+      ],
+      "src": [
+        "N40",
+        "N42",
+        "N15",
+        "N11",
+        "N59",
+        "O03",
+        "O02",
+        "O06",
+        "O11",
+        "O20"
+      ]
+    },
+    {
+      "id": "M10",
+      "group": "统计推断与评价",
+      "name": "风险、噪声与 PAC-Bayes",
+      "q": "平坦性可以推出什么泛化结论？",
+      "desc": "从经验风险、总体风险和随机预测器进入先验与后验。先核对损失条件、先验的数据依赖及 KL 的有限性。",
+      "eq": "经验扰动风险  +  复杂度代价",
+      "test": "只写结构示意。若候选初始化用过同一批训练数据，须另行处理选择依赖。当前任务泛化界不能直接替代跨任务遗忘界。",
+      "pre": [
+        "M02",
+        "M05",
+        "M06"
+      ],
+      "src": [
+        "N12",
+        "N13",
+        "N14",
+        "N17",
+        "N18",
+        "N39",
+        "N56",
+        "A13"
+      ]
+    },
+    {
+      "id": "M11",
+      "group": "统计推断与评价",
+      "name": "相似度、排序与间隔",
+      "q": "多大变化足以翻转预测？",
+      "desc": "比较目标分数和最大竞争分数。候选集合扩大、查询漂移、分类头变化可以产生相似的精度损失，却需要不同干预。",
+      "eq": "m = s⁺ − maxⱼ sⱼ⁻",
+      "test": "固定候选库再看表示漂移，固定旧分数再看新增竞争。t-SNE 和 UMAP 仅辅助观察，距离结论回到原空间检验。",
+      "pre": [
+        "M03",
+        "M04"
+      ],
+      "src": [
+        "N02",
+        "N05",
+        "N06",
+        "N08",
+        "N09",
+        "N10",
+        "N24",
+        "N25",
+        "N52",
+        "N53",
+        "N54",
+        "N65",
+        "D10",
+        "D12"
+      ]
+    },
+    {
+      "id": "M12",
+      "group": "统计推断与评价",
+      "name": "序列统计与决策成本",
+      "q": "怎样区分尚未学会、随后遗忘与代价过高？",
+      "desc": "令 a(t,i) 为学完 t 后在任务 i 上的表现。对角线记录获取，后续差值记录保留。任务均值与样本均值仅在特定条件下一致。",
+      "eq": "BWT = 最后一次与首次学完时的旧任务分数差的平均值",
+      "test": "任务数大于一，固定评估协议。对变化的候选集另做受限评估。记忆成本比较需同时约束成功率。",
+      "pre": [
+        "M02",
+        "M11"
+      ],
+      "src": [
+        "N01",
+        "N03",
+        "N04",
+        "N07",
+        "N16",
+        "N29",
+        "N30",
+        "N35",
+        "N36",
+        "A09",
+        "A11"
+      ]
+    },
+    {
+      "id": "C01",
+      "group": "什么叫学会",
+      "name": "获取、保持与评估协议",
+      "q": "低遗忘一定说明保持得好吗？",
+      "desc": "从任务矩阵同时报告获取、最终表现与 BWT。若一个五分类模型从开始到最后都接近随机猜测，低遗忘也难以说明它保留了知识。",
+      "eq": "先看 a(i,i)，再看 a(T,i) − a(i,i)",
+      "test": "若获取未可靠高于对照，暂停对保持机制的解释。先验证标签、掩码与教师信号。",
+      "pre": [
+        "M02",
+        "M12",
+        "M14"
+      ],
+      "src": [
+        "N01",
+        "N03",
+        "N04",
+        "N07",
+        "N16",
+        "N20",
+        "N21",
+        "N22",
+        "N33",
+        "N34",
+        "N35",
+        "N36",
+        "N37"
+      ]
+    },
+    {
+      "id": "C02",
+      "group": "什么叫学会",
+      "name": "分类头、表征与类别竞争",
+      "q": "旧特征不变时，旧类准确率能否下降？",
+      "desc": "答案可以。加入一个分数更高的新类别即可改变原预测。限制候选集恢复的部分刻画竞争，不能单独证明校准错误。",
+      "eq": "差值 = 旧类受限准确率 − 全类准确率",
+      "test": "建议先在 CIFAR-100 的 50+50 示例上冻结特征与旧分类行，逐样本核对旧 logits。若旧值变化，先修正评估管线。",
+      "pre": [
+        "M04",
+        "M11",
+        "M12"
+      ],
+      "src": [
+        "N05",
+        "N35",
+        "N36",
+        "N62",
+        "N64",
+        "N65"
+      ]
+    },
+    {
+      "id": "C03",
+      "group": "如何更新",
+      "name": "连续低秩适配",
+      "q": "低秩如何改变下一步可达的方向？",
+      "desc": "连接共享适配、增量适配和正交子空间。区分因子坐标、有效权重、预测函数，分开报告初始状态与训练中状态。",
+      "eq": "(BQ)(Q⁻¹A) = BA，Q 可逆",
+      "test": "等价分解必有相同 SGD 动力学的全称命题已被反例排除。真实检查点上先匹配有效位移，再评估跨任务收益。",
+      "pre": [
+        "M03",
+        "M04",
+        "M08",
+        "M09"
+      ],
+      "src": [
+        "N11",
+        "N15",
+        "N16",
+        "N38",
+        "N63",
+        "N64"
+      ]
+    },
+    {
+      "id": "C04",
+      "group": "如何更新",
+      "name": "扰动、平坦性与梯度响应",
+      "q": "探测位置的差异如何影响真实更新？",
+      "desc": "把扰动空间、方向、半径、查询次数和最终更新规则分开。SAM、GAM、随机噪声和梯度变化目标共享部分数学工具，但优化目标各异。",
+      "eq": "诊断量 · ‖g(θ+d) − g(θ)‖₂",
+      "test": "同检查点、同批次比较方向和长度。若匹配实际步长后效果消失，暂停方向解释。",
+      "pre": [
+        "M06",
+        "M08",
+        "M09",
+        "M10",
+        "M15",
+        "M17"
+      ],
+      "src": [
+        "N11",
+        "N12",
+        "N13",
+        "N14",
+        "N15",
+        "N16",
+        "N17",
+        "N18",
+        "N39",
+        "N40",
+        "N42",
+        "O11"
+      ]
+    },
+    {
+      "id": "C05",
+      "group": "保护与兼容",
+      "name": "EWC 与 FS-EWC",
+      "q": "历史保护和当前解形成各影响什么？",
+      "desc": "旧任务重要性加权位移与当前任务邻域敏感度是两个干预。沿未来实际路径讨论损失时，要说明路径是否在受控区域内。",
+      "eq": "tr F_emp = meanᵢ ‖gᵢ‖² ≥ ‖meanᵢ gᵢ‖²",
+      "test": "分开比较历史保护、当前塑形与二者组合。批梯度代理不能替代逐样本恒等式。对模型 Fisher 的替换另设检验。",
+      "pre": [
+        "M02",
+        "M05",
+        "M06",
+        "M07",
+        "M09",
+        "M12",
+        "M19"
+      ],
+      "src": [
+        "N01",
+        "N55",
+        "N58",
+        "N61",
+        "N64",
+        "O22"
+      ]
+    },
+    {
+      "id": "C06",
+      "group": "保护与兼容",
+      "name": "检索漂移与旧索引兼容",
+      "q": "查询模型已更新，旧文档仍可用吗？",
+      "desc": "从度量学习、SDC/ADC/LDC、BCT 进入 QDC。固定旧文档库，比较旧查询、新查询和补偿后的查询。另测重建索引的参照。",
+      "eq": "固定文档对时，δm = δqᵀ(d⁺ − d⁻)",
+      "test": "点积或已归一化向量适用。对比排序翻转和检索质量；仅看到平均漂移变小，不足以判断检索收益。",
+      "pre": [
+        "M03",
+        "M04",
+        "M11",
+        "M12",
+        "M24"
+      ],
+      "src": [
+        "N02",
+        "N05",
+        "N06",
+        "N08",
+        "N09",
+        "N10",
+        "N24",
+        "N25",
+        "N26",
+        "N27",
+        "N28",
+        "N29",
+        "N30",
+        "N41",
+        "D10",
+        "D12"
+      ]
+    },
+    {
+      "id": "C07",
+      "group": "经验如何传递",
+      "name": "序列无数据蒸馏",
+      "q": "学生学不到新任务，还是学完才忘？",
+      "desc": "分别研究单教师合成质量、合成分布偏移、响应匹配、标签映射和顺序干扰。单教师基线无法单独回答序列问题。",
+      "eq": "先对齐类别空间，再比较软目标和学生分布",
+      "test": "先在固定映射下测单教师获取，再做顺序与联合对照。标签映射的重要性仍须用成对实验量化。",
+      "pre": [
+        "M01",
+        "M02",
+        "M05",
+        "M12"
+      ],
+      "src": [
+        "N01",
+        "N21",
+        "N22",
+        "N35",
+        "N58"
+      ]
+    },
+    {
+      "id": "C08",
+      "group": "经验如何传递",
+      "name": "智能体记忆与参数巩固",
+      "q": "检索带来的成功能否迁移到新情境？",
+      "desc": "分别观察一次检索收益、可复用技能和写入 LoRA 后的独立能力。把规则反转和旧任务复测作为迁移的额外检验。",
+      "eq": "等质量、固定成本下，复用 N 次需 N(B − R) > W 才节省",
+      "test": "B 为基线单次成本，R 为记忆单次成本，W 为写入成本。先做无记忆、相关、打乱、撤除检索四种条件。打乱仍等效就暂停内容迁移解释。",
+      "pre": [
+        "M05",
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "src": [
+        "N19",
+        "N20",
+        "N23",
+        "N28",
+        "N31",
+        "N32",
+        "N33",
+        "N37",
+        "N41"
+      ]
+    },
+    {
+      "id": "M13",
+      "group": "分析与统计",
+      "name": "函数、极限与积分",
+      "q": "连续、微分与积分分别承诺什么？",
+      "desc": "从实数完备性进入极限和连续，再沿一维路径研究复合函数的变化。",
+      "eq": "f(b) − f(a) = ∫ₐᵇ f′(t) dt",
+      "test": "对连续可微函数，比较路径求积与端点差。",
+      "pre": [],
+      "src": [
+        "A01",
+        "A02",
+        "A05",
+        "A06",
+        "A14",
+        "A18",
+        "A26",
+        "A35",
+        "A36",
+        "A37"
+      ]
+    },
+    {
+      "id": "M14",
+      "group": "分析与统计",
+      "name": "抽样、估计与检验",
+      "q": "有限观测如何支持关于总体的判断？",
+      "desc": "用抽样分布、参数估计和假设检验区分点估计与不确定性。贝叶斯估计要求说明先验及似然。",
+      "eq": "样本均值的方差 = σ²/n（独立同分布，有限方差）",
+      "test": "区分重复抽样、任务划分与随机种子。配对比较保留共同随机因素。",
+      "pre": [
+        "M02"
+      ],
+      "src": [
+        "A07",
+        "A08",
+        "A09",
+        "A11",
+        "A13",
+        "D05",
+        "A10"
+      ]
+    },
+    {
+      "id": "M15",
+      "group": "数值方法与优化",
+      "name": "分解、条件数与谱估计",
+      "q": "数值求解的误差会被放大多少？",
+      "desc": "把 LU、SVD、正交基、迭代求解与幂法放在一起。谱半径和谱范数对一般非正规矩阵不必相同。",
+      "eq": "可逆矩阵的 κ₂ = σ最大 / σ最小",
+      "test": "用负主特征值矩阵比较 Rayleigh 商、模长和残差。",
+      "pre": [
+        "M03"
+      ],
+      "src": [
+        "A04",
+        "A31",
+        "O10",
+        "O11",
+        "O13",
+        "O14",
+        "O15",
+        "D02",
+        "D03",
+        "A29"
+      ]
+    },
+    {
+      "id": "M16",
+      "group": "数值方法与优化",
+      "name": "求根、割线与拟牛顿法",
+      "q": "求方程的零点和最小化目标有什么不同？",
+      "desc": "标量 Newton 与非线性系统的 Broyden 近似根。对梯度求根时，优化问题还要判断驻点类型。",
+      "eq": "B₊s = y　（拟 Hessian 的割线条件）",
+      "test": "检查残差、步长与曲率条件，区分 Hessian 近似及其逆。",
+      "pre": [
+        "M06",
+        "M15"
+      ],
+      "src": [
+        "O04",
+        "O06",
+        "O07",
+        "O19",
+        "O20",
+        "O21",
+        "D04"
+      ]
+    },
+    {
+      "id": "M17",
+      "group": "数值方法与优化",
+      "name": "线搜索与约束优化",
+      "q": "方向确定后，实际走多远？",
+      "desc": "从黄金分割和 Wolfe 条件到有效集法。步长、干预半径和约束可行集有不同作用。",
+      "eq": "φ(α) = L(θ + αd)",
+      "test": "固定同一方向，比较不同步长。线搜索的结论依赖光滑性与下降方向等条件。",
+      "pre": [
+        "M09"
+      ],
+      "src": [
+        "O00",
+        "O01",
+        "O02",
+        "O05",
+        "O08"
+      ]
+    },
+    {
+      "id": "M18",
+      "group": "数值方法与优化",
+      "name": "插值、样条与拟合",
+      "q": "拟合偏差与插值误差如何区分？",
+      "desc": "多项式插值、分段样条和加权最小二乘依次改变允许的函数与残差。",
+      "eq": "min Σᵢ wᵢ (f(xᵢ) − yᵢ)²，wᵢ ≥ 0",
+      "test": "先说明是否要求通过每个节点，另用持出点诊断外推。",
+      "pre": [
+        "M03",
+        "M13"
+      ],
+      "src": [
+        "A10",
+        "O16",
+        "O17",
+        "O18",
+        "D08"
+      ]
+    },
+    {
+      "id": "M19",
+      "group": "数值方法与优化",
+      "name": "求积与微分方程",
+      "q": "离散斜率怎样累积成一条轨迹？",
+      "desc": "Simpson 和 Romberg 估计积分，RK4 通过多次斜率评估推进状态。积分估计误差和状态传播误差应分别讨论。",
+      "eq": "I = ∫ f(t) dt",
+      "test": "用网格加密核对精度。路径采样只覆盖所选轨迹。",
+      "pre": [
+        "M13"
+      ],
+      "src": [
+        "O22",
+        "O23",
+        "O24",
+        "D07"
+      ]
+    },
+    {
+      "id": "M20",
+      "group": "离散数学与应用",
+      "name": "逻辑、组合与图论",
+      "q": "如何表达命题、关系和依赖？",
+      "desc": "从命题、集合与关系进入计数、路径和连通性。当前图谱本身就有不同类型的边。",
+      "eq": "先修子图应支持拓扑排序",
+      "test": "只检查先修关系的环。双向专题比较不构成循环论证。",
+      "pre": [],
+      "src": [
+        "A20",
+        "A21",
+        "A23",
+        "A24"
+      ]
+    },
+    {
+      "id": "M21",
+      "group": "离散数学与应用",
+      "name": "代数结构与初等数论",
+      "q": "同一个矩阵在不同数系下都可逆吗？",
+      "desc": "群、环与域规定了可用的运算。模运算中非零元素不一定可逆。",
+      "eq": "a 在模 m 下可逆 ⇔ gcd(a,m) = 1",
+      "test": "比较实数域与模 6 下对角矩阵 diag(2,1) 的可逆性。",
+      "pre": [
+        "M20"
+      ],
+      "src": [
+        "A22",
+        "A25",
+        "A39",
+        "A42"
+      ]
+    },
+    {
+      "id": "M22",
+      "group": "离散数学与应用",
+      "name": "密码学课程中的离散数学",
+      "q": "有限集合上的变换何时可逆？",
+      "desc": "按数学对象组织旧课程实例，涵盖置换、布尔运算、模矩阵、模幂、有限域与曲线点运算。",
+      "eq": "模矩阵可逆 ⇔ 行列式在该环中可逆",
+      "test": "只作为历史数学练习。暂不建立与持续学习的直接联系。",
+      "pre": [
+        "M03",
+        "M21"
+      ],
+      "src": [
+        "A03",
+        "A38",
+        "A40",
+        "A41",
+        "A42",
+        "A43",
+        "A39"
+      ]
+    },
+    {
+      "id": "M23",
+      "group": "数据与信号",
+      "name": "信号与滤波",
+      "q": "离散信号的局部变换保留了什么？",
+      "desc": "用 SciPy 示例辨别滤波、异常值和采样。中值滤波与线性卷积的性质不同。",
+      "eq": "中值滤波取局部有序样本的中位数",
+      "test": "保留原始序列并报告窗口大小。平滑后的趋势不能证明优化机制。",
+      "pre": [
+        "M13"
+      ],
+      "src": [
+        "D09"
+      ]
+    },
+    {
+      "id": "M24",
+      "group": "数据与信号",
+      "name": "特征表示与近邻检索",
+      "q": "如何把不同表示放入同一个排序问题？",
+      "desc": "比较稀疏文本特征、特征缩放、PCA 和近邻检索，先固定文档与评分规则，再改变表征。",
+      "eq": "单位向量满足 ‖x−y‖² = 2 − 2xᵀy",
+      "test": "对比不同归一化规则的邻居次序，并在高维原空间复核。",
+      "pre": [
+        "M03",
+        "M11"
+      ],
+      "src": [
+        "D10",
+        "D12",
+        "D13",
+        "N54",
+        "N24"
+      ]
+    }
+  ],
+  "cross": [
+    [
+      "C01",
+      "C02",
+      "把总降幅分解为候选集竞争与旧类内部错误。"
+    ],
+    [
+      "C01",
+      "C07",
+      "获取接近机会水平时，低遗忘很难解释为成功保护。"
+    ],
+    [
+      "C02",
+      "C06",
+      "固定候选改变查询，或固定旧分数扩大候选。两者都可能翻转排序。"
+    ],
+    [
+      "C03",
+      "C04",
+      "因子半径相同，诱导的有效权重半径也可能不同。"
+    ],
+    [
+      "C03",
+      "C05",
+      "二次保护所在的参数坐标决定了位移的代价。"
+    ],
+    [
+      "C04",
+      "C05",
+      "邻域查询是共用工具，需要分别验证优化目标和历史保护。"
+    ],
+    [
+      "C06",
+      "C08",
+      "检到相似内容与能否正确使用该内容应分别评估。"
+    ],
+    [
+      "C07",
+      "C08",
+      "从教师响应或外部经验到参数时，都要验证撤除信息源后的独立能力。"
+    ],
+    [
+      "C01",
+      "C08",
+      "用旧任务复测和新情境迁移区分复用、获取与保持。"
+    ]
+  ],
+  "sources": {
+    "N01": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/ContinualLearning/2024-01-12-ContinualLearning 2 Methods.md",
+      "t": "Continual Learning 2 methods",
+      "note": "ContinualLearning · 2024-01-12"
+    },
+    "N02": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/ContinualLearning/2024-08-12-Paper Reading Note 1 Learning a Similarity Metric Discriminatively with Application to Face Verification 2005.md",
+      "t": "Paper Reading Note 1---Learning a Similarity Metric Discriminatively with Application to Face Verification 2005",
+      "note": "ContinualLearning · 2024-08-12"
+    },
+    "N03": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/ContinualLearning/2024-1-10-ContinualLearning 1 Introduction.md",
+      "t": "Continual Learning 1 Introduction",
+      "note": "ContinualLearning · 2024-1-10"
+    },
+    "N04": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/ContinualLearning/2024-1-14-Continual Learning 3 Future directions.md",
+      "t": "Continual Learning 3 Future directions",
+      "note": "ContinualLearning · 2024-1-14"
+    },
+    "N05": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/ContinualLearning/2024-9-20-Paper Reading Note 2 SDC-ADC-LDC.md",
+      "t": "Paper Reading Note2---SDC-ADC-LDC",
+      "note": "ContinualLearning · 2024-9-20"
+    },
+    "N06": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/ContinualLearning/2024-9-25-Paper Reading 3  Continual Learning in Image Retrieva My summary.md",
+      "t": "Paper Reading 3 Continual Learning in Image Retrieval-- My summary",
+      "note": "ContinualLearning · 2024-9-25"
+    },
+    "N07": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/ContinualLearning/2024-9-25-Paper Reading 4  Distributed continual learning.md",
+      "t": "Paper Reading 4 Distributed continual learning",
+      "note": "ContinualLearning · 2024-9-25"
+    },
+    "N08": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/ContinualLearning/2024-9-25-Paper Reading Note 3  Continual Learning in Image Retrieva MMD(AI).md",
+      "t": "Paper Reading Note3---Continual Learning in Image Retrieval  MMD",
+      "note": "ContinualLearning · 2024-9-25"
+    },
+    "N09": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/ContinualLearning/2024-9-26-Paper Reading Note 3  Continual Learning in Image Retrieva C2LR(AI).md",
+      "t": "Paper Reading Note3---Continual Learning in Image Retrieval C2LR",
+      "note": "ContinualLearning · 2024-9-26"
+    },
+    "N10": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/ContinualLearning/2024-9-27-Paper Reading Note 3  Continual Learning in Image Retrieva BCT(AI) .md",
+      "t": "Paper Reading Note3---Continual Learning in Image Retrieval BCT",
+      "note": "ContinualLearning · 2024-9-27"
+    },
+    "N11": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/ContinualLearning/2025-3-10-ContinualLearning 6 Rethink Optimer.md",
+      "t": "Rethink Optimizer · LoRA 与随机扰动",
+      "note": "ContinualLearning · 2025-3-10"
+    },
+    "N12": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/ContinualLearning/2025-5-13-ContinualLearning 6 Try to Analyse Noise.md",
+      "t": "Continual Learning  Try to analyze and understand Noise 1",
+      "note": "ContinualLearning · 2025-5-13"
+    },
+    "N13": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/ContinualLearning/2025-5-14-ContinualLearning 6 Try to Analyse Noise2.md",
+      "t": "Try to Analyse Noise 2 · 后验分布",
+      "note": "ContinualLearning · 2025-5-14"
+    },
+    "N14": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/ContinualLearning/2025-5-15-ContinualLearning 8 From Begin Math.md",
+      "t": "From Begin Math · PAC-Bayes",
+      "note": "ContinualLearning · 2025-5-15"
+    },
+    "N15": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/ContinualLearning/2025-5-3-ContinualLearning 6 Rethink SAM-LoRA.md",
+      "t": "Continual Learning  7 SAM-LoRA",
+      "note": "ContinualLearning · 2025-5-3"
+    },
+    "N16": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/ContinualLearning/Experiment Record.md",
+      "t": "Experiment Record",
+      "note": "ContinualLearning · 无日期材料"
+    },
+    "N17": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/ContinualLearning/Logic Idea.md",
+      "t": "Logic Idea",
+      "note": "ContinualLearning · 无日期材料"
+    },
+    "N18": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/ContinualLearning/公式原文.md",
+      "t": "公式原文 · Flat minima 与泛化",
+      "note": "ContinualLearning · 无日期材料"
+    },
+    "N19": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/LLM/1. Origin Papers.md",
+      "t": "1. Origin Papers",
+      "note": "LLM · 无日期材料"
+    },
+    "N20": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/LLM/2024-11-25-Note  LLM. learning.md",
+      "t": "Note   LLM learning",
+      "note": "LLM · 2024-11-25"
+    },
+    "N21": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/LLM/2024-11-25-Paper Reading 5  continual learning  LLM 1.md",
+      "t": "Paper Reading 5 Continual learning LLM1",
+      "note": "LLM · 2024-11-25"
+    },
+    "N22": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/LLM/2024-11-25-Paper Reading Note 6  continual learning  LLM 2.md",
+      "t": "Paper Reading 6 Continual learning LLM2",
+      "note": "LLM · 2024-11-25"
+    },
+    "N23": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/LLM/2024-11-27-Paper Reading Note 7 LLM  RAG.md",
+      "t": "Paper Reading 7 LLM-RAG(Retrieval-Augmented Generation)-survey",
+      "note": "LLM · 2024-11-27"
+    },
+    "N24": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/LLM/2024-11-29-Paper Reading Note 8 LLM-（Information Retrieval）IR.md",
+      "t": "Paper Reading 8 LLM-IR(Information Retrieval)",
+      "note": "LLM · 2024-11-29"
+    },
+    "N25": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/LLM/2024-11-30-Paper Reading Note 9  First-stage Retrieval L2R .md",
+      "t": "Paper Reading 9 LLM- First-stage Retrieval L2R",
+      "note": "LLM · 2024-11-30"
+    },
+    "N26": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/LLM/2024-12-1-Paper Reading Note 10  Continual Learning of Long Topic Sequences in Neural Information Retrieval .md",
+      "t": "Paper Reading 10 LLM- Continual Learning of Long Topic Sequences in Neural Information Retrieval",
+      "note": "LLM · 2024-12-1"
+    },
+    "N27": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/LLM/2024-12-1-Paper Reading Note 11 Studying Catastrophic Forgetting in Neural  Ranking Modelsl .md",
+      "t": "Paper Reading 11 LLM- Studying Catastrophic Forgetting in Neural  Ranking Models",
+      "note": "LLM · 2024-12-1"
+    },
+    "N28": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/LLM/2024-12-2-Paper Reading Note 12 Transformer Memory as a Differentiable Search Index(DSI) .md",
+      "t": "Paper Reading 12 LLM-IR-Transformer Memory as a Differentiable Search Index(DSI)",
+      "note": "LLM · 2024-12-2"
+    },
+    "N29": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/LLM/2024-12-6-Coding - mteb-runing.md",
+      "t": "MTEB · 运行流程",
+      "note": "LLM · 2024-12-6"
+    },
+    "N30": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/LLM/2024-12-6-Coding - mteb.md",
+      "t": "MTEB · 代码结构",
+      "note": "LLM · 2024-12-6"
+    },
+    "N31": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/LLM/2025-1-2-Paper Reading Note 13  Retrieval-Augmented Generation for  AI-Generated Content .md",
+      "t": "Paper Reading 13 RAG- AIGC survey",
+      "note": "LLM · 2025-1-2"
+    },
+    "N32": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/LLM/2025-1-2-Paper Reading Note 14  RAG 方法介绍 .md",
+      "t": "Paper Reading 14 RAG- knnLM",
+      "note": "LLM · 2025-1-2"
+    },
+    "N33": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/LLM/2025-1-6-Paper Reading Note 15 LLM fintuning and forgetting Question.md",
+      "t": "Paper Reading 15 LLM finetuning and forgetting",
+      "note": "LLM · 2025-1-6"
+    },
+    "N34": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/LLM/2025-1-6-Paper Reading Note 15 LLM fintuning and forgetting-Ppaer List.md",
+      "t": "Paper Reading 15 LLM finetuning and forgetting - Paper List",
+      "note": "LLM · 2025-1-6"
+    },
+    "N35": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/LLM/2025-1-6-Paper Reading Note 16 LLM fintuning and forgetting-2 SEQ.md",
+      "t": "Paper Reading 16 LLM finetuning and forgetting - 2 Probing Performance SEQ*",
+      "note": "LLM · 2025-1-6"
+    },
+    "N36": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/LLM/2025-1-7-Paper Reading Note 17 LLM fintuning and forgetting-3 Experiment Explore.md",
+      "t": "Paper Reading 16 LLM finetuning and forgetting - 3 Experiment Explore",
+      "note": "LLM · 2025-1-7"
+    },
+    "N37": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/LLM/2025-1-8-Paper Reading Note 18  LLM fintuning and forgetting-4 Instruction Finetuning.md",
+      "t": "Paper Reading 16 LLM finetuning and forgetting - 4 Instruction Finetuning",
+      "note": "LLM · 2025-1-8"
+    },
+    "N38": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/LLM/2025-1-8-Paper Reading Note 18  LLM fintuning and forgetting-5 Orthogonal subspace.md",
+      "t": "Paper Reading 16 LLM finetuning and forgetting - 5 Orthogonal subspace",
+      "note": "LLM · 2025-1-8"
+    },
+    "N39": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/LLM/2025-2-21-Paper Reading Note 19  LLM fintuning and forgetting-6 Flat Minima .md",
+      "t": "Paper Reading 17 LLM finetuning and forgetting - 6 Flat Minima",
+      "note": "LLM · 2025-2-21"
+    },
+    "N40": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/LLM/Hessian Matrix  Analyse.md",
+      "t": "Hessian Matrix  Analyse",
+      "note": "LLM · 无日期材料"
+    },
+    "N41": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/LLM/个人总结思考 文本检索.md",
+      "t": "个人总结思考 文本检索",
+      "note": "LLM · 无日期材料"
+    },
+    "N42": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/LLM/数学基础总结.md",
+      "t": "数学基础总结",
+      "note": "LLM · 无日期材料"
+    },
+    "N43": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/math/2022-10-01- 广义线性模型GLM.md",
+      "t": "Generalized linear model GLM——Exponential distribution family",
+      "note": "math · 2022-10-01"
+    },
+    "N44": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/math/2023-08-02- activation function.md",
+      "t": "Activation function",
+      "note": "math · 2023-08-02"
+    },
+    "N45": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/math/2023-10-11- 最小二乘法.md",
+      "t": "最小二乘法",
+      "note": "math · 2023-10-11"
+    },
+    "N46": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/math/2023-10-13- 概率论.md",
+      "t": "概率论、数理统计与信息论",
+      "note": "math · 2023-10-13"
+    },
+    "N47": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/math/2023-10-15- 测度论.md",
+      "t": "测度论",
+      "note": "math · 2023-10-15"
+    },
+    "N48": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/math/2024-03-08- 集合论1基数 从集合到无穷.md",
+      "t": "集合论1基数—无穷集合元素的个数",
+      "note": "math · 2024-03-08"
+    },
+    "N49": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/math/2024-03-10- 集合论2序数 集合的排序.md",
+      "t": "集合论2序数—从自然数系统到无穷集合的排序",
+      "note": "math · 2024-03-10"
+    },
+    "N50": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/math/2024-03-12- 集合论3公理化 罗素悖论到集合的严谨定义.md",
+      "t": "集合论3 公理化—罗素悖论到集合的公理化定义",
+      "note": "math · 2024-03-12"
+    },
+    "N51": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/math/2024-03-16-  泛函分析1 简介.md",
+      "t": "泛函分析1 简介",
+      "note": "math · 2024-03-16"
+    },
+    "N52": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/math/2024-11-10-  数据降维与可视化2 t-SNE.md",
+      "t": "数据降维与可视化2 - t-SNE",
+      "note": "math · 2024-11-10"
+    },
+    "N53": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/math/2024-11-11-  数据降维与可视化3 UMAP.md",
+      "t": "数据降维与可视化 3 · UMAP",
+      "note": "math · 2024-11-11"
+    },
+    "N54": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/math/2024-11-9-  数据降维与可视化1 PCA.md",
+      "t": "数据降维与可视化1 - PCA 主成分分析",
+      "note": "math · 2024-11-9"
+    },
+    "N55": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/math/2025-3-30- Finsher信息矩阵.md",
+      "t": "Fisher 信息矩阵 1",
+      "note": "math · 2025-3-30"
+    },
+    "N56": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/math/2025-5-27- Gibbs distribution.md",
+      "t": "Gibbs distribution",
+      "note": "math · 2025-5-27"
+    },
+    "N57": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/math/2025-9-12- 理解二阶曲率1 数据 模型与求导.md",
+      "t": "理解二阶曲率一",
+      "note": "math · 2025-9-12"
+    },
+    "N58": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/math/2025-9-12- 理解二阶曲率2 KL损失与CE损失md.md",
+      "t": "二阶曲率二 KL损失与CE损失一",
+      "note": "math · 2025-9-12"
+    },
+    "N59": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/math/2025-9-12- 理解二阶曲率3 权重 二阶泰勒展开.md",
+      "t": "二阶曲率三 权重二阶泰勒展开",
+      "note": "math · 2025-9-12"
+    },
+    "N60": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/math/2025-9-12- 理解二阶曲率4  二阶泰勒展开 logit空间-概率空间-损失函数.md",
+      "t": "二阶曲率4 二阶泰勒展开 logit空间 - 概率空间 - 损失函数",
+      "note": "math · 2025-9-12"
+    },
+    "N61": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/math/2025-9-13- Finsher信息矩阵2.md",
+      "t": "Fisher 信息矩阵 2",
+      "note": "math · 2025-9-13"
+    },
+    "N62": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/math/2025-9-13- 理解二阶曲率5 二阶泰勒展开 特征空间-logit空间-概率空间-损失函数.md",
+      "t": "理解二阶曲率5 二阶泰勒展开 特征空间-logit空间-概率空间-损失函数",
+      "note": "math · 2025-9-13"
+    },
+    "N63": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/math/x80 1def _full_finetune(self, train_loader, test_loader, optimizer, scheduler, epochs)2        prog_bar = tqdm(range(e.md",
+      "t": "误命名的微调代码片段",
+      "note": "math · 无日期材料"
+    },
+    "N64": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/math/特征分析.md",
+      "t": "特征分析",
+      "note": "math · 无日期材料"
+    },
+    "N65": {
+      "repo": "zuti666.github.io",
+      "path": "_posts/math/特征描述2.md",
+      "t": "特征描述 2 · 图像材料",
+      "note": "math · 无日期材料"
+    },
+    "A00": {
+      "repo": "MathBase",
+      "path": "README.md",
+      "t": "课程索引",
+      "note": "课程目录入口。按内容对相似稿和提纲去重。"
+    },
+    "A01": {
+      "repo": "MathBase",
+      "path": "函数的概念及特征.md",
+      "t": "函数与映射",
+      "note": "定义域、函数表示、分段函数与映射性质。"
+    },
+    "A02": {
+      "repo": "MathBase",
+      "path": "基本初等函数.md",
+      "t": "基本初等函数",
+      "note": "指数、对数、三角函数和运算规则。"
+    },
+    "A03": {
+      "repo": "MathBase",
+      "path": "密码学.md",
+      "t": "密码学课程提纲",
+      "note": "只有五个主题标题。关联独立的 Cryptography 课程仓库。"
+    },
+    "A04": {
+      "repo": "MathBase",
+      "path": "数值计算方法.md",
+      "t": "数值计算方法",
+      "note": "以图片为主的 MATLAB 提纲，覆盖范数、分解、插值、求解与微分方程。"
+    },
+    "A05": {
+      "repo": "MathBase",
+      "path": "数列极限与函数极限.md",
+      "t": "极限与收敛",
+      "note": "数列极限、函数极限和收敛判据。"
+    },
+    "A06": {
+      "repo": "MathBase",
+      "path": "数学分析/第一章 实数集及实数完备性.md",
+      "t": "实数与完备性",
+      "note": "确界、单调有界初稿。含旧本地图片引用。"
+    },
+    "A07": {
+      "repo": "MathBase",
+      "path": "数理统计一 1.1 基本概念.md",
+      "t": "总体、样本与统计量",
+      "note": "区分总体分布、抽样和样本观测，是阅读实验估计的起点。"
+    },
+    "A08": {
+      "repo": "MathBase",
+      "path": "数理统计一 1.2 充分统计量与完备统计量.md",
+      "t": "充分统计量与完备性",
+      "note": "充分性与因子分解定理。统计完备性与实数完备性是不同概念。"
+    },
+    "A09": {
+      "repo": "MathBase",
+      "path": "数理统计一 1.3 抽样分布.md",
+      "t": "抽样分布",
+      "note": "从正态分布及样本统计量的分布，理解估计的不确定性。"
+    },
+    "A10": {
+      "repo": "MathBase",
+      "path": "数理统计三回归分析.md",
+      "t": "回归与最小二乘",
+      "note": "一元线性回归、参数估计、最小二乘和最大似然。"
+    },
+    "A11": {
+      "repo": "MathBase",
+      "path": "数理统计二参数估计与假设检验.md",
+      "t": "参数估计与假设检验",
+      "note": "点估计、区间估计、似然比与方差分析。先明确重复实验的抽样单位。"
+    },
+    "A12": {
+      "repo": "MathBase",
+      "path": "数理统计五多元正态分布.md",
+      "t": "多元正态分布",
+      "note": "均值与协方差的估计。二阶矩的恒等式不要求服从正态分布。"
+    },
+    "A13": {
+      "repo": "MathBase",
+      "path": "数理统计四贝叶斯估计.md",
+      "t": "贝叶斯估计与决策",
+      "note": "后验分布、损失和贝叶斯风险。PAC-Bayes 另需泛化界条件。"
+    },
+    "A14": {
+      "repo": "MathBase",
+      "path": "无穷小与无穷大.md",
+      "t": "无穷小与无穷大",
+      "note": "极限知识的图片补充，与综合笔记归在同一主题。"
+    },
+    "A15": {
+      "repo": "MathBase",
+      "path": "概率论2       频率与概率.md",
+      "t": "从频率到概率",
+      "note": "事件、频率、概率及切比雪夫不等式。"
+    },
+    "A16": {
+      "repo": "MathBase",
+      "path": "概率论3      随机变量及其分布.md",
+      "t": "随机变量与分布",
+      "note": "离散与连续分布、随机变量的概率描述。"
+    },
+    "A17": {
+      "repo": "MathBase",
+      "path": "概率论4      随机变量的数字特征.md",
+      "t": "期望、方差与协方差",
+      "note": "随机向量的二阶矩是区分逐样本 Fisher 与批均值梯度外积的基础。"
+    },
+    "A18": {
+      "repo": "MathBase",
+      "path": "求极限.md",
+      "t": "求极限",
+      "note": "只有标题，按占位稿归档。"
+    },
+    "A19": {
+      "repo": "MathBase",
+      "path": "知识扩展3 广义线性模型.md",
+      "t": "广义线性模型",
+      "note": "指数分布族与常用响应分布。与主页 GLM 稿高度重合，作为早期稿关联。"
+    },
+    "A20": {
+      "repo": "MathBase",
+      "path": "离散数学1    数理逻辑.md",
+      "t": "数理逻辑",
+      "note": "命题公式、赋值和真值表。用于区分假设、充分条件和反例。"
+    },
+    "A21": {
+      "repo": "MathBase",
+      "path": "离散数学2   集合论.md",
+      "t": "集合与关系",
+      "note": "集合代数、二元关系和映射，补充主页的集合基础。"
+    },
+    "A22": {
+      "repo": "MathBase",
+      "path": "离散数学3  代数结构.md",
+      "t": "代数结构",
+      "note": "同态、群、环与域。连到模运算和密码学课程，保留独立数学分支。"
+    },
+    "A23": {
+      "repo": "MathBase",
+      "path": "离散数学4 组合数学.md",
+      "t": "组合计数",
+      "note": "排列组合、多重集与二项式定理。"
+    },
+    "A24": {
+      "repo": "MathBase",
+      "path": "离散数学5     图论.md",
+      "t": "图论",
+      "note": "顶点、边、路径与连通性。可用来描述知识网络结构。"
+    },
+    "A25": {
+      "repo": "MathBase",
+      "path": "离散数学6 初等数论.md",
+      "t": "初等数论",
+      "note": "整除、最大公因数、同余与欧拉定理。连接模逆与模幂练习。"
+    },
+    "A26": {
+      "repo": "MathBase",
+      "path": "连续.md",
+      "t": "连续性",
+      "note": "间断点、连续性与区间性质。"
+    },
+    "A27": {
+      "repo": "MathBase",
+      "path": "高等代数 5  二次型.md",
+      "t": "二次型与合同变换",
+      "note": "标准形、正定性和坐标变换。用于读方向曲率与 EWC 二次惩罚。"
+    },
+    "A28": {
+      "repo": "MathBase",
+      "path": "高等代数1 向量组.md",
+      "t": "向量组与线性相关",
+      "note": "线性组合、张成与秩，支撑低秩适配。"
+    },
+    "A29": {
+      "repo": "MathBase",
+      "path": "高等代数1 矩阵.md",
+      "t": "矩阵运算与分解",
+      "note": "综合复习稿，包含基变换、对角化和最小二乘，与专题稿合并阅读。"
+    },
+    "A30": {
+      "repo": "MathBase",
+      "path": "高等代数2  行列式.md",
+      "t": "行列式",
+      "note": "排列、行列式性质和计算。连接矩阵可逆条件。"
+    },
+    "A31": {
+      "repo": "MathBase",
+      "path": "高等代数4 线性方程组.md",
+      "t": "线性方程组",
+      "note": "消元、齐次系统与解空间。"
+    },
+    "A32": {
+      "repo": "MathBase",
+      "path": "高等代数6  线性空间.md",
+      "t": "线性空间",
+      "note": "集合、映射、子空间与基。"
+    },
+    "A33": {
+      "repo": "MathBase",
+      "path": "高等代数7  线性变换.md",
+      "t": "线性变换与谱",
+      "note": "特征值、特征向量、核与像。与 Hessian 的谱分析相连。"
+    },
+    "A34": {
+      "repo": "MathBase",
+      "path": "高等代数9          欧几里得空间.md",
+      "t": "欧氏空间与正交投影",
+      "note": "内积、正交基、实对称矩阵对角化与子空间距离。连接检索相似度和最小二乘。"
+    },
+    "A35": {
+      "repo": "MathBase",
+      "path": "高等数学1 函数 极限 连续.md",
+      "t": "函数、极限与连续",
+      "note": "复合函数、逆函数、极限和连续性。作为微分与积分的前置单元。"
+    },
+    "A36": {
+      "repo": "MathBase",
+      "path": "高等数学2 一元函数微分学.md",
+      "t": "一元微分与 Taylor 公式",
+      "note": "把参数变化限制到一条直线上，可用一元微分研究方向曲率。"
+    },
+    "A37": {
+      "repo": "MathBase",
+      "path": "高等数学3 一元函数积分学.md",
+      "t": "一元积分",
+      "note": "定积分和变上限积分。连接有限位移下的梯度路径积分。"
+    },
+    "A38": {
+      "repo": "Cryptography",
+      "path": "README.md",
+      "t": "密码学实验目录",
+      "note": "本科课程的实验索引。归入离散数学，暂不涉及持续学习。"
+    },
+    "A39": {
+      "repo": "Cryptography",
+      "path": "1单表代换/求逆元/NiYuan.m",
+      "t": "模逆元",
+      "note": "模逆元课程练习。与多表代换目录下的同名程序内容相同。"
+    },
+    "A40": {
+      "repo": "Cryptography",
+      "path": "2多表代换密码/MoNiJuZhen.m",
+      "t": "模矩阵与可逆性",
+      "note": "模 26 的矩阵逆练习。可对照实数域可逆与模环上可逆的区别。"
+    },
+    "A41": {
+      "repo": "Cryptography",
+      "path": "3DES/DESJiaMi.m",
+      "t": "置换与布尔运算",
+      "note": "第三组课程练习为 DES，连接离散数学中的置换和布尔代数。"
+    },
+    "A42": {
+      "repo": "Cryptography",
+      "path": "4RSA/快速指数算法/KuaiSuZhiShu.m",
+      "t": "快速模幂",
+      "note": "模幂的 MATLAB 课程练习，配合同余和初等数论阅读。"
+    },
+    "A43": {
+      "repo": "Cryptography",
+      "path": "5ELGamal密码体制/Jia.m",
+      "t": "有限域与椭圆曲线",
+      "note": "课程目录含椭圆曲线点加法练习，先回到有限域和群运算。"
+    },
+    "O00": {
+      "repo": "Optimization_Algorithm",
+      "path": "README.md",
+      "t": "最优化课程总览",
+      "note": "一维搜索、无约束优化、二次与线性规划、对偶和罚函数。部分章节仅有图片或标题。"
+    },
+    "O01": {
+      "repo": "Optimization_Algorithm",
+      "path": "1一维搜索/2黄金分割法/golddiv.m",
+      "t": "黄金分割搜索",
+      "note": "在单峰区间内压缩搜索区间，区间长度可作为停止判据。"
+    },
+    "O02": {
+      "repo": "Optimization_Algorithm",
+      "path": "1一维搜索/6Wolfe不精确一维搜索/wolfe.m",
+      "t": "Wolfe 线搜索",
+      "note": "沿给定方向检验充分下降及斜率条件。用于区分方向选择与步长选择。"
+    },
+    "O03": {
+      "repo": "Optimization_Algorithm",
+      "path": "2无约束最优化方法/1最速下降法/GDMin.m",
+      "t": "正定二次型的最速下降",
+      "note": "从二次型沿负梯度精确搜索，考察曲率与步长的联系。"
+    },
+    "O04": {
+      "repo": "Optimization_Algorithm",
+      "path": "2无约束最优化方法/2牛顿法/Newton.m",
+      "t": "优化中的 Newton 法",
+      "note": "对标量目标连续求两次 Jacobian，联系局部二阶模型和 Hessian。"
+    },
+    "O05": {
+      "repo": "Optimization_Algorithm",
+      "path": "2无约束最优化方法/3共轭方向法/FR.m",
+      "t": "共轭梯度与一维搜索",
+      "note": "FR 方向递推结合黄金分割搜索。区分共轭性与一般欧氏正交性。"
+    },
+    "O06": {
+      "repo": "Optimization_Algorithm",
+      "path": "2无约束最优化方法/4拟牛顿法/BFGS.m",
+      "t": "BFGS 拟 Newton 更新",
+      "note": "用相邻迭代点的位移和梯度差构造逆 Hessian 近似。"
+    },
+    "O07": {
+      "repo": "Optimization_Algorithm",
+      "path": "2无约束最优化方法/4拟牛顿法/DFP.m",
+      "t": "DFP 拟 Newton 更新",
+      "note": "可与 BFGS 对照，核对割线条件及曲率分母的假设。"
+    },
+    "O08": {
+      "repo": "Optimization_Algorithm",
+      "path": "3约束最优化方法/有效集法解二次规划/qpact.m",
+      "t": "凸二次规划与有效集",
+      "note": "用等式与不等式刻画可行域，理解二次代价与硬约束的区别。"
+    },
+    "O09": {
+      "repo": "numerical-analysis-method",
+      "path": "1矩阵特征量/3矩阵的范数/FanShu.m",
+      "t": "矩阵范数与向量范数",
+      "note": "比较 1 范数、2 范数、无穷范数和 Frobenius 范数。"
+    },
+    "O10": {
+      "repo": "numerical-analysis-method",
+      "path": "1矩阵特征量/4矩阵的条件数/PuTiaoJianShu.m",
+      "t": "谱条件数",
+      "note": "计算示例矩阵的条件数，联系输入误差与线性求解敏感度。"
+    },
+    "O11": {
+      "repo": "numerical-analysis-method",
+      "path": "1矩阵特征量/5矩阵特征值和特征向量/乘幂法/ChengMi.m",
+      "t": "幂法与谱半径",
+      "note": "原例中最大代数特征值约 2.459901，谱范数约 3.463703。主模特征值为负，可用来检查曲率界。"
+    },
+    "O12": {
+      "repo": "numerical-analysis-method",
+      "path": "1矩阵特征量/6标准正交基/Borth.m",
+      "t": "标准正交基",
+      "note": "通过正交基的 Gram 矩阵检验列正交性，联系子空间投影。"
+    },
+    "O13": {
+      "repo": "numerical-analysis-method",
+      "path": "2矩阵分解/AdvanceLUDecomposition.m",
+      "t": "LU 分解",
+      "note": "考察分解与三角求解，作为直接法基础。"
+    },
+    "O14": {
+      "repo": "numerical-analysis-method",
+      "path": "5线性方程组求解/奇异值分解法/li6_11.m",
+      "t": "奇异值分解与线性求解",
+      "note": "从方阵 SVD 解方程的作业延伸到秩、奇异值与截断。"
+    },
+    "O15": {
+      "repo": "numerical-analysis-method",
+      "path": "5线性方程组求解/SOR松弛迭代/sor.m",
+      "t": "SOR 松弛迭代",
+      "note": "调整松弛参数并观察线性迭代的收敛性。"
+    },
+    "O16": {
+      "repo": "numerical-analysis-method",
+      "path": "3数据插值/多项式插值（拉格朗日插值插值）/lagrange1.m",
+      "t": "Lagrange 插值",
+      "note": "从离散节点构造插值基，区别于带残差的拟合。"
+    },
+    "O17": {
+      "repo": "numerical-analysis-method",
+      "path": "3数据插值/三次样条插值/SanCiYangTiao.m",
+      "t": "三次样条插值",
+      "note": "分段多项式与光滑拼接的课程例题。"
+    },
+    "O18": {
+      "repo": "numerical-analysis-method",
+      "path": "4曲线拟合/加权最小方差拟合/wlsfit.m",
+      "t": "加权多项式拟合",
+      "note": "从最小二乘推广到不同样本权重，比较拟合误差的定义。"
+    },
+    "O19": {
+      "repo": "numerical-analysis-method",
+      "path": "6非线性方程的数值方法/不动点迭代/fipt.m",
+      "t": "不动点迭代",
+      "note": "比较迭代差、方程残差与真实误差，明确停止准则。"
+    },
+    "O20": {
+      "repo": "numerical-analysis-method",
+      "path": "6非线性方程的数值方法/牛顿迭代法/Newton.m",
+      "t": "求根中的 Newton 法",
+      "note": "用函数值和导数求标量方程的根，与最优化中求梯度零点相区分。"
+    },
+    "O21": {
+      "repo": "numerical-analysis-method",
+      "path": "7非线性方程组/Broyden法/Broyden2.m",
+      "t": "Broyden 与非线性系统",
+      "note": "用残差变化和位移作秩一修正，联系拟 Newton 法的割线关系。"
+    },
+    "O22": {
+      "repo": "numerical-analysis-method",
+      "path": "7非线性方程组/8数值积分/复合辛普森求积/Simpson.m",
+      "t": "复合 Simpson 求积",
+      "note": "由沿途采样值估算积分。可延伸到损失路径积分的数值校验。"
+    },
+    "O23": {
+      "repo": "numerical-analysis-method",
+      "path": "7非线性方程组/8数值积分/龙贝格求积/romberg.m",
+      "t": "Romberg 求积",
+      "note": "通过网格加密和外推检验积分近似，区分数值结果与解析上界。"
+    },
+    "O24": {
+      "repo": "numerical-analysis-method",
+      "path": "10常微分方程数值解/RK4/RK4.m",
+      "t": "常微分方程与 RK4",
+      "note": "从同一时间步内四次斜率估计理解数值积分及误差阶。"
+    },
+    "D00": {
+      "repo": "Data-Science-Notes",
+      "path": "0.math/1.CS229/markdown/1.CS229-LinearAlgebra.md",
+      "t": "线性代数与矩阵微积分",
+      "note": "CS229 译稿。第 3 节含迹、范数、秩、二次型和谱，第 4 节含梯度、Hessian 和最小二乘。"
+    },
+    "D01": {
+      "repo": "Data-Science-Notes",
+      "path": "0.math/1.CS229/markdown/2.CS229-Prob.md",
+      "t": "概率论与协方差",
+      "note": "CS229 译稿。从条件概率、期望和方差进入协方差、随机向量与多元高斯。"
+    },
+    "D02": {
+      "repo": "Data-Science-Notes",
+      "path": "4.scipy/3.scipy-linalg.ipynb",
+      "t": "数值线性代数",
+      "note": "SciPy 练习。以线性方程组求解连接矩阵运算与数值算法。"
+    },
+    "D03": {
+      "repo": "Data-Science-Notes",
+      "path": "4.scipy/8.scipy-sparse.ipynb",
+      "t": "稀疏矩阵",
+      "note": "SciPy 练习。稀疏矩阵的存储形式可作为数值线性代数的独立分支。"
+    },
+    "D04": {
+      "repo": "Data-Science-Notes",
+      "path": "4.scipy/2.scipy-optimize.ipynb",
+      "t": "非线性方程与最小二乘",
+      "note": "SciPy 练习。区分方程求根和最小化残差，用于核对优化笔记。"
+    },
+    "D05": {
+      "repo": "Data-Science-Notes",
+      "path": "4.scipy/4.scipy-stats.ipynb",
+      "t": "概率分布与统计计算",
+      "note": "SciPy 练习。比较连续分布的数值计算与概率定义。"
+    },
+    "D06": {
+      "repo": "Data-Science-Notes",
+      "path": "5.data-visualization/1.matplotlib/plot_distribution/plot_distribution.ipynb",
+      "t": "概率分布可视化",
+      "note": "Matplotlib 示例。区分二项分布的概率质量与连续分布的密度。"
+    },
+    "D07": {
+      "repo": "Data-Science-Notes",
+      "path": "4.scipy/5.scipy-integrate.ipynb",
+      "t": "数值积分",
+      "note": "SciPy 练习。从体积计算进入积分近似，可迁移至路径积分的数值验证。"
+    },
+    "D08": {
+      "repo": "Data-Science-Notes",
+      "path": "4.scipy/7.scipy-interpolate.ipynb",
+      "t": "插值与函数近似",
+      "note": "SciPy 练习。连接一维插值与数值分析。"
+    },
+    "D09": {
+      "repo": "Data-Science-Notes",
+      "path": "4.scipy/6.scipy-signal.ipynb",
+      "t": "信号与滤波",
+      "note": "SciPy 练习。中值滤波与滤波器设计，保留为数学应用旁支。"
+    },
+    "D10": {
+      "repo": "Data-Science-Notes",
+      "path": "4.scipy/10.scipy-spatial.ipynb",
+      "t": "距离与近邻检索",
+      "note": "SciPy 练习。在固定表示下寻找近邻，为理解检索排名提供计算实例。"
+    },
+    "D11": {
+      "repo": "Data-Science-Notes",
+      "path": "8.deep-learning/PyTorch_beginner/60分钟入门PyTorch-2.AUTOGRAD.ipynb",
+      "t": "自动微分与计算图",
+      "note": "PyTorch 旧版中文教程。用于理解张量、梯度与反向求导，代码需复核版本。"
+    },
+    "D12": {
+      "repo": "Data-Science-Notes",
+      "path": "9.feature-engineering/4.特征缩放的效果：从词袋到_TF-IDF.ipynb",
+      "t": "特征缩放与 TF-IDF",
+      "note": "《面向机器学习的特征工程》译本配套示例。为文本检索提供稀疏表示参照。"
+    },
+    "D13": {
+      "repo": "Data-Science-Notes",
+      "path": "9.feature-engineering/6.降维：用_PCA_压缩数据集.ipynb",
+      "t": "PCA 与奇异值分解",
+      "note": "《面向机器学习的特征工程》译本配套示例。与主页 PCA 笔记对应，讨论降维、SVD 和压缩。"
+    }
+  },
+  "commits": {
+    "Optimization_Algorithm": "eff382cf092ebe7e669d6f8a0fcbe5e1b4816df3",
+    "MathBase": "5303ea341e99448d40757396f7a58dbc9547bd7d",
+    "Cryptography": "964a20413a6fe7495b07565322ec37b690e883cd",
+    "numerical-analysis-method": "361aa0638ef8ea0197d10f49b3bba41412010f5f",
+    "Data-Science-Notes": "302b3041f256192347795fc615a21b100c912bf8",
+    "zuti666.github.io": "729cf83a7a5dc0b923dcdab7f43521691f1600af"
+  }
+}

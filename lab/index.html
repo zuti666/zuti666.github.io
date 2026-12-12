@@ -1,0 +1,124 @@
+---
+layout: profile
+title: Research notebook · Liying Wang
+description: Six research notes and five interactive examples on adaptation, forgetting and agent memory.
+---
+<style>
+.lab-links {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px 26px;padding-bottom:32px}
+.lab-links a {border-top:2px solid var(--accent);padding:12px 0;font-weight:600}
+.lab-links small,.notebook small {color:var(--muted);letter-spacing:.08em;font:600 13px/1.5 monospace;margin-right:8px}
+.notebook {max-width:780px;padding:48px 0;overflow-wrap:anywhere}
+.notebook :is(article,section) {border-top:1px solid var(--line);margin-top:42px;padding-top:26px;scroll-margin-top:15px}
+.notebook h1,.notebook h2,.notebook h3 {line-height:1.24;letter-spacing:-.025em;margin:10px 0 16px}
+.notebook h1 {font-size:clamp(34px,5vw,52px)}
+.notebook h2 {font-size:30px}
+.notebook h3 {font-size:23px}
+.notebook p {margin:14px 0}
+.notebook .eq,.notebook fieldset {background:var(--soft);border:0;border-left:3px solid var(--accent);padding:16px;margin:20px 0;min-width:0}
+.notebook .eq {font:18px/1.6 Georgia,serif}
+.notebook label {display:grid;grid-template-columns:minmax(90px,1fr) 2fr 60px;align-items:center;gap:12px;margin:12px 0}
+.notebook input {width:100%;accent-color:var(--accent)}
+.notebook output {display:block;font-weight:600;color:var(--accent-deep)}
+.notebook meter {display:block;width:100%;height:18px}
+.notebook summary {cursor:pointer;color:var(--accent);font-weight:600;padding:10px 0}
+.notebook details {border-bottom:1px solid var(--line);padding:6px 0}
+.notebook .decision {border-left:3px solid #347963;padding-left:16px}
+</style>
+<div class="profile-shell notebook">
+<a href="/atlas/">Knowledge graph · 持续学习与数学 ↗</a><br>
+<small>LIYING WANG &nbsp; / &nbsp; RESEARCH NOTEBOOK</small>
+<h1>Learning from experience</h1>
+<p>When a system changes its answer, what changed inside it? Start with a single gradient step, follow a prediction across tasks, then ask what an agent should keep.</p>
+<nav class="lab-links" aria-label="Notebook sections"><a href="/lab/#experiments"><small>01</small> Interactive Experiments ↗</a>
+<a href="/lab/#notes"><small>02</small> Research Notes ↗</a>
+<a href="/lab/#questions"><small>03</small> Open Questions ↗</a></nav>
+<section id="experiments"><h2>Interactive Experiments</h2>
+<p>These are deterministic toy calculations. Each isolates one assumption. The proposed model experiments below remain open.</p>
+<noscript>Enable JavaScript for the sliders. All worked examples are available in the notes.</noscript>
+<fieldset id="demo-lora"><a href="#lora"><strong>One factor step ↘</strong></a>
+<label>Scale c<input type="range" min="0.5" max="4" step="0.1" value="2"><span>2</span></label>
+<output aria-live="polite"></output></fieldset>
+<fieldset id="demo-curvature"><a href="#curvature"><strong>A quadratic loss ↘</strong></a>
+<label>Curvature k<input type="range" min="0" max="5" step="0.1" value="1"><span>1</span></label>
+<label>Step |d|<input type="range" min="0.01" max="0.3" step="0.01" value="0.1"><span>0.1</span></label>
+<output aria-live="polite"></output></fieldset>
+<fieldset id="demo-forgetting"><a href="#forgetting"><strong>One old image ↘</strong></a>
+<label>New logit<input type="range" min="0" max="4" step="0.1" value="2.1"><span>2.1</span></label>
+<output aria-live="polite"></output></fieldset>
+<fieldset id="demo-memory"><a href="#memory"><strong>A retrieved hint ↘</strong></a>
+<label>Relevant (%)<input type="range" min="0" max="100" step="1" value="60"><span>60</span></label>
+<output aria-live="polite"></output></fieldset>
+<fieldset id="demo-cost"><a href="#cost"><strong>Cost over time ↘</strong></a>
+<label>Reuses<input type="range" min="1" max="100" step="1" value="30"><span>30</span></label>
+<label>With lookup<input type="range" min="2" max="16" step="1" value="8"><span>8</span></label>
+<output aria-live="polite"></output></fieldset>
+</section>
+<section id="notes"><h2>Research Notes</h2>
+<ol><li><a href="#lora">What Exactly Does LoRA Constrain?</a></li>
+<li><a href="#curvature">When Does a Gradient Stop Being Trustworthy?</a></li>
+<li><a href="#forgetting">Where Does Forgetting Actually Happen?</a></li>
+<li><a href="#memory">Does an Agent Really Learn from Memory?</a></li>
+<li><a href="#weights">When Should an Agent Update Its Weights?</a></li>
+<li><a href="#cost">The Cost of Remembering</a></li></ol>
+<p>Background reading in Chinese · <a href="/#notes">Loss derivatives and second-order curvature</a>. Related work · <a href="/#fs-ewc">FS-EWC</a> and <a href="/#qdc">Query Drift Compensation</a>.</p>
+<article id="lora">
+<small>01 / FACTOR GEOMETRY</small>
+<h3>What Exactly Does LoRA Constrain?</h3>
+<p>A low rank limits the rank of the adapter matrix BA. It says little about the size of that matrix or the geometry of a step taken in its factors. Even the difference between two rank-r adapters can have rank 2r when the dimensions permit it.</p><p>Take a scalar adapter with w = ba, loss ½w² and w = 1. Set a = c and b = 1/c. Every positive c gives exactly the same prediction. The gradients with respect to a and b are b and a at this point. Update both simultaneously with step size η.</p>
+<p class="eq">w′ = (b − ηa)(a − ηb) = 1 − η(c² + c⁻²) + η²</p><p>At η = 0.1, c = 1 gives 0.81 and c = 2 gives 0.585. The two starting losses and effective gradients agree. The factor steps induce different effective updates. The scalar case isolates scale dependence. It cannot tell us how often this matters in a transformer.</p>
+<p><strong>Smallest test.</strong> Rescale a nonzero adapter at one checkpoint. Check logits before stepping, disable dropout, reset optimizer state and reuse the same batch. Compare the effective update norms and their cosine, then repeat with matched norms.</p>
+<p><a href="https://arxiv.org/abs/2106.09685">LoRA · Hu et al.</a> · <a href="#demo-lora">Try the calculation</a> · <a href="#test-lora">Decision rule</a></p>
+</article>
+<article id="curvature">
+<small>02 / LOCAL PREDICTION</small>
+<h3>When Does a Gradient Stop Being Trustworthy?</h3>
+<p>A gradient predicts the slope at one point. To trust a step, I also need to know how much that slope changes along the proposed path. A large error in a direction the optimizer never takes may have little practical consequence.</p><p>For a twice continuously differentiable loss, integrate the directional derivative along d. Subtract the initial slope and integrate again. The exact remainder is a weighted average of directional curvature.</p>
+<p class="eq">L(θ+d) − L(θ) − gᵀd = ∫₀¹ (1−t) dᵀH(θ+td)d dt</p><p>With L(x) = 0.01x + ½kx² at zero, d = −0.1 predicts −0.001. At k = 1 the true change is +0.004. At the same gradient and k = 0 the prediction is exact. A Hessian measured only at the starting point generally cannot bound the whole path.</p>
+<p><strong>Smallest test.</strong> Freeze a batch and checkpoint. Compare the actual update direction with equal-length random directions at three radii. Record signed error and sign reversals. Halving the radius quarters the error on this quadratic.</p>
+<p><a href="/#notes">Earlier derivations · Chinese notes</a> · <a href="#demo-curvature">Try the calculation</a> · <a href="#test-curvature">Decision rule</a></p>
+</article>
+<article id="forgetting">
+<small>03 / CLASS COMPETITION</small>
+<h3>Where Does Forgetting Actually Happen?</h3>
+<p>Suppose an old image has logits 2.0 for its true class and 1.6 for its strongest old rival. Add a new class scoring 2.1. The prediction changes although every old logit and the entire feature vector remain identical.</p><p>Separate two events. First, the true label must beat the other old labels. Second, it must beat all the new labels. With a fixed tie rule, the accuracy difference between masked and full evaluation counts examples lost to the expanded candidate set.</p>
+<p class="eq">A(old labels only) − A(all labels) = P(correct among old, wrong overall)</p><p>This gap measures competition. It cannot establish miscalibration by itself. A genuinely similar new class can also win. Conversely, a drop under the old mask can arise from movements in the old classifier rows even with a frozen encoder.</p>
+<p><strong>Smallest test.</strong> Cache frozen CIFAR-100 features for a fixed 50 + 50 split. Fit the first head once, freeze its rows and append new rows. On identical old images measure both accuracies and the old versus new margin. Check against a joint head on the same features.</p>
+<p><a href="https://arxiv.org/abs/1905.13260">Large Scale Incremental Learning · Wu et al.</a> · <a href="#demo-forgetting">Try the calculation</a> · <a href="#test-forgetting">Decision rule</a></p>
+</article>
+<article id="memory">
+<small>04 / RETRIEVAL</small>
+<h3>Does an Agent Really Learn from Memory?</h3>
+<p>An agent that succeeds after reading yesterday’s solution might have copied an answer, applied a procedure or simply benefited from another attempt. These imply different predictions once the objects or rules change.</p><p>Imagine an agent that recorded “look in the top drawer first.” A new room keeps the drawer but changes its contents. A stronger test changes the cabinet layout while preserving the general search procedure. Hold out entire layouts before collecting memories.</p>
+<p class="eq">Expected change = p × benefit − (1 − p) × harm</p><p>In the toy model p is the fraction of relevant retrievals. If a useful hint adds 10 percentage points and a misleading one loses 20, relevance must exceed two thirds for a positive mean. The numbers are assumptions. A real evaluation must estimate both effects.</p>
+<p><strong>Smallest test.</strong> Replay paired tasks from the same initial state with no memory, relevant memory and length-matched shuffled memory. Freeze weights, cap total tokens and actions, and log whether each retrieved hint was followed. Add a fresh session without retrieval.</p>
+<p><a href="https://arxiv.org/abs/2303.11366">Reflexion · Shinn et al.</a> · <a href="#demo-memory">Try the calculation</a> · <a href="#test-memory">Decision rule</a></p>
+</article>
+<article id="weights">
+<small>05 / CONSOLIDATION</small>
+<h3>When Should an Agent Update Its Weights?</h3>
+<p>Consider two experiences from the same task. A parcel goes to counter three today. A clerk checks the destination before choosing a counter. The first fact expires as soon as the counter changes. The second procedure may transfer to other buildings.</p><p>I would separate how often an experience recurs from how long it remains valid. A frequent but volatile fact can be expensive to correct. A stable procedure may still be cheaper to retrieve than to train.</p>
+<p class="eq">Net advantage = transfer gain − old-task loss penalty − update and correction costs</p><p>This is a decision criterion. Putting performance and compute on one scale requires explicit preferences. Without them, report the components separately and compare options at matched quality.</p>
+<p><strong>Smallest test.</strong> Give retrieval and a small adapter the same demonstrations. Include a frozen baseline. Test held-out paraphrases, new instances, a rule reversal and unrelated old tasks. Disable retrieval for the adapter-only evaluation. Charge training and later corrections to their respective arms.</p>
+<p><a href="https://arxiv.org/abs/2312.05934">Fine-Tuning or Retrieval? · Ovadia et al.</a> · <a href="#demo-cost">Try the calculation</a> · <a href="#test-weights">Decision rule</a></p>
+</article>
+<article id="cost">
+<small>06 / AMORTIZATION</small>
+<h3>The Cost of Remembering</h3>
+<p>A short successful rollout can conceal expensive preparation. Suppose writing and validating a skill costs 120 units. An ordinary attempt costs 12. With the skill it costs 8 including lookup. After 30 uses the totals tie. Savings begin on use 31.</p><p>Let W be one-time preparation cost, B baseline cost per use and R recurring cost with memory. All costs must share a unit. With equal success rates and stationary costs, strict savings require</p>
+<p class="eq">N(B − R) > W</p><p>If B ≤ R there is no finite break-even point for positive W. Even a useful skill might expire before amortizing its cost. Retries, stale entries and maintenance belong in the accounting.</p>
+<p><strong>Smallest test.</strong> Replay a fixed task stream in time order. Track cumulative costs including failed episodes, successful completions and tail latency. Compare cost per success at a common quality threshold. Report zero successes separately.</p>
+<p><a href="#weights">Related decision · Updating weights</a> · <a href="#demo-cost">Try the calculation</a> · <a href="#test-cost">Decision rule</a></p>
+</article>
+</section>
+<section id="questions"><h2>Open Questions</h2>
+<p>Two universal claims fail in simple examples. Their practical importance is still open. For each new test, keep the controls fixed and record what would change the decision.</p>
+<article id="test-lora"><small>01 / COUNTEREXAMPLE · SCOPE OPEN</small><h3>Do equivalent adapters take equivalent SGD steps?</h3><div class="decision"><p><strong>Stop.</strong> Close the universal claim of identical factor-SGD dynamics. If matching effective step lengths removes the observed loss gap, drop the directional explanation for that checkpoint.</p><p><strong>Reopen.</strong> Revisit direction only with a matrix example showing residual disagreement at matched length.</p></div><a href="#lora">Read the setup ↑</a></article>
+<article id="test-curvature"><small>02 / COUNTEREXAMPLE · SCOPE OPEN</small><h3>Can a small gradient certify a finite step?</h3><div class="decision"><p><strong>Stop.</strong> Retire the claim that a small gradient guarantees stability. Stop pursuing curvature as an explanation of failed steps if actual steps have negligible error at the operating radius.</p><p><strong>Reopen.</strong> Reopen when reproducible sign reversals occur on the optimizer path. Keep the coordinate system fixed.</p></div><a href="#curvature">Read the setup ↑</a></article>
+<article id="test-forgetting"><small>03 / PROPOSED TEST</small><h3>Can old accuracy fall with an identical encoder?</h3><div class="decision"><p><strong>Stop.</strong> If old logits change in the frozen-row control, stop and debug the pipeline. If masking recovers all losses, set aside representation drift for this control.</p><p><strong>Reopen.</strong> Unfreeze the encoder in a separate run. Compare old and new features with a fixed probe before attributing a residual gap to feature drift.</p></div><a href="#forgetting">Read the setup ↑</a></article>
+<article id="test-memory"><small>04 / PROPOSED TEST</small><h3>Does a retrieved rule help on a new task?</h3><div class="decision"><p><strong>Stop.</strong> If shuffling preserves the advantage, withdraw the content-specific explanation. If gains disappear without access, report retrieval dependence and leave parameter learning unclaimed.</p><p><strong>Reopen.</strong> Reopen transfer when relevant memory beats both controls on unseen layouts under the same budget.</p></div><a href="#memory">Read the setup ↑</a></article>
+<article id="test-weights"><small>05 / PROPOSED TEST</small><h3>Which experiences survive a change of rules?</h3><div class="decision"><p><strong>Stop.</strong> Drop the update proposal if retrieval matches or exceeds its quality on every slice at equal or lower total cost. Treat uncertain comparisons as unresolved.</p><p><strong>Reopen.</strong> Reopen if reuse grows or a latency constraint makes repeated retrieval impractical. Carry the rule reversal test forward.</p></div><a href="#weights">Read the setup ↑</a></article>
+<article id="test-cost"><small>06 / PROPOSED TEST</small><h3>How many reuses pay for a memory?</h3><div class="decision"><p><strong>Stop.</strong> Stop scaling storage if the best plausible reuse count before expiry cannot cover the write cost at matched quality.</p><p><strong>Reopen.</strong> Reopen if measured lookup cost falls, the validity window grows or the memory improves success enough to change the comparison.</p></div><a href="#cost">Read the setup ↑</a></article>
+<p><strong>Next test.</strong> Start with frozen features and frozen old rows. This control needs no encoder retraining. If identical logits and a fixed tie rule yield different predictions for the same candidates, inspect the label mapping and evaluation code.</p>
+<p><a href="mailto:{{ site.data.profile.email }}">Discuss a control or counterexample</a> · <a href="#notes">Notes ↑</a> · <a href="/">Home</a></p>
+</section></div>
+<script src="/lab/calculations.js" defer></script>

@@ -10,7 +10,7 @@ description: Liying Wang is a PhD researcher in the LAMP group at CVC and UAB, s
     <p class="hero-role">{{ profile.role }}</p>
     <p class="hero-affiliation"><a href="https://www.cvc.uab.es/" target="_blank" rel="noopener noreferrer">Computer Vision Center</a> · <a href="https://www.uab.cat/" target="_blank" rel="noopener noreferrer">Universitat Autònoma de Barcelona</a></p>
     <p class="hero-group">Member of the <a href="{{ profile.group_url }}" target="_blank" rel="noopener noreferrer">{{ profile.group }}</a> group.</p>
-    <p class="hero-summary">{{ profile.summary }}</p>
+    <p class="hero-summary"><strong>How do intelligent systems learn from experience?</strong><br>I study continual learning, neural adaptation, and memory through controlled experiments and mechanistic analysis. I also investigate how updated retrieval models can work with earlier document embeddings.</p>
     <p class="group-context">LAMP studies continual learning and image generation.</p>
     <nav class="hero-links" aria-label="Personal links">
       <a href="mailto:{{ profile.email }}">Email</a>
@@ -24,6 +24,16 @@ description: Liying Wang is a PhD researcher in the LAMP group at CVC and UAB, s
   </div>
 </section>
 
+<section class="profile-shell" id="atlas" aria-labelledby="atlas-heading">
+  <div class="section-heading"><h2 id="atlas-heading"><a href="{{ '/atlas/' | relative_url }}">Continual Learning through Mathematics</a></h2></div>
+  <p class="section-intro">Explore an interactive map of mathematical ideas and continual learning questions, with derivations in Chinese and short experiments in English.</p>
+  <nav aria-label="Research atlas" class="hero-links" style="margin-bottom:36px">
+    <a href="{{ '/atlas/' | relative_url }}">Knowledge Graph</a>
+    <a href="{{ '/atlas/#notes' | relative_url }}">Research Notes</a>
+    <a href="{{ '/lab/#experiments' | relative_url }}">Interactive Experiments</a>
+    <a href="{{ '/lab/#questions' | relative_url }}">Open Questions</a>
+  </nav>
+</section>
 <section class="research-section profile-shell" id="research" aria-labelledby="research-title">
   <div class="section-heading"><h2 id="research-title">Selected publications</h2></div>
   {% for work in site.data.research %}
@@ -72,7 +82,7 @@ description: Liying Wang is a PhD researcher in the LAMP group at CVC and UAB, s
 {% endif %}
 
 <section class="notes-section profile-shell" id="notes" aria-labelledby="notes-title">
-  <div class="section-heading"><h2 id="notes-title">Selected notes</h2><a class="section-link" href="{{ '/blog/' | relative_url }}">All notes <span aria-hidden="true">↗</span></a></div>
+  <div class="section-heading"><h2 id="notes-title">Selected notes</h2><a class="section-link" href="{{ '/blog/' | relative_url }}">Blog <span aria-hidden="true">↗</span></a></div>
   <p class="section-intro">Notes on mathematics and machine learning, written in Chinese.</p>
   <div class="note-list">
     {% for note in site.data.notes %}

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>持续学习与数学 · Liying Wang</title>
+<meta name="description" content="沿着数学知识和持续学习问题阅读 13 篇中文笔记，探索曲率、Fisher、LoRA、检索与五个早期数学项目。">
+<style>
+*{box-sizing:border-box}html{--fg:#1a303e;--accent:#08655f;--sub:#556978;--border:#d9e2e3;--cl:#9a4a22;--blue:#245c9e;--tint:#edf5f2;--paper:#fff;--line:#c1d1d1}
+body{margin:0;color:var(--fg);background:#fafbf9;font:15px/1.7 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}main,header,footer{max-width:1320px;padding:0 4vw;margin:auto}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}small,.hint{color:var(--sub);font-size:13px}.eyebrow,.num{font:600 12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.045em;color:var(--accent)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d59b44;outline-offset:3px}h1,h2,h3,p{margin:0}p+p{margin-top:11px}h1,h2,h3{line-height:1.4}h1{font-size:clamp(29px,3vw,40px);font-family:"Noto Serif CJK SC","Songti SC",serif;margin:3px 0 7px;letter-spacing:.03em}h2{font-size:23px;margin:6px 0 12px}h3{font-size:17px;margin:20px 0 7px}.top{min-height:60px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}.brand{font-size:18px;font-weight:700;color:var(--fg)}.top a+a{margin-left:18px}.intro{display:flex;justify-content:space-between;align-items:center;padding:23px 0}.intro p{font-size:14px;color:var(--sub)}.stats{display:flex;flex-wrap:wrap}.stats span{font-size:12px;padding:0 16px;color:var(--sub);border-left:1px solid var(--line)}.stats b{display:block;font:normal 30px Georgia,serif;color:var(--fg);margin-bottom:3px}nav{display:flex;align-items:center;border-bottom:1px solid var(--border);flex-wrap:wrap;margin-bottom:20px}nav a{display:inline-block;margin-right:28px;padding:10px 0;font-weight:600;color:var(--sub);border-bottom:3px solid transparent}nav a.on{color:var(--accent);border-color:var(--accent)}.split{display:grid;grid-template-columns:266px minmax(0,1fr);gap:22px;align-items:start}.rail,.box{background:#fff;border:1px solid var(--border);border-radius:8px;min-width:0}.rail{max-height:calc(100vh - 45px);overflow:auto;padding:16px;position:sticky;top:15px;scrollbar-width:thin}.rail summary{cursor:pointer;font-weight:650;font-size:14px;margin:6px 0;color:var(--accent)}.rail .tree-c summary,.tree-c .num{color:var(--cl)}.rail .item{display:block;padding:6px 8px;margin:3px 0;border-radius:4px;font-size:13px;line-height:1.45;color:var(--fg);border-left:2px solid transparent}.num{display:inline-block;margin-right:8px}.rail .item.active,.rail .item:hover{background:var(--tint);border-color:var(--accent);text-decoration:none}.rail h3{margin:8px 0;font-size:15px}.rail .group{border-top:1px solid var(--border);padding-top:8px;margin-top:12px}.box{padding:21px 24px;margin-bottom:16px}.box .title{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}.box p{max-width:75ch}.net{display:block;max-width:850px;margin:2px auto 10px;overflow:auto}.net svg{width:100%;display:block;min-width:620px}.net a:hover rect,.net a:focus rect{stroke:#285a66;stroke-width:2}.net a{text-decoration:none}.equation{border-left:3px solid var(--accent);padding:11px 15px;margin:14px 0;background:var(--tint);font:17px/1.55 Georgia,"Noto Serif CJK SC",serif;overflow-wrap:anywhere}.chip{display:inline-block;border:1px solid #c9dbd9;padding:4px 8px;border-radius:5px;margin:3px 5px 3px 0;color:var(--accent);font-size:13px;background:#fff}.chip.c{color:var(--cl);border-color:#e6d6c6}.chip:hover{background:#f0f5f4}.entry{display:block;padding:11px 0;border-top:1px solid var(--border);overflow-wrap:anywhere}.entry>a{font-weight:550}.eqtag{font-weight:600;color:var(--accent);margin-bottom:4px}.box details{margin:14px 0}.box summary{cursor:pointer;font-weight:600}.path{font-size:12px;color:var(--sub)}.links a{margin-right:12px}.reader{max-width:840px;padding:26px 34px}.reader p,.reader li{font-size:16px;line-height:1.95}.reader h2{font-size:26px;margin:6px 0 18px}.reader h3{margin-top:25px}.reader article{border-bottom:1px solid var(--border);padding-bottom:20px;overflow-wrap:anywhere}.reader article p{margin:12px 0}.reader article strong{color:var(--accent)}.mathinline,.mathline{font-family:"Cambria Math","Times New Roman",serif}.mathline{display:block;white-space:nowrap;text-align:center;line-height:1.75}.mathline .op,.mathinline .op{margin:0 .06em}.duo,.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.25}.duo{font-size:.72em}.frac>span:first-child{border-bottom:1px solid}.mtable{display:inline-table;vertical-align:middle}.mtr{display:table-row}.mtd{display:table-cell;padding:1px 5px;text-align:right}.mathline{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:10px 4px;margin:10px 0;font-size:1.08em}math annotation{display:none}.pager,.toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:15px 0}.toolbar>*{margin:4px 8px 4px 0}input,select{background:white;border:1px solid #afc4c6;border-radius:5px;font:inherit;padding:8px;max-width:100%}input{flex:1;min-width:120px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.matrix{overflow:auto}table{border-collapse:collapse;font-size:14px;min-width:610px;width:100%;text-align:center}td,th{border-bottom:1px solid #e6eceb;padding:5px}th:first-child{text-align:left}td a{display:block;color:var(--accent)}td a:hover{background:var(--tint);text-decoration:none}.offline{padding:12px 0;font-size:14px}footer{margin-top:20px;padding-bottom:30px;color:var(--sub);font-size:13px}footer p{border-top:1px solid var(--border);padding:14px 0}.mini{display:none}.tree-c .active{color:var(--cl)}[hidden]{display:none!important}.limit{max-width:940px;margin:auto}.badge{color:var(--accent);font-size:12px;background:var(--tint);border-radius:4px;padding:4px 8px}.summary{background:#f4f7f6;padding:14px 18px;margin:15px 0;border-radius:5px}
+@media(max-width:900px){.split{grid-template-columns:228px minmax(0,1fr);gap:12px}.box{padding:17px}.stats span{padding:0 8px}.intro{align-items:flex-start;flex-direction:column}.stats{margin-top:15px}.stats span:first-child{padding-left:0;border:0}.stats b{font-size:23px}.grid{grid-template-columns:1fr}}
+@media(max-width:740px){.split{display:block}.rail{position:static;max-height:44vh;margin-bottom:12px}.rail:not(.open){display:none}.mini{display:block;font:inherit;border:1px solid var(--border);background:#fff;color:var(--accent);width:100%;padding:8px;margin-bottom:10px;border-radius:5px}.intro{padding:16px 0 6px}.top{min-height:48px}.top a{font-size:13px}.top a+a{margin-left:10px}.brand{font-size:15px!important}nav a{font-size:14px;margin-right:14px}nav{margin-bottom:12px}.reader h2{font-size:22px}.reader p{font-size:15px}.net svg{min-width:540px}.box h2{font-size:21px}.box{padding:15px}.stats span{font-size:11px}}@media print{header,footer,.rail,.mini,.pager{display:none}.split,.box{display:block}.reader{max-width:none;border:0}}
+.compact{text-align:center}.compact h3{font-size:13px;font-weight:500;color:var(--sub);margin-top:12px}.compact .chip{font-size:12px;padding:4px 6px}.focusnode{background:#1b4651;color:#fff;padding:6px;border-radius:4px;margin:12px auto;width:90%}.compact{margin-bottom:10px}.compact:before{content:''}
+</style></head>
+<body>
+<header>
+<div class="top"><a class="brand" href="https://zuti666.github.io/">Liying Wang</a><div><a href="https://zuti666.github.io/#research">Publications</a><a href="https://zuti666.github.io/lab/">Experiments ↗</a></div></div>
+<div class="intro"><div><div class="eyebrow">CONTINUAL LEARNING THROUGH MATHEMATICS</div><h1>持续学习与数学</h1><p>从数学概念出发，追踪一次参数更新怎样改变预测与记忆。</p></div><div class="stats" id="stats"></div></div>
+<nav id="tabs"><a href="#M07">知识图谱</a><a href="#notes">研究笔记</a><a href="#matrix">跨层关系</a><a href="#archive">原文索引</a></nav>
+</header>
+<main id="stage"></main>
+<noscript>请启用 JavaScript 以使用交互图谱，或<a href="https://github.com/zuti666/zuti666.github.io/blob/master/_atlas/reader.md">直接阅读 Markdown 合集</a>。</noscript>
+<footer><p>数学层按前置知识组织，持续学习层按研究问题组织。目录中的连接表示推导或应用关系，实验建议仍需验证。<a href="https://github.com/zuti666/zuti666.github.io/blob/master/_atlas/reader.md">阅读 Markdown 合集 ↗</a></p></footer>
+<template id="content">@@ARTICLES@@</template>
+<script>
+'use strict';
+const data=@@DATA@@;
+const {nodes,sources,chapters,cross,commits}=data, $=s=>document.querySelector(s),stage=$('#stage'), N=Object.fromEntries(nodes.map(n=>[n.id,n])),M=nodes.filter(n=>n.id[0]==='M'),C=nodes.filter(n=>n.id[0]==='C'),lessons=Object.values(chapters).sort((a,b)=>Number(a.id)-Number(b.id));
+const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const chips=ids=>ids.map(id=>'<a class="chip '+id[0].toLowerCase()+'" href="#'+id+'">'+id+' · '+esc(N[id].name)+'</a>').join('');
+const src=(id,reverse=false)=>{let r=sources[id];return '<div class="entry"><div class="path">'+id+'　/　'+r.repo+'</div><a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.t)+' ↗</a><div class="hint">'+esc(r.note)+'</div>'+(reverse?chips(nodes.filter(n=>n.src.includes(id)).map(n=>n.id)):'')+'</div>'};
+const reading=id=>'<a class="entry" href="#read-'+id+'"><span class="num">'+id+'</span>'+esc(chapters[id].title)+'</a>';
+const dest=(id,t,active)=>'<a class="item '+(active?'active':'')+'" href="#'+id+'">'+t+'</a>';
+const tags=(label,a)=>a.length?'<h3>'+label+'</h3>'+chips(a):'';
+const stats=[[M.length,'数学主题'],[C.length,'研究问题'],[lessons.length,'专题笔记'],[Object.keys(sources).length,'来源路径']];
+$('#stats').innerHTML=stats.map(a=>'<span><b>'+a[0]+'</b>'+a[1]+'</span>').join('');
+function split(left,right){return '<div class="split"><div class="rail-wrap" style="display:contents"><button class="mini" id="toggle" aria-expanded="false">浏览目录 ▾</button><aside class="rail">'+left+'</aside></div><div>'+right+'</div></div>'}
+function tree(id){let result='';for(let list of [M,C]){
+ result+='<div class="tree-'+list[0].id[0].toLowerCase()+'"><h3>'+(list===M?'01　数学基础':'02　持续学习')+'</h3>';
+ for(let g of new Set(list.map(n=>n.group))){let subset=list.filter(n=>n.group===g);
+ result+='<details '+(subset.some(n=>n.id===id)||g==="对象与分布"||g==="保护与兼容"?'open':'')+'><summary>'+g+'</summary>'+subset.map(n=>dest(n.id,'<span class="num">'+n.id+'</span>'+esc(n.name),id===n.id)).join('')+'</details>'}
+ result+='</div>'}return result}
+function chart(n,down,adj){
+ let left=n.pre,right=n.id[0]==='M'?down:adj.map(a=>a[0]===n.id?a[1]:a[0]);
+ if(window.innerWidth<650){
+  return '<div class="compact">'+tags(n.id[0]==='M'?'数学前置':'数学依据',left)+'<div class="focusnode">'+n.id+' · '+esc(n.name)+'</div>'+tags(n.id[0]==='M'?'后续推导与应用':'相邻研究问题',right)+'</div>'
+ }
+ let h=64*Math.max(left.length,right.length,2)+34,mid=h/2+12;
+ function label(id,x,y,central=false){
+ const name=N[id].name,c=id[0]==='C',width=central?194:212,size=Math.min(15,Math.floor((width-10)/Array.from(name).reduce((a,b)=>a+(b.charCodeAt(0)>255?1:.56),0)));
+ return '<a href="#'+id+'" aria-label="'+esc(name)+'"><g transform="translate('+x+' '+y+')"><rect x="'+(-width/2)+'" y="-25" width="'+width+'" height="50" rx="6" fill="'+(central?(c?'#873f20':'#105651'):(c?'#f8eadd':'#e6f2ee'))+'"/><text y="-6" font-size="12" fill="'+(central?'#fff':c?'#874824':'#11706b')+'">'+id+'</text><text y="14" font-size="'+size+'" fill="'+(central?'#fff':'#102e38')+'">'+esc(name)+'</text></g></a>'}
+ let edge='',labels='';
+ [left,right].forEach((list,j)=>list.forEach((id,i)=>{
+ let y=mid+(i-(list.length-1)/2)*64,dx=j?545:213,cx=j?476:282,k=(dx+cx)/2;
+ edge+='<path d="M'+dx+' '+y+' C '+k+' '+y+', '+k+' '+mid+', '+cx+' '+mid+'" fill="none" stroke="'+(id[0]==='C'?'#ca9472':'#80aaa5')+'" stroke-width="1.6"/>';
+ labels+=label(id,j?651:107,y)
+ }));
+ return '<div class="net"><svg viewBox="0 0 758 '+h+'" style="text-anchor:middle" aria-label="主题依赖图"><text x="107" y="16" font-size="13" fill="#466169">'+(n.id[0]==='M'?'数学前置':'数学依据')+'</text><text x="651" y="16" font-size="13" fill="#466169">'+(n.id[0]==='M'?'后续推导与应用':'相邻研究问题')+'</text>'+edge+labels+label(n.id,379,mid,true)+'</svg></div>'
+}
+function graph(n){
+ let id=n.id, down=nodes.filter(x=>x.pre.includes(id)).map(x=>x.id),adj=cross.filter(a=>a[0]===id||a[1]===id),math=id[0]==='M',less=lessons.filter(l=>l.nodes.includes(id));
+ let right='<section class="box"><div class="title"><span class="eyebrow">'+id+'　/　'+n.group+'</span><span class="badge">'+(math?'数学层':'持续学习层')+'</span></div><h2>'+esc(n.name)+'</h2><p>'+esc(n.q)+'</p>'+chart(n,down,adj)+'<div class="hint">点选图中节点跳转。绿色表示数学，棕色表示持续学习。</div></section>';
+ right+='<section class="box"><p>'+esc(n.desc)+'</p><div class="equation">'+esc(n.eq)+'</div><div class="eqtag">'+(math?'推导检查':'验证与停止条件')+'</div><p>'+esc(n.test)+'</p>';
+ if(less.length)right+='<h3>专题笔记</h3>'+less.map(l=>reading(l.id)).join('');
+ if(['C05','C06'].includes(id))right+='<p class="links"><a href="'+(id==='C05'?'https://arxiv.org/abs/2610.37145':'https://proceedings.mlr.press/v330/goswami26a.html')+'">相关论文 ↗</a></p>';
+ if(adj.length)right+='<h3>可以对照的问题</h3>'+adj.map(([a,b,r])=>'<p>'+chips([a===id?b:a])+esc(r)+'</p>').join('');
+ if(math&&!down.some(s=>s[0]==='C'))right+='<p class="hint">本版未为此主题添加直接的持续学习应用边。</p>';
+ right+='<h3>原文与练习 · '+n.src.length+'</h3>'+n.src.map(s=>src(s)).join('')+'</section>';
+ return split(tree(id),right)}
+
+function book(id){
+ let l=chapters[id],i=lessons.indexOf(l),menu='<h3>专题阅读</h3>'+lessons.map((c,j)=>([0,5,7,10].includes(j)?'<div class="group eyebrow">'+({0:"二阶曲率",5:"Fisher 信息",7:"更新与保护",10:"研究问题与支线"})[j]+'</div>':'')+dest('read-'+c.id,'<span class="num">'+c.id+'</span>'+esc(c.title),id===c.id)).join('');
+ let page='<section class="box reader"><div class="eyebrow">'+id+'　/　'+l.series+'</div><h2>'+esc(l.title)+'</h2>'+$('#content').content.querySelector('#text-'+id).outerHTML+'<div class="pager">'+(i>0?'<a href="#read-'+lessons[i-1].id+'">← 上一篇</a>':'<a href="#notes">全部笔记</a>')+(i<lessons.length-1?'<a href="#read-'+lessons[i+1].id+'">下一篇 · '+(lessons[i+1].series)+' →</a>':'<a href="#notes">返回索引</a>')+'</div>'+tags('图谱中的位置',l.nodes)+'<h3>原文与练习</h3>'+l.src.map(s=>src(s)).join('')+'</section>';
+ return split(menu,page)}
+function notes(){return '<div class="limit"><section class="box"><div class="eyebrow">01–07　 /　原稿重读</div><h2>从一次前向计算到 Fisher 信息</h2><p>先确定求导对象，再区分方向曲率、模型二阶项和梯度二阶矩。每篇末尾保留原始笔记与检查方法。</p>'+lessons.slice(0,7).map(c=>reading(c.id)).join('')+'</section><section class="box"><div class="eyebrow">08–13　 /　跨项目笔记</div><h2>从课程作业到研究判断</h2>'+lessons.slice(7).map(c=>reading(c.id)).join('')+'</section><section class="box"><h2>进一步探索</h2><p class="links"><a href="https://zuti666.github.io/lab/#experiments">五个交互算例 ↗</a><a href="https://zuti666.github.io/lab/#notes">English notes ↗</a><a href="https://zuti666.github.io/lab/#questions">开放问题与停止条件 ↗</a></p></section></div>'}
+function matrix(){
+ let row=m=>'<tr><th><a href="#'+m.id+'">'+m.id+'　'+m.name+'</a></th>'+C.map(c=>'<td>'+(c.pre.includes(m.id)?'<a title="'+m.name+' → '+c.name+'" aria-label="'+m.name+' → '+c.name+'" href="#'+c.id+'">●</a>':'·')+'</td>').join('')+'</tr>';
+ return '<section class="box"><h2>数学与持续学习的直接联系</h2><p class="hint">点选圆点进入对应研究问题。空白保留尚未建立直接联系的数学分支。</p><div>'+chips(C.map(c=>c.id))+'</div><div class="matrix"><table><thead><tr><th>数学主题</th>'+C.map(c=>'<th><a href="#'+c.id+'">'+c.id+'</a></th>').join('')+'</tr></thead><tbody>'+M.map(row).join('')+'</tbody></table></div></section><section class="box"><h2>研究问题间的联系</h2>'+cross.map(([a,b,r])=>'<div class="entry">'+chips([a,b])+'　'+r+'</div>').join('')+'</section>'}
+function archive(){
+ let repos=Object.keys(commits).reverse();
+ return '<div class="limit"><section class="box"><h2>原始笔记、课程练习与参考资料</h2><p>按文件路径统计。主页 65 份，五个课程仓库精选 83 份。早期稿、提纲、代码和译稿分别保留来源。与主页重合的 GLM 以同一主题阅读。</p><p class="hint">Data-Science-Notes 的课程和译稿参照 <a href="https://github.com/fengdu78/Data-Science-Notes">fengdu78 (2019)</a> 著录。各项材料归原作者所有。来源固定到本版核对的提交。</p><div class="toolbar"><input id="query" placeholder="查主题、标题、目录或编号" aria-label="搜索资料"><select aria-label="选择仓库" id="repo"><option value="">全部仓库</option>'+repos.map(r=>'<option value="'+r+'">'+r+' ('+Object.values(sources).filter(x=>x.repo===r).length+')</option>').join('')+'</select></div><div id="list"></div></section></div>'}
+function list(){
+ const q=$('#query').value.trim().toLowerCase(),r=$('#repo').value;
+ let result=Object.keys(sources).filter(k=>{let s=sources[k];return (!r||r===s.repo)&&[k,s.t,s.repo,s.path,s.note,...nodes.filter(n=>n.src.includes(k)).map(n=>n.id+' '+n.name)].join(' ').toLowerCase().includes(q)});
+ $('#list').innerHTML='<p class="hint">'+result.length+' 项资料 · 标题链接原文，主题链接图谱。</p>'+result.map(k=>src(k,true)).join('')}
+function adaptMath(){
+ const native=typeof MathMLElement!=='undefined'&&CSS.supports('math-style','normal');
+ function draw(x){
+  let k=x.localName, ch=Array.from(x.children).map(draw),txt=esc(x.textContent);
+  if(k==='semantics')return ch[0];
+  if(k==='mi')return Array.from(x.textContent).length===1?'<i>'+txt+'</i>':txt;
+  if(k==='mo')return '<span class="op">'+txt+'</span>';
+  if(k==='mspace')return '　';
+  if(k==='msup'||k==='msub'||k==='munder')return ch[0]+(k==='msup'?'<sup>'+ch[1]+'</sup>':'<sub>'+ch[1]+'</sub>');
+  if(k==='mover')return '<span style="text-decoration:overline">'+ch[0]+'</span>';
+  if(k==='msubsup')return ch[0]+'<span class="duo"><span>'+ch[2]+'</span><span>'+ch[1]+'</span></span>';
+  if(k==='mfrac')return '<span class="frac"><span>'+ch[0]+'</span><span>'+ch[1]+'</span></span>';
+  if(k==='msqrt')return '√<span style="border-top:1px solid">'+ch.join('')+'</span>';
+  if(k==='mtable'||k==='mtr'||k==='mtd')return '<span class="'+k+'">'+ch.join('')+'</span>';
+  return ch.length?ch.join(''):txt
+ }
+ document.querySelectorAll('.reader math').forEach(el=>{
+  const wrap=document.createElement('span'),large=el.getAttribute('display')==='block';
+  wrap.className=large?'mathline':'mathinline';
+  el.parentNode.insertBefore(wrap,el);
+  if(native)wrap.appendChild(el);
+  else{wrap.innerHTML=draw(el);el.remove()}
+ })
+}
+
+
+function render(){
+ let key=location.hash.slice(1)||'M07',id=key.slice(5),page=0;
+ if(key==='notes'){stage.innerHTML=notes();page=1}
+ else if(key.startsWith('read-')&&Object.prototype.hasOwnProperty.call(chapters,id)){stage.innerHTML=book(id);adaptMath();page=1}
+ else if(key==='matrix'){stage.innerHTML=matrix();page=2}
+ else if(key==='archive'){stage.innerHTML=archive();page=3;$('#query').oninput=list;$('#repo').onchange=list;list()}
+ else{stage.innerHTML=graph(/^([MC])\d\d$/.test(key)&&N[key]?N[key]:N.M07)}
+ document.querySelectorAll('nav a').forEach((a,i)=>a.classList.toggle('on',i===page));
+ if($('#toggle'))$('#toggle').onclick=()=>$('#toggle').setAttribute('aria-expanded',String($('.rail').classList.toggle('open')));
+ if($('.rail .active'))$('.rail').scrollTop=Math.max(0,$('.rail .active').offsetTop-188);
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',render);
+let compact=window.innerWidth<650;
+window.addEventListener('resize',()=>{if(compact!==(window.innerWidth<650)){compact=!compact;if(document.querySelector('.net,.compact'))render()}});
+render();
+</script>
+</body></html>
