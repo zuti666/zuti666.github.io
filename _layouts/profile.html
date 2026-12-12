@@ -15,6 +15,7 @@
   <meta property="og:image" content="{{ site.data.profile.portrait | absolute_url }}">
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/profile.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  {% if page.section == 'notebook' %}<link rel="stylesheet" href="{{ '/assets/css/notebook.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
 </head>
 <body class="profile-page">
   {% assign profile = site.data.profile %}
@@ -24,8 +25,9 @@
       <a class="brand" href="{{ '/' | relative_url }}" aria-label="Liying Wang home">{{ profile.name }}</a>
       <nav class="profile-nav" aria-label="Main navigation">
         <a href="{{ '/#research' | relative_url }}">Publications</a>
+        <a href="{{ '/lab/' | relative_url }}"{% if page.section == 'notebook' %} aria-current="page"{% endif %}>Notebook</a>
         <a href="{{ '/project/' | relative_url }}"{% if page.section == 'projects' %} aria-current="page"{% endif %}>Projects</a>
-        <a href="{{ '/blog/' | relative_url }}">Notes</a>
+        <a href="{{ '/blog/' | relative_url }}">Blog</a>
         {% if profile.cv %}<a href="{{ '/cv/' | relative_url }}"{% if page.section == 'cv' %} aria-current="page"{% endif %}>CV</a>{% endif %}
       </nav>
     </div>

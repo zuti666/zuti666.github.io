@@ -74,7 +74,11 @@ navs:
 
   -
     href: /#research
-    label: Research
+    label: Publications
+
+  -
+    href: /lab/
+    label: Notebook
 
   -
     href: /project/
@@ -86,7 +90,7 @@ navs:
 
   -
     href: /blog/
-    label: Notes
+    label: Blog
 
   -
     href: /wiki/
@@ -120,6 +124,14 @@ index:
 # ---------------- #
 #      Jekyll      #
 # ---------------- #
+# Keep binary attachments out of the dated post reader and preserve Pages exclusions.
+exclude:
+    - "_posts/math/*.pdf"
+    - CNAME
+    - Gemfile
+    - Gemfile.lock
+    - vendor
+    - node_modules
 # markdown 设置
 markdown: kramdown
 kramdown:
@@ -150,6 +162,8 @@ plugins:
     - jemoji
 #     - jekyll-mentions
 collections:
+    notebook:
+        output: false
     wiki:
         output: true
         permalink: /wiki/:path/

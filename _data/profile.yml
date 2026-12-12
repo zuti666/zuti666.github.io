@@ -11,10 +11,11 @@ github: https://github.com/zuti666
 cv: /assets/files/resume_wangliying_reviewed.pdf
 portrait: /assets/images/profile/portrait.jpg
 cover: /assets/images/profile/cover.jpg
+question: What should a model keep as it learns?
 summary: >-
-  I study continual learning and parameter-efficient adaptation: how models can
-  learn new tasks while retaining earlier knowledge, and how updated retrieval
-  models can remain compatible with existing document embeddings.
+  I study continual learning and parameter-efficient adaptation. My work asks
+  how models can retain earlier skills without replaying old data and how an
+  updated retrieval model can still search an index built by its predecessor.
 topics:
   - Continual learning
   - LoRA & efficient adaptation

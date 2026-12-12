@@ -10,8 +10,7 @@ description: Liying Wang is a PhD researcher in the LAMP group at CVC and UAB, s
     <p class="hero-role">{{ profile.role }}</p>
     <p class="hero-affiliation"><a href="https://www.cvc.uab.es/" target="_blank" rel="noopener noreferrer">Computer Vision Center</a> · <a href="https://www.uab.cat/" target="_blank" rel="noopener noreferrer">Universitat Autònoma de Barcelona</a></p>
     <p class="hero-group">Member of the <a href="{{ profile.group_url }}" target="_blank" rel="noopener noreferrer">{{ profile.group }}</a> group.</p>
-    <p class="hero-summary">{{ profile.summary }}</p>
-    <p class="group-context">LAMP studies continual learning and image generation.</p>
+    <p class="hero-summary"><strong>{{ profile.question }}</strong>{{ profile.summary }}</p>
     <nav class="hero-links" aria-label="Personal links">
       <a href="mailto:{{ profile.email }}">Email</a>
       <a href="{{ profile.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -48,6 +47,15 @@ description: Liying Wang is a PhD researcher in the LAMP group at CVC and UAB, s
   {% endfor %}
 </section>
 
+<section class="research-section notebook-preview profile-shell" id="notebook" aria-labelledby="notebook-title">
+  <div class="section-heading">
+    <h2 id="notebook-title">Research notebook</h2>
+    <a class="section-link" href="{{ '/lab/' | relative_url }}">Open notebook <span aria-hidden="true">↗</span></a>
+  </div>
+  <p>Can accuracy fall even when the features stay fixed? <a href="{{ '/lab/#demo-forgetting' | relative_url }}">Try adding one new class</a>.</p>
+  {% include notebook-links.html %}
+</section>
+
 {% assign featured_projects = site.data.projects | where: 'featured', true %}
 {% if featured_projects.size > 0 %}
 <section class="projects-section profile-shell" id="projects" aria-labelledby="projects-title">
@@ -72,8 +80,7 @@ description: Liying Wang is a PhD researcher in the LAMP group at CVC and UAB, s
 {% endif %}
 
 <section class="notes-section profile-shell" id="notes" aria-labelledby="notes-title">
-  <div class="section-heading"><h2 id="notes-title">Selected notes</h2><a class="section-link" href="{{ '/blog/' | relative_url }}">All notes <span aria-hidden="true">↗</span></a></div>
-  <p class="section-intro">Notes on mathematics and machine learning, written in Chinese.</p>
+  <div class="section-heading"><h2 id="notes-title">Chinese notes</h2><a class="section-link" href="{{ '/blog/' | relative_url }}">Blog archive <span aria-hidden="true">↗</span></a></div>
   <div class="note-list">
     {% for note in site.data.notes %}
     {% assign note_post = site.posts | where: 'slug', note.post_slug | first %}

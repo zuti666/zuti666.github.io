@@ -53,7 +53,7 @@
 .profile-page .hero-group { margin-bottom: 7px; font-size: 15px; line-height: 1.7; }
 .profile-page .hero-affiliation a { color: var(--ink); text-decoration-color: #b7c8da; }
 .profile-page .hero-summary { margin-block: 22px 10px; max-width: 700px; font-size: 17px; line-height: 1.75; }
-.profile-page .group-context { margin-bottom: 0; color: var(--muted); font-size: 14px; }
+.profile-page .hero-summary strong { display: block; margin-bottom: 4px; font-size: 1.15em; letter-spacing: -.02em; }
 .profile-page .hero-portrait { width: 212px; height: 236px; margin-top: 10px; overflow: hidden; border-radius: 8px; background: var(--soft); }
 .profile-page .hero-portrait img { display: block; width: 140%; max-width: none; height: 140%; object-fit: cover; transform: translate(-7%, -5%); }
 .profile-page .hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; margin-top: 15px; }
@@ -111,6 +111,13 @@
 .profile-page .education-school a:hover { color: var(--accent); }
 .profile-page .education-degree { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
 
+.profile-page .notebook-preview { margin-top: 12px; padding-bottom: 20px; }
+.profile-page .notebook-preview p { margin: -8px 0 22px; }
+.profile-page .notebook-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.profile-page .notebook-links a { display: flex; gap: 12px; align-items: baseline; padding: 12px 0; border-top: 2px solid #b7c8da; font-size: 15px; font-weight: 600; text-decoration: none; }
+.profile-page .notebook-links span { font: 13px ui-monospace, Consolas, monospace; color: var(--muted); }
+.profile-page .notebook-links a:hover { border-color: var(--accent); text-decoration: underline; }
+
 /* Project archive and detail pages share the same type and spacing. */
 .profile-page .project-page { padding-block: 44px 65px; }
 .profile-page .section-kicker { margin-bottom: 9px; color: var(--muted); font-size: 14px; }
@@ -166,7 +173,7 @@
 @media (max-width: 640px) {
   .profile-page .profile-shell { width: calc(100% - 40px); }
   .profile-page .profile-header > .profile-shell { flex-direction: column; align-items: flex-start; gap: 1px; padding-block: 13px 8px; }
-  .profile-page .profile-nav { width: 100%; gap: 0 24px; }
+  .profile-page .profile-nav { width: 100%; gap: 0 12px; justify-content: space-between; max-width: 370px; }
   .profile-page .profile-nav a { font-size: 13px; }
   .profile-page .hero { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 29px 32px; }
   .profile-page .hero-copy { display: contents; }
@@ -176,7 +183,9 @@
   .profile-page .hero-affiliation,
   .profile-page .hero-group { font-size: 14px; }
   .profile-page .hero-summary { margin-top: 17px; font-size: 16px; }
-  .profile-page .group-context { font-size: 13px; }
+  .profile-page .notebook-links { grid-template-columns: 1fr; gap: 0; }
+  .profile-page .notebook-links a { border-width: 1px; }
+  .profile-page .notebook-preview .section-heading { flex-wrap: wrap; gap: 0 14px; }
   .profile-page .hero-links { margin-top: 10px; gap: 2px 24px; }
   .profile-page .research-section,
   .profile-page .projects-section,
@@ -213,6 +222,11 @@
   .profile-page .cv-preview { height: 72vh; min-height: 440px; }
   .profile-page .profile-footer > .profile-shell { flex-direction: column; gap: 14px; padding-block: 24px; }
   .profile-page .footer-links { justify-content: flex-start; gap: 0 19px; }
+}
+
+@media (max-width: 359px) {
+  .profile-page .profile-nav { gap: 0 6px; }
+  .profile-page .profile-nav a { font-size: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

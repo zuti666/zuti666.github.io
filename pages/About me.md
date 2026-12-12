@@ -14,7 +14,9 @@ permalink: /about me/
 
 PhD researcher at the **Computer Vision Center (CVC)** and **Universitat Autònoma de Barcelona (UAB)**, and a member of the [Learning and Machine Perception (LAMP)](https://lamp.cvc.uab.es/) group.
 
-I study how models can learn new tasks while retaining earlier knowledge. My work focuses on continual learning, parameter-efficient adaptation, and retrieval embedding compatibility across vision and language models.
+**{{ site.data.profile.question }}** {{ site.data.profile.summary }}
+
+My [research notebook]({{ '/lab/' | relative_url }}) explains these questions through small, interactive examples.
 
 [LinkedIn](https://www.linkedin.com/in/liying-wang-075026454/) · [WhatsApp](https://wa.me/34645962515) · [Academic email](mailto:liying@cvc.uab.cat) · [Personal email](mailto:li.ying.wang@outlook.com)
 

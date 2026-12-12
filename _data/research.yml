@@ -11,8 +11,9 @@
       self: false
   venue: arXiv preprint · 2026
   description: >-
-    Fisher-guided solution shaping and trajectory-based model merging prepare
-    retained solutions for subsequent consolidation in replay-free continual learning.
+    FS-EWC uses Fisher information to shape the solution learned on each task.
+    It combines checkpoints along the training trajectory to help retain earlier
+    skills without replaying old examples.
   paper: https://arxiv.org/abs/2610.37145
   image: /assets/images/research/fs-ewc.png
   image_width: 2400
@@ -37,8 +38,9 @@
       self: false
   venue: CoLLAs 2025 · PMLR 330, 2026
   description: >-
-    Embedding distillation and query drift compensation keep updated retrieval
-    models compatible with previously indexed document embeddings.
+    QDC combines embedding distillation with a correction for shifts in query
+    embeddings. This lets an updated model search an existing document index
+    without recomputing the document embeddings.
   paper: https://proceedings.mlr.press/v330/goswami26a.html
   code: https://github.com/dipamgoswami/QDC
   image: /assets/images/research/qdc.png
