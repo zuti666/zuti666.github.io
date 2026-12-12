@@ -25,6 +25,12 @@ An old image scores 2.0 for the correct class and 1.6 for its nearest rival. Add
 - [Terrain Impact Lab](https://zuti666.github.io/project/#terrain-impact-lab) visualizes deformation and recovery under simulated impacts.
 - [中文博客](https://zuti666.github.io/blog/)收录数学推导、持续学习和图像检索笔记。
 
+## [持续学习与数学](https://zuti666.github.io/atlas/)
+
+从[曲率](https://zuti666.github.io/atlas/#read-03)、[Fisher](https://zuti666.github.io/atlas/#read-07) 和 [LoRA](https://zuti666.github.io/atlas/#read-09) 进入[数学与持续学习的关系图](https://zuti666.github.io/atlas/#matrix)。[完整笔记](_atlas/reader.md)附带六个公开仓库的来源索引。
+
+To edit the atlas, update [chapters](_atlas/chapters.md), [topics and sources](_atlas/catalog.json) or [the template](_atlas/template.html). Run `python3 _atlas/build.py` with Python 3.10+ and Pandoc 3. Commit both generated files, `atlas/index.html` and `_atlas/reader.md`. The built page uses native MathML with an offline fallback.
+
 ## Build locally
 
 The site uses Jekyll and GitHub Pages. With Ruby, Bundler and Node.js installed, run

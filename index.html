@@ -54,6 +54,7 @@ description: Liying Wang is a PhD researcher in the LAMP group at CVC and UAB, s
   </div>
   <p>Can accuracy fall even when the features stay fixed? <a href="{{ '/lab/#demo-forgetting' | relative_url }}">Try adding one new class</a>.</p>
   {% include notebook-links.html %}
+  <p id="atlas" style="margin-top:20px"><a href="{{ '/atlas/' | relative_url }}"><strong>Continual Learning through Mathematics</strong></a> · Explore the <a href="{{ '/atlas/' | relative_url }}#matrix">knowledge graph</a>, <a href="{{ '/atlas/' | relative_url }}#notes">13 notes in Chinese</a> and <a href="{{ '/atlas/' | relative_url }}#questions">open questions</a>.</p>
 </section>
 
 {% assign featured_projects = site.data.projects | where: 'featured', true %}
@@ -81,6 +82,7 @@ description: Liying Wang is a PhD researcher in the LAMP group at CVC and UAB, s
 
 <section class="notes-section profile-shell" id="notes" aria-labelledby="notes-title">
   <div class="section-heading"><h2 id="notes-title">Chinese notes</h2><a class="section-link" href="{{ '/blog/' | relative_url }}">Blog archive <span aria-hidden="true">↗</span></a></div>
+  <p class="section-intro" lang="zh"><a href="{{ '/atlas/' | relative_url }}">持续学习与数学</a> · <a href="{{ '/atlas/' | relative_url }}#read-01">二阶曲率五篇</a> · <a href="{{ '/atlas/' | relative_url }}#read-06">Fisher 两篇</a> · <a href="{{ '/atlas/' | relative_url }}#archive">跨仓库索引</a></p>
   <div class="note-list">
     {% for note in site.data.notes %}
     {% assign note_post = site.posts | where: 'slug', note.post_slug | first %}

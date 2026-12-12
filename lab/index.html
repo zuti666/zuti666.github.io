@@ -98,6 +98,13 @@ demos:
           {% if demo %}<a href="#demo-{{ demo.key }}">Try the calculation ↑</a>{% endif %}
           {% if note.related_demo %}<a href="#demo-{{ note.related_demo }}">Explore reuse costs ↑</a>{% endif %}
           {% if note.reading_path %}<a href="{{ note.reading_path | relative_url }}">{{ note.reading }}</a>{% endif %}
+          {% case note.key %}
+            {% when 'lora' %}{% assign atlas_section = '09' %}
+            {% when 'curvature' %}{% assign atlas_section = '03' %}
+            {% when 'forgetting' %}{% assign atlas_section = '11' %}
+            {% else %}{% assign atlas_section = '12' %}
+          {% endcase %}
+          <a href="{{ '/atlas/' | relative_url }}#read-{{ atlas_section }}">Related derivation in Chinese</a>
           <a href="#{{ note.key }}">Link to this note</a>
         </div>
       </div>
@@ -127,6 +134,7 @@ demos:
       </div>
     </article>
     <div class="book-end">
+      <a href="{{ '/atlas/' | relative_url }}">Math atlas</a>
       <a href="{{ '/blog/' | relative_url }}">Chinese blog</a>
       <a href="mailto:{{ site.data.profile.email }}">Discuss a counterexample</a>
       <a href="#main">Back to top ↑</a>
