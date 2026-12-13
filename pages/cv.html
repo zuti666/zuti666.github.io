@@ -1,49 +1,17 @@
 ---
-layout: profile
-title: CV · Liying Wang
-description: Academic background, publications and selected projects of Liying Wang.
+layout: null
 permalink: /cv/
-section: cv
-menu: CV
+sitemap: false
 ---
-{% assign profile = site.data.profile %}
-<section class="project-page cv-page profile-shell" aria-labelledby="cv-title">
-  <div class="project-page-heading">
-    <p class="folio">Curriculum vitae</p>
-    <h1 id="cv-title">{{ profile.name }}</h1>
-    <p>{{ profile.role }} · {{ profile.institution }} · <a href="{{ profile.group_url }}">LAMP</a></p>
-  </div>
-  <div class="hero-links cv-actions">
-    <a class="primary-link" href="{{ profile.cv | relative_url }}" target="_blank" rel="noopener noreferrer">View CV (PDF) ↗</a>
-    <a href="{{ profile.cv | relative_url }}" download="Liying_Wang_CV.pdf">Download CV ↓</a>
-    <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
-  </div>
-  <div class="cv-grid">
-    <div>
-      <h2>Research</h2>
-      <p>{{ profile.summary }}</p>
-      {% for work in site.data.research %}
-      <article>
-        <p class="folio">{{ work.venue }}</p>
-        <h3><a href="{{ work.paper }}">{{ work.title }}</a></h3>
-        <p>{% for author in work.authors %}{% if author.self %}<strong>{{ author.name }}</strong>{% else %}{{ author.name }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
-        <a href="/#{{ work.id }}">Publication details</a> · <a href="/atlas/#{{ work.topic }}">{{ work.concept }} ↗</a>
-      </article>
-      {% endfor %}
-    </div>
-    <div>
-      <h2>Education</h2>
-      {% for item in profile.education %}
-      <article><span class="folio">{{ item.date }}</span>
-        <h3>{{ item.school }}</h3><p>{{ item.degree }}</p></article>
-      {% endfor %}
-      <h2>Projects</h2>
-      {% for item in site.data.projects %}
-      <p><a href="/project/#{{ item.id }}">{{ item.name }} ↗</a><br>{{ item.type }}</p>
-      {% endfor %}
-    </div>
-  </div>
-  <details class="cv-pdf"><summary>Preview the PDF</summary>
-    <iframe class="cv-preview" src="{{ profile.cv | relative_url }}" title="Liying Wang CV (PDF)" loading="lazy"></iframe>
-  </details>
-</section>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="refresh" content="0; url={{ site.data.profile.cv | relative_url }}">
+  <link rel="canonical" href="{{ site.data.profile.cv | absolute_url }}">
+  <title>CV · Liying Wang</title>
+</head>
+<body>
+  <a href="{{ site.data.profile.cv | relative_url }}">Liying Wang · CV (PDF)</a>
+</body>
+</html>

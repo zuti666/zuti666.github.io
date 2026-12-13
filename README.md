@@ -2,7 +2,7 @@
 
 **What should a model keep as it learns?** I study how a model can retain earlier skills and how a new retrieval model can use the document index its predecessor built.
 
-[Homepage](https://zuti666.github.io/) · [Atlas](https://zuti666.github.io/atlas/) · [Notes](https://zuti666.github.io/blog/) · [Projects](https://zuti666.github.io/project/) · [CV](https://zuti666.github.io/cv/)
+[Homepage](https://zuti666.github.io/) · [Atlas](https://zuti666.github.io/atlas/) · [Notes](https://zuti666.github.io/blog/) · [Projects](https://zuti666.github.io/project/) · [CV](https://zuti666.github.io/assets/files/resume_wangliying_reviewed.pdf)
 
 ## Continual Learning through Mathematics
 
@@ -76,7 +76,7 @@ python -B -X utf8 -m unittest discover -s _tests -p test_keywords.py
 
 Edit [chapters](_atlas/chapters.md), [topics and sources](_atlas/catalog.json), [reading paths](_atlas/routes.json), [network](_atlas/network.js), [styles](_atlas/network.css), [topic links](_atlas/timeline.js), [Notes](assets/js/notes.js) or [the template](_atlas/template.html). Run `python -B -X utf8 _atlas/build.py` with Python 3.10+ and Pandoc 3. Set `PANDOC` to the executable if needed. Commit regenerated files in `atlas/index.html`, `atlas/chapters.json`, `_atlas/reader.md`, `_data/atlas_posts.json` and `_data/atlas_topics.json`. To test every published link and catch invalid atlas IDs, point `SITE_BUILD` at a clean Jekyll build before running the tests below.
 
-The homepage and CV share [profile](_data/profile.yml), [publications](_data/research.yml) and [projects](_data/projects.yml). The PDF is a separately reviewed snapshot. [Journal entries](_data/journal.yml) reference an original article, the current argument and its limits.
+The homepage uses [profile](_data/profile.yml), [publications](_data/research.yml) and [projects](_data/projects.yml). To update the CV, replace the [PDF](assets/files/resume_wangliying_reviewed.pdf) at the same path. All CV links open it directly. [Journal entries](_data/journal.yml) reference an original article, the current argument and its limits.
 
 ## Build locally
 

@@ -2,6 +2,13 @@
 ---
 {% capture json %}
 [
+  {% if site.data.profile.cv %}
+  {
+    "title": "CV (PDF)",
+    "url": {{ site.data.profile.cv | absolute_url | jsonify }},
+    "keywords": "Curriculum vitae, resume, 简历"
+  },
+  {% endif %}
   {% for pg in site.pages %}
   {% if pg.title != nil %}
     {

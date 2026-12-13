@@ -16,7 +16,7 @@ description: Liying Wang is a PhD researcher in the LAMP group at CVC and UAB, s
       <a href="mailto:{{ profile.email }}">Email</a>
       <a href="{{ profile.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      {% if profile.cv %}<a href="{{ '/cv/' | relative_url }}">CV</a>{% endif %}
+      {% if profile.cv %}<a href="{{ profile.cv | relative_url }}">CV</a>{% endif %}
     </nav>
   </div>
   <div class="hero-portrait">
@@ -99,7 +99,7 @@ description: Liying Wang is a PhD researcher in the LAMP group at CVC and UAB, s
 </section>
 
 <section class="education-section profile-shell" id="education" aria-labelledby="education-title">
-  <div class="section-heading"><h2 id="education-title">Education</h2>{% if profile.cv %}<a class="section-link" href="{{ '/cv/' | relative_url }}">Full CV <span aria-hidden="true">↗</span></a>{% endif %}</div>
+  <div class="section-heading"><h2 id="education-title">Education</h2>{% if profile.cv %}<a class="section-link" href="{{ profile.cv | relative_url }}">Full CV <span aria-hidden="true">↗</span></a>{% endif %}</div>
   <ol class="education-list">
     {% for item in profile.education %}
     <li><span class="education-date">{{ item.date }}</span><div><span class="education-school">{% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.school }}</a>{% else %}{{ item.school }}{% endif %}</span><p class="education-degree">{{ item.degree }}</p></div></li>

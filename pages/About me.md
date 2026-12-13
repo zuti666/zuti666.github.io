@@ -1,10 +1,10 @@
 ---
 layout: page
 title: About me
-description: CV
-keywords: CV
+description: Liying Wang’s research interests, background and contact information.
+keywords: Liying Wang, research interests, contact
 comments: false
-menu: Curriculum Vitae
+menu: About
 permalink: /about me/
 ---
 <br>

@@ -2,4 +2,4 @@
 - {key: atlas, name: Atlas, path: "/atlas/"}
 - {key: notes, name: Notes, path: "/blog/"}
 - {key: projects, name: Projects, path: "/project/"}
-- {key: cv, name: CV, path: "/cv/"}
+- {key: cv, name: CV, path: "/assets/files/resume_wangliying_reviewed.pdf"}

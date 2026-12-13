@@ -24,18 +24,10 @@
 .profile-page .hero-links{margin-top:5px}
 .profile-page .hero-links a,.profile-page .research-links a,.profile-page .trail a{text-decoration:none;border:0;border-bottom:1px solid #a9beb7;min-height:32px}
 .profile-page .hero-links a:hover,.profile-page .research-links a:hover,.profile-page .trail a:hover{border-color:currentColor}
-.profile-page .section-heading h2,.profile-page .cv-grid h2,.profile-page .notebook section>h2{font:400 clamp(29px,3vw,39px)/1.16 var(--serif);letter-spacing:-.035em;margin:0}
+.profile-page .section-heading h2,.profile-page .notebook section>h2{font:400 clamp(29px,3vw,39px)/1.16 var(--serif);letter-spacing:-.035em;margin:0}
 .profile-page .research-figure-link,.profile-page .project-identity{background:white}
 .profile-page .trail{margin:12px 0 18px;font-size:14px;color:#809490}
 .profile-page .book-intro,.profile-page .project-page-heading{padding-top:10px}
-.profile-page .cv-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:70px;margin:34px 0}
-.profile-page .cv-grid h2{border-top:1px solid var(--ink);padding:18px 0}
-.profile-page .cv-grid article{border-bottom:1px solid var(--line);margin-bottom:20px;padding:0 0 18px;font-size:15px}
-.profile-page .cv-grid h3{margin:4px 0 5px;font:600 17px/1.5 system-ui}
-.profile-page .cv-grid h3 a{color:var(--ink);text-decoration:none}
-.profile-page .cv-grid h3 a:hover{text-decoration:underline}
-.profile-page .cv-grid article p{margin-bottom:5px}
-.profile-page .cv-pdf summary{cursor:pointer;color:var(--accent);margin-bottom:10px}
 .profile-page .hero-links .primary-link{padding:7px 15px;background:var(--accent);color:white;border-radius:4px}
 @media(max-width:850px){
   .profile-page .profile-header>.profile-shell{flex-direction:column;align-items:start;padding:15px 0 5px;gap:3px}
@@ -43,10 +35,8 @@
   .profile-page .profile-nav a{min-height:34px}
   .profile-page .hero{grid-template-columns:1fr 160px;gap:16px}
   .profile-page .hero-portrait{width:150px;height:176px}
-  .profile-page .cv-grid{gap:28px}
 }
 @media(max-width:740px){
-  .profile-page .cv-grid{display:block}
   .profile-page .hero{display:block;position:relative;padding:32px 0 22px}
   .profile-page .hero-portrait{position:absolute;top:24px;right:4px;width:78px;height:91px}
   .profile-page .hero .folio{max-width:calc(100% - 103px);font-size:10px;letter-spacing:.04em}
@@ -57,12 +47,10 @@
   .profile-page .hero-links{gap:3px 16px}
   .profile-page .profile-nav{gap:0 14px}
   .profile-page .profile-nav a{font-size:13px}
-  .profile-page .cv-grid h2{margin-top:18px}
 }
 @media(max-width:460px){
   .profile-page .profile-nav{display:grid;grid-template-columns:repeat(4,max-content);gap:0 15px}
 }
-@media print{.profile-page .cv-actions,.profile-page .cv-pdf{display:none}}
 
 .profile-page #notebook { scroll-margin-top: 40px; }
 .profile-page .home-reading {
