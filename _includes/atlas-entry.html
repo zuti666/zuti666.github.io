@@ -1,27 +1,65 @@
 <section class="atlas-intro profile-shell" id="atlas" aria-labelledby="atlas-heading">
-  <div class="atlas-lead">
-    <div><p class="folio">Research atlas &nbsp; / &nbsp; English + 中文</p>
-    <h2 id="atlas-heading">Continual Learning <em>through Mathematics</em></h2></div>
-    <p>Follow a derivation into a paper, or work backwards from a prediction that changed. Each point opens the underlying idea.</p>
-  </div>
-  <div class="route-sheet">
-    <div class="route-plot">
-      <div class="route-row">
-        <a class="route-name" href="{{ '/atlas/#math' | relative_url }}"><span>01</span> Learn Mathematics ↗</a>
-        <div class="waypoints">
-          <a href="/atlas/#M01">Probability</a><a href="/atlas/#M05">Loss</a><a href="/atlas/#M06">Taylor</a><a href="/atlas/#M07">Fisher</a>
-        </div>
-      </div>
-      <div class="route-row route-b">
-        <a class="route-name" href="{{ '/atlas/#research' | relative_url }}"><span>02</span> Explore Continual Learning ↗</a>
-        <div class="waypoints">
-          <a href="/atlas/#C01">Acquisition</a><a href="/atlas/#C02">Forgetting</a><a href="/atlas/#C04">Flatness</a><a href="/atlas/#C05">Protection</a>
-        </div>
-      </div>
+  <a class="atlas-entry" href="{{ '/atlas/' | relative_url }}" aria-labelledby="atlas-open atlas-heading">
+    <div class="atlas-caption">
+      <h2 id="atlas-heading">Continual Learning <em>through Mathematics</em></h2>
+      <span id="atlas-open">Open atlas <span aria-hidden="true">↗</span></span>
     </div>
-    <div class="side-paths">
-      <a href="{{ '/atlas/#M01' | relative_url }}"><span>03</span> Knowledge Graph ↗<small>Explore concepts and sources</small></a>
-      <a href="{{ '/journal/' | relative_url }}"><span>04</span> Research Journal ↗<small>Trace revisions and counterexamples</small></a>
+    <div class="atlas-figure">
+      <svg viewBox="0 0 720 244" role="img" aria-labelledby="atlas-map-title" focusable="false">
+        <title id="atlas-map-title">Two reading paths link mathematical concepts such as the Hessian and Fisher information to LoRA, flatness and retention.</title>
+        <path class="atlas-bridges" d="M78 69L128 153 M157 93L78 191 M157 93L220 166 M281 91L220 166
+          M281 91L360 199 M360 55L360 199 M360 55L428 146 M500 56L500 171 M562 91L500 171
+          M562 91L642 190 M642 62L583 148"/>
+        <g class="atlas-math">
+          <path class="atlas-mesh" d="M20 88L78 69 145 32 220 54 157 93 78 69 47 33 20 88
+            M47 33L145 32 157 93 281 91 303 26 220 54 M303 26L360 55 426 28 500 56
+            M360 55L410 103 500 56 562 91 642 62 597 25 500 56 M597 25L562 91 700 87 642 62 676 26 597 25"/>
+          <path class="atlas-route" d="M78 69L220 54 281 91 360 55 440 81 500 56 642 62"/>
+          <g class="atlas-dots">
+            <circle cx="20" cy="88" r="3"/><circle cx="47" cy="33" r="4"/>
+            <circle cx="145" cy="32" r="4"/><circle cx="157" cy="93" r="5"/>
+            <circle cx="281" cy="91" r="4"/><circle cx="303" cy="26" r="4"/>
+            <circle cx="410" cy="103" r="4"/><circle cx="426" cy="28" r="3"/>
+            <circle cx="440" cy="81" r="4"/><circle cx="562" cy="91" r="5"/>
+            <circle cx="597" cy="25" r="4"/><circle cx="676" cy="26" r="3"/>
+            <circle cx="700" cy="87" r="4"/>
+          </g>
+          <g class="atlas-stops">
+            <circle cx="78" cy="69" r="7"/><circle cx="220" cy="54" r="7"/>
+            <circle cx="360" cy="55" r="7"/><circle cx="500" cy="56" r="7"/>
+            <circle cx="642" cy="62" r="7"/>
+          </g>
+          <text class="atlas-outer" x="78" y="51">Vectors</text>
+          <text x="220" y="34">Probability</text>
+          <text x="360" y="35">Hessian</text>
+          <text x="500" y="36">Fisher</text>
+          <text class="atlas-outer" x="642" y="44">Ranking</text>
+        </g>
+        <g class="atlas-research">
+          <path class="atlas-mesh" d="M20 167L78 191 128 153 220 166 159 213 78 191 40 219 20 167
+            M128 153L159 213 274 198 220 166 317 142 360 199 274 198 317 142 428 146 360 199
+            M428 146L500 171 430 214 360 199 M500 171L583 148 642 190 558 218 500 171
+            M583 148L558 218 430 214 M583 148L688 151 642 190 699 217 688 151"/>
+          <path class="atlas-route" d="M78 191L220 166 360 199 500 171 642 190"/>
+          <g class="atlas-dots">
+            <circle cx="20" cy="167" r="3"/><circle cx="40" cy="219" r="4"/>
+            <circle cx="128" cy="153" r="5"/><circle cx="159" cy="213" r="4"/>
+            <circle cx="274" cy="198" r="3"/><circle cx="317" cy="142" r="4"/>
+            <circle cx="428" cy="146" r="5"/><circle cx="430" cy="214" r="3"/>
+            <circle cx="558" cy="218" r="4"/><circle cx="583" cy="148" r="4"/>
+            <circle cx="688" cy="151" r="4"/><circle cx="699" cy="217" r="3"/>
+          </g>
+          <g class="atlas-stops">
+            <path d="M78 182l9 9-9 9-9-9Z M220 157l9 9-9 9-9-9Z M360 190l9 9-9 9-9-9Z
+              M500 162l9 9-9 9-9-9Z M642 181l9 9-9 9-9-9Z"/>
+          </g>
+          <text class="atlas-outer" x="78" y="220">Retrieval</text>
+          <text x="220" y="195">LoRA</text>
+          <text x="360" y="228">Flatness</text>
+          <text x="500" y="200">Retention</text>
+          <text class="atlas-outer" x="642" y="219">Memory</text>
+        </g>
+      </svg>
     </div>
-  </div>
+  </a>
 </section>

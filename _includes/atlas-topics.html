@@ -1,0 +1,33 @@
+{% comment %}Resolve one post for both the article and the chronological atlas feed.
+Explicit atlas IDs replace legacy inferences. Recognised standard tags can add IDs.
+Never infer mathematical labels from a title substring.{% endcomment %}
+{% assign atlas_post = include.note %}
+{% assign linked = site.data.atlas_posts[atlas_post.path] %}
+{% assign checked = site.data.atlas_papers[atlas_post.path] %}
+{% assign extra = site.data.atlas_legacy[atlas_post.path] %}
+{% assign atlas_label = atlas_post.atlas_label | default: checked.label | default: extra.label | default: '' %}
+{% assign atlas_ids = '' | split: ',' %}
+{% if atlas_post.atlas != nil %}
+  {% assign atlas_ids = atlas_post.atlas | join: ' ' | split: ' ' %}
+{% elsif checked %}
+  {% assign atlas_ids = checked.nodes %}
+{% else %}
+  {% if linked %}{% assign atlas_ids = linked.topics | map: 'id' %}{% endif %}
+  {% if extra %}{% assign atlas_ids = atlas_ids | concat: extra.nodes %}{% endif %}
+{% endif %}
+{% for tag in atlas_post.tags %}
+  {% assign code = tag | upcase %}
+  {% if site.data.atlas_topics[code] %}{% assign atlas_ids = atlas_ids | push: code %}{% endif %}
+{% endfor %}
+{% assign validated = '' | split: ',' %}
+{% assign invalid = '' | split: ',' %}
+{% for candidate in atlas_ids %}
+  {% assign code = candidate | strip | upcase %}
+  {% if site.data.atlas_topics[code] %}
+    {% assign validated = validated | push: code %}
+  {% else %}
+    {% assign invalid = invalid | push: code %}
+  {% endif %}
+{% endfor %}
+{% assign atlas_ids = validated | uniq %}
+{% assign atlas_title = atlas_post.title | default: atlas_label | default: atlas_post.slug | strip_html | normalize_whitespace %}

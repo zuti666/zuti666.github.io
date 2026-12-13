@@ -18,6 +18,7 @@
   {% if page.section == 'notebook' %}<link rel="stylesheet" href="{{ '/assets/css/notebook.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
   {% if page.section == 'journal' %}<link rel="stylesheet" href="{{ '/assets/css/journal.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
   <link rel="stylesheet" href="{{ '/assets/css/archive.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  {% if page.url == '/' %}<link rel="stylesheet" href="{{ '/assets/css/atlas-entry.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
 </head>
 <body class="profile-page">
   {% assign profile = site.data.profile %}

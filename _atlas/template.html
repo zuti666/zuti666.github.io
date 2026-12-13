@@ -25,49 +25,27 @@ main,header,footer{max-width:1120px;padding-inline:0;width:92%}
 .eyebrow{letter-spacing:.08em}
 nav{gap:0 23px}nav a{margin:0;font-size:14px}
 .box{border-radius:7px}.box p{overflow-wrap:anywhere}
-.itinerary{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:start}
-.map{background-image:radial-gradient(#d5e0dc .8px,transparent 1px);background-size:16px 16px}
-.tracks{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.math{--rail:var(--accent);--pale:#e6f4ee}.research{--rail:var(--cl);--pale:#fcf0e5}
-.tracktitle{font:600 clamp(14px,1.35vw,17px)/1.2 Georgia,serif;display:block;padding:0 0 18px;color:var(--rail)}
-.station{position:relative;display:flex;align-items:center;font-size:14px;min-height:56px;color:var(--fg);gap:10px}
-.station:not(:last-child):before{content:"";position:absolute;background:var(--rail);height:100%;top:50%;left:15px;width:2px}
-.station span{z-index:1;display:grid;place-items:center;min-width:32px;height:32px;border-radius:100%;border:2px solid var(--rail);background:white;color:var(--rail);font:600 12px Consolas,monospace}
-.research .station span{border-radius:7px}
-.station b{padding:6px 4px;line-height:1.45;font-weight:500}
-.station.selected span,.station:hover span,.station:focus-visible span{background:var(--rail);color:white;box-shadow:0 0 0 5px var(--pale)}
-.station.selected b,.station.shared b,.station:hover b{background:var(--pale);color:var(--rail);border-radius:5px}
-.station.selected b{font-weight:700}
-.station small{color:var(--rail);font-size:11px;flex-shrink:0}
-.map .hint{border-top:1px solid var(--border);padding-top:12px;margin-top:12px}
-.preview{border-top:3px solid var(--rail)}
-.preview h2,.preview .eyebrow,.preview .entry,.preview .num{color:var(--rail)}
-.preview h2{font-size:26px;margin:12px 0}
-.preview h3{font-size:14px;color:var(--sub)}
-.preview .pager{border-top:1px solid var(--border);margin:18px 0 0;padding-top:16px;gap:8px}
-.extras{margin:18px 0 0;font-size:14px;display:flex;flex-wrap:wrap;gap:8px}
-.example{font-weight:600}
-.returns,.node-summary{display:flex;gap:7px 14px;align-items:center;flex-wrap:wrap;margin:12px 0;font-size:14px}
-.node-summary .eqtag{margin:0;color:var(--fg);overflow-wrap:anywhere;width:100%}
+.returns{display:flex;gap:7px 14px;align-items:center;flex-wrap:wrap;margin:12px 0;font-size:14px}
 .backroute{color:var(--rail);background:var(--pale);padding:5px 9px;border-radius:4px;font-size:13px}
 .snapshot{font-size:12px;color:var(--sub);margin-left:8px}
 #stage:focus{outline:none}
-@media(max-width:1010px){.itinerary{grid-template-columns:1fr}.station{min-height:46px}.tracktitle{padding-bottom:10px}}
 @media(max-width:850px){.top{flex-direction:column;align-items:start;gap:3px;padding:15px 0 5px}.top .brand{font-size:22px!important}.top div{gap:0 14px}.top div a{font-size:13px;line-height:34px}.intro{gap:8px;padding:16px 0}.stats{margin:0}.stats b{font-size:21px}}
-@media(max-width:650px){nav{gap:0 14px}nav a{font-size:13px;padding-block:6px}.itinerary{gap:0}.tracks{gap:10px}.tracktitle{display:flex;align-items:center;height:44px}.station{font-size:12px;gap:5px;min-height:53px}.station span{min-width:24px;height:24px}.station:not(:last-child):before{left:11px}.station b{padding:3px 1px}.station small{position:absolute;top:-2px;left:28px;font-size:10px}.map{padding:12px}.preview{grid-row:1}.intro p{font-size:13px}.stats span{padding:0 8px}.reader{padding-inline:15px}.net{overflow-x:auto}.itinerary .preview h2{font-size:22px}}
+@media(max-width:650px){nav{gap:0 14px}nav a{font-size:13px;padding-block:6px}.intro p{font-size:13px}.stats span{padding:0 8px}.reader{padding-inline:15px}.net{overflow-x:auto}.itinerary .preview h2{font-size:22px}}
 
 @media(max-width:460px){
  .top div{display:grid;grid-template-columns:repeat(4,max-content);gap:0 15px}
  .top div a{font:13px/34px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 }
+@@network.css@@
 </style></head>
 <body>
 <header>
 <div class="top"><a class="brand" href="/">Liying Wang</a><div><a href="/#research">Publications</a><a href="/atlas/" aria-current="page">Atlas</a><a href="/lab/">Notebook</a><a href="/journal/">Journal</a><a href="/project/">Projects</a><a href="/blog/">Blog</a><a href="/cv/">CV</a></div></div>
-<div class="intro"><div><div class="eyebrow">CONTINUAL LEARNING THROUGH MATHEMATICS</div><h1>持续学习与数学</h1><p>从数学推导走向实验，或从一次遗忘追溯背后的机制。</p></div><div class="stats" id="stats"></div></div>
-<nav id="tabs" aria-label="图谱视图"><a href="#math">数学路径</a><a href="#research">持续学习路径</a><a href="#M01">知识图谱</a><a href="#notes">专题笔记</a><a href="#matrix">关系矩阵</a><a href="#archive">原文索引</a><a href="#questions">开放问题</a><a href="/journal/">研究日志 ↗</a></nav>
+<div class="intro"><div><div class="eyebrow">CONTINUAL LEARNING THROUGH MATHEMATICS</div><h1>持续学习与数学</h1><p>点击任一节点读概念和原文，也可以沿两条编号路径逐步阅读。</p></div><div class="stats" id="stats"></div></div>
+<nav id="tabs" aria-label="图谱视图"><a href="#graph">知识图谱</a><a href="#timeline">笔记时间线</a><a href="#notes">专题推导</a><a href="#matrix">关系矩阵</a><a href="#archive">原始资料</a><a href="#questions">开放问题</a><a href="/journal/">研究日志 ↗</a></nav>
 </header>
 <main id="stage" tabindex="-1"></main>
+<section id="chronology" hidden tabindex="-1" aria-label="按时间查阅笔记"></section>
 <noscript>请启用 JavaScript 以使用交互图谱，或<a href="https://github.com/zuti666/zuti666.github.io/blob/master/_atlas/reader.md">直接阅读 Markdown 合集</a>。</noscript>
 <footer><p>数学层按前置知识组织，持续学习层按研究问题组织。目录中的连接表示推导或应用关系，实验建议仍需验证。<a href="https://github.com/zuti666/zuti666.github.io/blob/master/_atlas/reader.md">阅读 Markdown 合集 ↗</a></p></footer>
 <template id="content">@@ARTICLES@@</template>
@@ -93,83 +71,26 @@ function routeLinks(field,id){
  }
  return result.length?'<div class="returns">'+result.join('')+'</div>':'';
 }
-function trail(name,i){
- const steps=routes[name], current=steps[i], other=name==='math'?'research':'math';
- const overlap=step=>step.chapters.some(k=>current.chapters.includes(k));
- function track(key){
-  return '<div class="track '+key+'"><a href="#'+key+'" class="tracktitle">'+(key==='math'?'Learn Mathematics':'Explore Continual Learning')+'</a>'+
-    routes[key].map((s,j)=>{
-     let selected=key===name&&i===j,shared=key===other&&overlap(s);
-     return '<a class="station'+(selected?' selected':'')+(shared?' shared':'')+'" href="'+station(key,j)+'" '+(selected?'aria-current="step"':'')+'><span>'+num(j)+'</span><b>'+esc(s.title)+'</b>'+(shared?'<small>共读</small>':'')+'</a>'
-    }).join('')+'</div>';
- }
- const primary=current.nodes.map(k=>N[k]);
- const firstChapter=chapters[current.chapters[0]];
- const originals=[...new Set(current.chapters.flatMap(k=>chapters[k].src))].filter(k=>sources[k].post);
- const papers=primary.filter(n=>['C05','C06'].includes(n.id)).map(n=>n.id==='C05'?'<a href="/#fs-ewc">论文 · FS-EWC ↗</a>':'<a href="/#qdc">论文 · QDC ↗</a>');
- const stepNav='<div class="pager">'+(i?'<a href="'+station(name,i-1)+'">← 上一站</a>':'<a href="#'+other+'">切换路径</a>')+
-   (i+1<steps.length?'<a href="'+station(name,i+1)+'">下一站 · '+esc(steps[i+1].title)+' →</a>':'<a href="#notes">全部专题笔记 →</a>')+'</div>';
- const preview='<section class="box preview '+name+'"><div class="eyebrow">'+routeLabel[name]+' &nbsp; / &nbsp; '+num(i)+' OF '+steps.length+'</div><h2>'+esc(current.title)+'</h2><p>'+esc(current.why)+'</p>'+
-    '<h3>读推导</h3>'+current.chapters.map(k=>reading(k)).join('')+
-    tags('探索知识点',current.nodes)+
-    '<div class="links extras">'+demoLink(current.demo)+papers.join('')+historyLink(firstChapter.id)+'</div>'+
-    (originals.length?'<details><summary>回看原文 · '+originals.length+'</summary>'+originals.map(k=>src(k)).join('')+'</details>':'')+stepNav+'</section>';
- return '<div class="itinerary"><div class="map box"><div class="tracks">'+track('math')+track('research')+'</div><p class="hint">点选任一站阅读。另一条路径中的“共读”表示两站引用了同一篇笔记。站点顺序是阅读建议，严格的先修关系见<a href="#matrix">关系矩阵</a>和<a href="#M01">知识图谱</a>。</p></div>'+preview+'</div>';
-}
-function quickNode(n,less){
- const tag=n.id[0]==='C'?'研究问题':'数学主题';
- const lesson=less[0];
- const examples=[...new Set(less.map(l=>({'03':'curvature','09':'lora','11':'forgetting','12':'memory'}[l.id])).filter(Boolean))];
- return '<div class="node-summary"><div class="eqtag">'+tag+' · '+esc(n.eq)+'</div>'+
-   (lesson?'<a href="#read-'+lesson.id+'">阅读 '+lesson.id+' · '+esc(lesson.title)+' ↗</a>':'<a href="#archive">原文索引 ↗</a>')+
-   (examples.length?demoLink(examples[0]):'')+'</div>'+routeLinks('nodes',n.id);
+function sourceTopics(id){
+ const post=posts.find(p=>p.source===id);
+ return post?post.topics:nodes.filter(n=>n.src.includes(id)).map(n=>n.id);
 }
 function src(id,reverse=false){
  const r=sources[id], matches=lessons.filter(l=>l.src.includes(id));
- const link=r.post||r.url;
+ const link=r.post?postUrl(r.post):r.url;
  return '<div class="entry"><div class="path">'+id+'　/　'+r.repo+'</div><a href="'+esc(link)+'"'+(r.post?'':' target="_blank" rel="noopener noreferrer"')+'>'+esc(r.t)+' ↗</a>'+
    (r.post?' <a class="snapshot" target="_blank" rel="noopener noreferrer" href="'+esc(r.url)+'">固定版本</a>':'')+
-   '<div class="hint">'+esc(r.note)+'</div>'+(reverse?chips(nodes.filter(n=>n.src.includes(id)).map(n=>n.id))+matches.map(l=>'<a class="chip" href="#read-'+l.id+'">专题 '+l.id+' · '+esc(l.title)+'</a>').join(''):'')+'</div>';
+   '<div class="hint">'+esc(r.note)+'</div>'+(reverse?chips(sourceTopics(id))+matches.map(l=>'<a class="chip" href="#read-'+l.id+'">专题 '+l.id+' · '+esc(l.title)+'</a>').join(''):'')+'</div>';
 }
 const reading=id=>'<a class="entry" href="#read-'+id+'"><span class="num">'+id+'</span>'+esc(chapters[id].title)+'</a>';
 const dest=(id,t,active)=>'<a class="item '+(active?'active':'')+'" href="#'+id+'">'+t+'</a>';
 const tags=(label,a)=>a.length?'<h3>'+label+'</h3>'+chips(a):'';
 const stats=[[M.length,'数学主题'],[C.length,'研究问题'],[lessons.length,'专题笔记'],[Object.keys(sources).length,'来源路径']];
-$('#stats').innerHTML=stats.map(a=>'<span><b>'+a[0]+'</b>'+a[1]+'</span>').join('');
+function showStats(){ $('#stats').innerHTML=stats.map(a=>'<span><b>'+a[0]+'</b>'+a[1]+'</span>').join('') }
+showStats();
 function split(left,right){return '<div class="split"><div class="rail-wrap" style="display:contents"><button class="mini" id="toggle" aria-expanded="false">浏览目录 ▾</button><aside class="rail">'+left+'</aside></div><div>'+right+'</div></div>'}
-function tree(id){let result='';for(let list of [M,C]){
- result+='<div class="tree-'+list[0].id[0].toLowerCase()+'"><h3>'+(list===M?'01　数学基础':'02　持续学习')+'</h3>';
- for(let g of new Set(list.map(n=>n.group))){let subset=list.filter(n=>n.group===g);
- result+='<details '+(subset.some(n=>n.id===id)||g==="对象与分布"||g==="保护与兼容"?'open':'')+'><summary>'+g+'</summary>'+subset.map(n=>dest(n.id,'<span class="num">'+n.id+'</span>'+esc(n.name),id===n.id)).join('')+'</details>'}
- result+='</div>'}return result}
-function chart(n,down,adj){
- let left=n.pre,right=n.id[0]==='M'?down:adj.map(a=>a[0]===n.id?a[1]:a[0]);
- if(window.innerWidth<650){
-  return '<div class="compact">'+tags(n.id[0]==='M'?'数学前置':'数学依据',left)+'<div class="focusnode">'+n.id+' · '+esc(n.name)+'</div>'+tags(n.id[0]==='M'?'后续推导与应用':'相邻研究问题',right)+'</div>'
- }
- let h=64*Math.max(left.length,right.length,2)+34,mid=h/2+12;
- function label(id,x,y,central=false){
- const name=N[id].name,c=id[0]==='C',width=central?194:212,size=Math.min(15,Math.floor((width-10)/Array.from(name).reduce((a,b)=>a+(b.charCodeAt(0)>255?1:.56),0)));
- return '<a href="#'+id+'" aria-label="'+esc(name)+'"><g transform="translate('+x+' '+y+')"><rect x="'+(-width/2)+'" y="-25" width="'+width+'" height="50" rx="6" fill="'+(central?(c?'#873f20':'#105651'):(c?'#f8eadd':'#e6f2ee'))+'"/><text y="-6" font-size="12" fill="'+(central?'#fff':c?'#874824':'#11706b')+'">'+id+'</text><text y="14" font-size="'+size+'" fill="'+(central?'#fff':'#102e38')+'">'+esc(name)+'</text></g></a>'}
- let edge='',labels='';
- [left,right].forEach((list,j)=>list.forEach((id,i)=>{
- let y=mid+(i-(list.length-1)/2)*64,dx=j?545:213,cx=j?476:282,k=(dx+cx)/2;
- edge+='<path d="M'+dx+' '+y+' C '+k+' '+y+', '+k+' '+mid+', '+cx+' '+mid+'" fill="none" stroke="'+(id[0]==='C'?'#ca9472':'#80aaa5')+'" stroke-width="1.6"/>';
- labels+=label(id,j?651:107,y)
- }));
- return '<div class="net"><svg viewBox="0 0 758 '+h+'" style="text-anchor:middle" aria-label="主题依赖图"><text x="107" y="16" font-size="13" fill="#466169">'+(n.id[0]==='M'?'数学前置':'数学依据')+'</text><text x="651" y="16" font-size="13" fill="#466169">'+(n.id[0]==='M'?'后续推导与应用':'相邻研究问题')+'</text>'+edge+labels+label(n.id,379,mid,true)+'</svg></div>'
-}
-function graph(n){
- let id=n.id, down=nodes.filter(x=>x.pre.includes(id)).map(x=>x.id),adj=cross.filter(a=>a[0]===id||a[1]===id),math=id[0]==='M',less=lessons.filter(l=>l.nodes.includes(id));
- let right='<section class="box"><div class="title"><span class="eyebrow">'+id+'　/　'+n.group+'</span><span class="badge">'+(math?'数学层':'持续学习层')+'</span></div><h2>'+esc(n.name)+'</h2><p>'+esc(n.q)+'</p>'+quickNode(n,less)+chart(n,down,adj)+'<div class="hint">点选图中节点跳转。绿色表示数学，棕色表示持续学习。</div></section>';
- right+='<section class="box"><p>'+esc(n.desc)+'</p><div class="equation">'+esc(n.eq)+'</div><div class="eqtag">'+(math?'推导检查':'怎样验证')+'</div><p>'+esc(n.test)+'</p>';
- if(less.length)right+='<h3>专题笔记</h3>'+less.map(l=>reading(l.id)).join('');
- if(['C05','C06'].includes(id))right+='<p class="links"><a href="'+(id==='C05'?'https://arxiv.org/abs/2610.37145':'https://proceedings.mlr.press/v330/goswami26a.html')+'">相关论文 ↗</a></p>';
- if(adj.length)right+='<h3>可以对照的问题</h3>'+adj.map(([a,b,r])=>'<p>'+chips([a===id?b:a])+esc(r)+'</p>').join('');
- if(math&&!down.some(s=>s[0]==='C'))right+='<p class="hint">本版未为此主题添加直接的持续学习应用边。</p>';
- right+='<h3>原文与练习 · '+n.src.length+'</h3>'+n.src.map(s=>src(s)).join('')+'</section>';
- return split(tree(id),right)}
-
+@@network.js@@
+@@timeline.js@@
 function book(id){
  let l=chapters[id],i=lessons.indexOf(l),menu='<h3>专题阅读</h3>'+lessons.map((c,j)=>([0,5,7,10].includes(j)?'<div class="group eyebrow">'+({0:"二阶曲率",5:"Fisher 信息",7:"更新与保护",10:"研究问题与支线"})[j]+'</div>':'')+dest('read-'+c.id,'<span class="num">'+c.id+'</span>'+esc(c.title),id===c.id)).join('');
  let demo={'03':'curvature','08':'curvature','09':'lora','11':'forgetting','12':'memory'}[id];
@@ -190,7 +111,7 @@ function archive(){
  return '<div class="limit"><section class="box"><h2>原始笔记、课程练习与参考资料</h2><p>按文件路径统计。主页 65 份，五个课程仓库精选 83 份。早期稿、提纲、代码和译稿分别保留来源。与主页重合的 GLM 以同一主题阅读。</p><p class="hint">Data-Science-Notes 的课程和译稿参照 <a href="https://github.com/fengdu78/Data-Science-Notes">fengdu78 (2019)</a> 著录。各项材料归原作者所有。来源固定到本版核对的提交。</p><div class="toolbar"><input id="query" placeholder="查主题、标题、目录或编号" aria-label="搜索资料"><select aria-label="选择仓库" id="repo"><option value="">全部仓库</option>'+repos.map(r=>'<option value="'+r+'">'+r+' ('+Object.values(sources).filter(x=>x.repo===r).length+')</option>').join('')+'</select></div><div id="list"></div></section></div>'}
 function list(){
  const q=$('#query').value.trim().toLowerCase(),r=$('#repo').value;
- let result=Object.keys(sources).filter(k=>{let s=sources[k];return (!r||r===s.repo)&&[k,s.t,s.repo,s.path,s.note,...nodes.filter(n=>n.src.includes(k)).map(n=>n.id+' '+n.name)].join(' ').toLowerCase().includes(q)});
+ let result=Object.keys(sources).filter(k=>{let s=sources[k];return (!r||r===s.repo)&&[k,s.t,s.repo,s.path,s.note,...sourceTopics(k).map(code=>code+' '+N[code].name)].join(' ').toLowerCase().includes(q)});
  $('#list').innerHTML='<p class="hint">'+result.length+' 项资料 · 标题链接原文，主题链接图谱。</p>'+result.map(k=>src(k,true)).join('')}
 function adaptMath(){
  const native=typeof MathMLElement!=='undefined'&&CSS.supports('math-style','normal');
@@ -219,25 +140,61 @@ function adaptMath(){
 
 
 function render(){
- let key=location.hash.slice(1)||'math',id=key.slice(5),page=2;
+ const key=location.hash.slice(1)||'graph',id=key.slice(5);
  const match=/^(math|research)(?:-(\d+))?$/.exec(key);
- if(match && routes[match[1]][Number(match[2]||1)-1]){
-   stage.innerHTML=trail(match[1],Number(match[2]||1)-1);page=match[1]==='math'?0:1;
- }else if(key==='questions'){stage.innerHTML=questions();page=6}
- else if(key==='notes'){stage.innerHTML=notes();page=3}
- else if(key.startsWith('read-')&&Object.prototype.hasOwnProperty.call(chapters,id)){stage.innerHTML=book(id);adaptMath();page=3}
- else if(key==='matrix'){stage.innerHTML=matrix();page=4}
- else if(key==='archive'){stage.innerHTML=archive();page=5;$('#query').oninput=list;$('#repo').onchange=list;list()}
- else{stage.innerHTML=graph(/^([MC])\d\d$/.test(key)&&N[key]?N[key]:N.M01)}
- document.querySelectorAll('#tabs a').forEach((a,i)=>{a.classList.toggle('on',i===page);if(i===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- document.title=(stage.querySelector('h2')?.textContent||'图谱')+' · 持续学习与数学 · Liying Wang';
+ let tab='graph';
+ current=null;readingMode='';currentStep=0;
+ if(key==='questions'){stage.innerHTML=questions();tab=key}
+ else if(key==='notes'){stage.innerHTML=notes();tab=key}
+ else if(key.startsWith('read-')&&Object.hasOwn(chapters,id)){stage.innerHTML=book(id);adaptMath();tab='notes'}
+ else if(key==='matrix'){stage.innerHTML=matrix();tab=key}
+ else if(key==='archive'){stage.innerHTML=archive();tab=key;$('#query').oninput=list;$('#repo').onchange=list;list()}
+ else{
+  if(match && routes[match[1]][Number(match[2]||1)-1]){
+   readingMode=match[1];currentStep=Number(match[2]||1)-1;
+   current=N[focusKeys[readingMode][currentStep]];
+  }else current=/^[MC]\d\d$/.test(key)&&N[key]?N[key]:key==='timeline'&&Object.hasOwn(N,state.topic)?N[state.topic]:N.M01;
+  if(key==='timeline')tab=key;
+  stage.innerHTML=network(current,readingMode,currentStep);
+  mountMap();
+ }
+ connectTimeline();
+ document.querySelectorAll('#tabs a').forEach(a=>{
+  const selected=a.getAttribute('href')==='#'+tab;
+  a.classList.toggle('on',selected);
+  if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ });
+ document.title=(tab==='timeline'?'笔记时间线':current?.name||stage.querySelector('h2')?.textContent||'图谱')+' · 持续学习与数学 · Liying Wang';
  if($('#toggle'))$('#toggle').onclick=()=>$('#toggle').setAttribute('aria-expanded',String($('.rail').classList.toggle('open')));
  if($('.rail .active'))$('.rail').scrollTop=Math.max(0,$('.rail .active').offsetTop-188);
- window.scrollTo(0,0);
 }
-window.addEventListener('hashchange',()=>{render();stage.focus({preventScroll:true});if(window.innerWidth<=1010 && /^(math|research)/.test(location.hash.slice(1)))stage.querySelector('.preview')?.scrollIntoView({block:'start'});});
-let compact=window.innerWidth<650;
-window.addEventListener('resize',()=>{if(compact!==(window.innerWidth<650)){compact=!compact;if(document.querySelector('.net,.compact'))render()}});
-render();
+function visit(event){
+ const fromMap=!!current;
+ render();
+ const compact=window.innerWidth<981;
+ const anchor=location.hash==='#timeline'?'#chronology':
+   compact&&/^#[MC]\d\d$/.test(location.hash)&&current?'#detail':
+   event&&current&&fromMap&&location.hash!=='#graph'?
+      (compact?(readingMode?'.path-step':'#detail'):'#network'):'';
+ if(anchor&&$(anchor)){
+  $(anchor).scrollIntoView({block:'start'});
+  if(event&&compact)$(anchor).focus({preventScroll:true});
+ }else if(event){
+  window.scrollTo(0,0);stage.focus({preventScroll:true});
+ }
+}
+window.addEventListener('hashchange',visit);
+let mobileMap=narrow();
+window.addEventListener('resize',()=>{
+ if(mobileMap!==narrow()){
+  mobileMap=narrow();
+  if(current&&$('.concept-net')){
+   $('.concept-net').outerHTML=drawNetwork(current.id,readingMode);
+   mountMap();
+  }
+ }
+});
+visit(null);
+loadFeed();
 </script>
 </body></html>

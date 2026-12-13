@@ -24,29 +24,7 @@
 .profile-page .hero-links{margin-top:5px}
 .profile-page .hero-links a,.profile-page .research-links a,.profile-page .trail a{text-decoration:none;border:0;border-bottom:1px solid #a9beb7;min-height:32px}
 .profile-page .hero-links a:hover,.profile-page .research-links a:hover,.profile-page .trail a:hover{border-color:currentColor}
-.profile-page .atlas-intro{border-top:1px solid var(--ink);padding:29px 0 44px}
-.profile-page .atlas-lead{display:flex;align-items:end;justify-content:space-between;gap:26px;margin:0 0 20px}
-.profile-page .atlas-lead p:not(.folio){max-width:300px;font-size:14px;color:var(--muted);margin:0;line-height:1.55}
-.profile-page .atlas-lead h2,.profile-page .section-heading h2,.profile-page .cv-grid h2,.profile-page .notebook section>h2{font:400 clamp(29px,3vw,39px)/1.16 var(--serif);letter-spacing:-.035em;margin:0}
-.profile-page .atlas-lead h2 em{color:var(--accent)}
-.profile-page .route-sheet{display:grid;grid-template-columns:minmax(0,1fr) 276px;background:white;border:1px solid var(--line);border-radius:7px}
-.profile-page .route-plot{background-image:radial-gradient(#d5e0dc .8px,transparent 1px);background-size:16px 16px;padding:12px 26px;display:grid;gap:0}
-.profile-page .route-row{display:grid;grid-template-columns:265px 1fr;align-items:center;min-height:80px;--rail:var(--accent)}
-.profile-page .route-b{--rail:var(--cl)}
-.profile-page .route-sheet a{text-decoration:none;color:var(--ink)}
-.profile-page .route-sheet a:hover{text-decoration:underline;text-underline-offset:4px}
-.profile-page .route-sheet span{font:600 12px/1.4 Consolas,monospace;color:var(--rail,var(--accent));padding-right:7px}
-.profile-page .route-name{font:600 15px/1.5 system-ui;color:var(--rail)!important}
-.profile-page .waypoints{display:flex;justify-content:space-between;align-items:start;position:relative}
-.profile-page .waypoints:before{position:absolute;content:"";top:12px;left:12.5%;right:12.5%;height:2px;background:var(--rail)}
-.profile-page .waypoints a{position:relative;flex:1;min-width:0;font:500 13px/1.45 system-ui;text-align:center;padding-top:26px}
-.profile-page .waypoints a:before{position:absolute;content:"";height:14px;width:14px;background:white;border:3px solid var(--rail);border-radius:50%;top:6px;left:calc(50% - 7px)}
-.profile-page .waypoints a:hover:before,.profile-page .waypoints a:focus:before{background:var(--rail);box-shadow:0 0 0 5px #dceae3}
-.profile-page .route-b .waypoints a:before{border-radius:2px;transform:rotate(45deg)}
-.profile-page .side-paths{display:grid;padding:0 18px;border-left:1px solid var(--line);background:#f1f5f1}
-.profile-page .side-paths>a{padding:16px 0;font-weight:600;font-size:15px;align-self:center}
-.profile-page .side-paths>a+a{border-top:1px solid #c8d8d1}
-.profile-page .side-paths small{display:block;color:var(--muted);font:400 12px/1.6 system-ui;margin-left:26px}
+.profile-page .section-heading h2,.profile-page .cv-grid h2,.profile-page .notebook section>h2{font:400 clamp(29px,3vw,39px)/1.16 var(--serif);letter-spacing:-.035em;margin:0}
 .profile-page .research-figure-link,.profile-page .project-identity{background:white}
 .profile-page .trail{margin:12px 0 18px;font-size:14px;color:#809490}
 .profile-page .book-intro,.profile-page .project-page-heading{padding-top:10px}
@@ -59,24 +37,16 @@
 .profile-page .cv-grid article p{margin-bottom:5px}
 .profile-page .cv-pdf summary{cursor:pointer;color:var(--accent);margin-bottom:10px}
 .profile-page .hero-links .primary-link{padding:7px 15px;background:var(--accent);color:white;border-radius:4px}
-@media(max-width:1050px){
-  .profile-page .route-row{grid-template-columns:1fr;gap:8px;padding:12px 0}
-  .profile-page .route-plot{padding:10px 16px}
-}
 @media(max-width:850px){
   .profile-page .profile-header>.profile-shell{flex-direction:column;align-items:start;padding:15px 0 5px;gap:3px}
   .profile-page .profile-nav{width:100%;gap:0 16px;justify-content:start}
   .profile-page .profile-nav a{min-height:34px}
-  .profile-page .atlas-lead{display:block}
-  .profile-page .atlas-lead p:not(.folio){max-width:580px;margin-top:12px}
   .profile-page .hero{grid-template-columns:1fr 160px;gap:16px}
   .profile-page .hero-portrait{width:150px;height:176px}
   .profile-page .cv-grid{gap:28px}
 }
 @media(max-width:740px){
-  .profile-page .route-sheet,.profile-page .cv-grid{display:block}
-  .profile-page .side-paths{border:0;border-top:1px solid var(--line)}
-  .profile-page .waypoints a{font-size:clamp(10px,2.8vw,13px)}
+  .profile-page .cv-grid{display:block}
   .profile-page .hero{display:block;position:relative;padding:32px 0 22px}
   .profile-page .hero-portrait{position:absolute;top:24px;right:4px;width:78px;height:91px}
   .profile-page .hero .folio{max-width:calc(100% - 103px);font-size:10px;letter-spacing:.04em}
@@ -87,11 +57,9 @@
   .profile-page .hero-links{gap:3px 16px}
   .profile-page .profile-nav{gap:0 14px}
   .profile-page .profile-nav a{font-size:13px}
-  .profile-page .atlas-intro{padding-bottom:30px}
   .profile-page .cv-grid h2{margin-top:18px}
 }
 @media(max-width:460px){
   .profile-page .profile-nav{display:grid;grid-template-columns:repeat(4,max-content);gap:0 15px}
-  .profile-page .atlas-lead em{display:block}
 }
-@media print{.profile-page .atlas-intro,.profile-page .cv-actions,.profile-page .cv-pdf{display:none}}
+@media print{.profile-page .cv-actions,.profile-page .cv-pdf{display:none}}

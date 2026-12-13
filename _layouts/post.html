@@ -47,13 +47,13 @@ layout: default
   <div class="column three-fourths" >
     {% include content-header-ad.html %}
     <article class="article-content markdown-body">
-    {% assign linked = site.data.atlas_posts[page.path] %}
-    {% if linked %}
+    {% include atlas-topics.html note=page %}
+    {% if atlas_ids.size > 0 or linked.chapters.size > 0 %}
     <aside class="atlas-return" aria-label="关联推导与图谱">
-      <strong>持续学习与数学 · {{ linked.id }}</strong>
-      {% for chapter in linked.chapters %}<a href="{{ '/atlas/' | relative_url }}#read-{{ chapter }}">修订笔记 {{ chapter }} ↗</a>{% endfor %}
-      {% for topic in linked.topics %}<a href="{{ '/atlas/' | relative_url }}#{{ topic.id }}">{{ topic.id }} {{ topic.title }}</a>{% endfor %}
-      <a href="{{ '/journal/' | relative_url }}">研究日志</a>
+      <strong>持续学习与数学{% if linked.id %} · {{ linked.id }}{% endif %}</strong>
+      {% for code in atlas_ids %}<a href="{{ '/atlas/' | relative_url }}#{{ code }}">{{ code }} {{ site.data.atlas_topics[code] | escape }}</a>{% endfor %}
+      {% for chapter in linked.chapters %}<a href="{{ '/atlas/' | relative_url }}#read-{{ chapter }}">专题笔记 {{ chapter }} ↗</a>{% endfor %}
+      <a href="{{ '/atlas/#timeline' | relative_url }}">全部笔记</a>
     </aside>
     {% endif %}
     {{ content }}

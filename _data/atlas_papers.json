@@ -1,0 +1,142 @@
+{
+  "_posts/ContinualLearning/2024-01-12-ContinualLearning 2 Methods.md": {
+    "nodes": ["C01", "C05", "C02", "M05"],
+    "label": "持续学习方法 · 回放、LwF 与 EWC"
+  },
+  "_posts/ContinualLearning/2024-08-12-Paper Reading Note 1 Learning a Similarity Metric Discriminatively with Application to Face Verification 2005.md": {
+    "nodes": ["M11", "M03", "M24"],
+    "label": "人脸验证 · 孪生网络与对比损失"
+  },
+  "_posts/ContinualLearning/2024-1-10-ContinualLearning 1 Introduction.md": {
+    "nodes": ["C01", "M12"],
+    "label": "持续学习入门 · 用房价回归看遗忘"
+  },
+  "_posts/ContinualLearning/2024-1-14-Continual Learning 3 Future directions.md": {
+    "nodes": ["C01", "M12"],
+    "label": "持续学习方向 · 元学习、强化学习与自监督"
+  },
+  "_posts/ContinualLearning/2024-9-20-Paper Reading Note 2 SDC-ADC-LDC.md": {
+    "nodes": ["C02", "M11", "M24"],
+    "label": "原型漂移补偿 · SDC、ADC 与 LDC"
+  },
+  "_posts/ContinualLearning/2024-9-25-Paper Reading 3  Continual Learning in Image Retrieva My summary.md": {
+    "nodes": ["M11", "M24", "C02"],
+    "label": "图像检索 · 图库排序与图像分类"
+  },
+  "_posts/ContinualLearning/2024-9-25-Paper Reading 4  Distributed continual learning.md": {
+    "nodes": ["C01", "M12", "C07"],
+    "label": "分布式持续学习 · 终端模型的顺序聚合"
+  },
+  "_posts/ContinualLearning/2024-9-25-Paper Reading Note 3  Continual Learning in Image Retrieva MMD(AI).md": {
+    "nodes": ["C06", "M11", "M05", "M24"],
+    "label": "细粒度图像检索 · MMD 分布对齐与蒸馏"
+  },
+  "_posts/ContinualLearning/2024-9-26-Paper Reading Note 3  Continual Learning in Image Retrieva C2LR(AI).md": {
+    "nodes": ["C06", "C02", "M03", "M11"],
+    "label": "兼容表示学习 · CL2R 与固定单纯形原型"
+  },
+  "_posts/ContinualLearning/2024-9-27-Paper Reading Note 3  Continual Learning in Image Retrieva BCT(AI) .md": {
+    "nodes": ["C06", "M11", "M24"],
+    "label": "图像检索 · BCT 与旧图库兼容"
+  },
+  "_posts/ContinualLearning/2025-3-10-ContinualLearning 6 Rethink Optimer.md": {
+    "nodes": ["M08", "C03", "C04", "C05"],
+    "label": "多任务 LoRA · 子空间路由与权重扰动"
+  },
+  "_posts/ContinualLearning/2025-5-13-ContinualLearning 6 Try to Analyse Noise.md": {
+    "nodes": ["M10", "M05", "M14"],
+    "label": "PAC-Bayes · 经验风险与边际似然"
+  },
+  "_posts/ContinualLearning/2025-5-14-ContinualLearning 6 Try to Analyse Noise2.md": {
+    "nodes": ["M10", "C04", "M05", "M02"],
+    "label": "权重扰动 · Dropout、SWA、SAM 与 RWP 的后验假设"
+  },
+  "_posts/ContinualLearning/2025-5-15-ContinualLearning 8 From Begin Math.md": {
+    "nodes": ["M10", "M05", "M01"],
+    "label": "PAC-Bayes · 模型选择与模型平均"
+  },
+  "_posts/ContinualLearning/2025-5-3-ContinualLearning 6 Rethink SAM-LoRA.md": {
+    "nodes": ["C04", "M08", "M09", "C03"],
+    "label": "SAM 与 LoRA · 扰动方向及因子更新"
+  },
+  "_posts/LLM/2024-11-25-Note  LLM. learning.md": {
+    "nodes": ["M05", "C01"],
+    "label": "大模型课程 · 预训练与选择题似然评测"
+  },
+  "_posts/LLM/2024-11-25-Paper Reading 5  continual learning  LLM 1.md": {
+    "nodes": ["C01", "C02", "M12"],
+    "label": "预训练表示 · 通用性、语法与语义遗忘指标"
+  },
+  "_posts/LLM/2024-11-25-Paper Reading Note 6  continual learning  LLM 2.md": {
+    "nodes": ["C01", "M12", "C03"],
+    "label": "大模型持续学习 · 跨阶段与跨领域的知识迁移"
+  },
+  "_posts/LLM/2024-11-27-Paper Reading Note 7 LLM  RAG.md": {
+    "nodes": ["C08", "M11", "M24"],
+    "label": "RAG 综述 · 检索相关性与回答质量"
+  },
+  "_posts/LLM/2024-11-29-Paper Reading Note 8 LLM-（Information Retrieval）IR.md": {
+    "nodes": ["M11", "M24"],
+    "label": "大模型与信息检索 · 查询改写、召回与重排"
+  },
+  "_posts/LLM/2024-11-30-Paper Reading Note 9  First-stage Retrieval L2R .md": {
+    "nodes": ["C06", "M11", "M03", "M24"],
+    "label": "首阶段检索 · L2R 负样本选择与排序对齐"
+  },
+  "_posts/LLM/2024-12-1-Paper Reading Note 10  Continual Learning of Long Topic Sequences in Neural Information Retrieval .md": {
+    "nodes": ["M12", "C01", "M11"],
+    "label": "神经排序 · 长主题序列与分布漂移"
+  },
+  "_posts/LLM/2024-12-1-Paper Reading Note 11 Studying Catastrophic Forgetting in Neural  Ranking Modelsl .md": {
+    "nodes": ["C01", "M12", "M11", "M14"],
+    "label": "神经排序 · 用 REM 与 ΔMAP 衡量跨域遗忘和适应"
+  },
+  "_posts/LLM/2024-12-2-Paper Reading Note 12 Transformer Memory as a Differentiable Search Index(DSI) .md": {
+    "nodes": ["M24", "C08"],
+    "label": "可微检索索引 · DSI 的文档标识编码"
+  },
+  "_posts/LLM/2024-12-6-Coding - mteb-runing.md": {
+    "nodes": ["M11", "M24", "C06"],
+    "label": "MTEB 代码 · 分维度对比损失与旧模型一致性"
+  },
+  "_posts/LLM/2024-12-6-Coding - mteb.md": {
+    "nodes": ["M11", "M24"],
+    "label": "MTEB 代码 · 分块检索与 Top-k 指标"
+  },
+  "_posts/LLM/2025-1-2-Paper Reading Note 13  Retrieval-Augmented Generation for  AI-Generated Content .md": {
+    "nodes": ["M24", "C08"],
+    "label": "多模态 RAG · 文本、代码与图像生成"
+  },
+  "_posts/LLM/2025-1-2-Paper Reading Note 14  RAG 方法介绍 .md": {
+    "nodes": ["M24", "M11", "C08"],
+    "label": "RAG 方法 · 文本、特征与输出概率的融合"
+  },
+  "_posts/LLM/2025-1-6-Paper Reading Note 15 LLM fintuning and forgetting Question.md": {
+    "nodes": ["C01", "C02", "C03"],
+    "label": "大模型微调 · 规模、分类器偏移与适配方法"
+  },
+  "_posts/LLM/2025-1-6-Paper Reading Note 15 LLM fintuning and forgetting-Ppaer List.md": {
+    "nodes": ["C01"],
+    "label": "大模型微调与遗忘 · 论文阅读清单"
+  },
+  "_posts/LLM/2025-1-6-Paper Reading Note 16 LLM fintuning and forgetting-2 SEQ.md": {
+    "nodes": ["C02", "C01", "M11", "M12"],
+    "label": "SEQ* · 表征探针、冻结旧分类器与余弦分类"
+  },
+  "_posts/LLM/2025-1-7-Paper Reading Note 17 LLM fintuning and forgetting-3 Experiment Explore.md": {
+    "nodes": ["C01", "M12"],
+    "label": "遗忘研究 · 模型规模与预训练数据量"
+  },
+  "_posts/LLM/2025-1-8-Paper Reading Note 18  LLM fintuning and forgetting-4 Instruction Finetuning.md": {
+    "nodes": ["C01"],
+    "label": "指令微调 · 零样本学习与持续微调导读"
+  },
+  "_posts/LLM/2025-1-8-Paper Reading Note 18  LLM fintuning and forgetting-5 Orthogonal subspace.md": {
+    "nodes": ["M03", "M08", "C03"],
+    "label": "正交子空间 · 从 OGD 到 O-LoRA"
+  },
+  "_posts/LLM/2025-2-21-Paper Reading Note 19  LLM fintuning and forgetting-6 Flat Minima .md": {
+    "nodes": ["C04", "M06", "M10", "M08"],
+    "label": "平坦极小值 · SAM、SWA 与低秩适配"
+  }
+}

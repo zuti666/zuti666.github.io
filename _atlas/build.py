@@ -188,6 +188,8 @@ def main(root=ROOT):
     connect(data, root)
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     page = template.replace("@@DATA@@", payload).replace("@@ARTICLES@@", rendered)
+    for name in ("network.js", "timeline.js", "network.css"):
+        page = page.replace("@@" + name + "@@", (root / name).read_text(encoding="utf-8").rstrip())
     if "@@" in page:
         raise ValueError("Unresolved template placeholder")
     out = root.parent / "atlas"
