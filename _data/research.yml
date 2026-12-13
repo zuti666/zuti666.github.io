@@ -1,5 +1,7 @@
 - id: fs-ewc
   class: fisher
+  topic: C05
+  concept: Fisher & protection
   short_title: FS-EWC
   title: "Beyond Parameter Protection: Fisher-Shaped EWC for Replay-Free Continual Learning"
   authors:
@@ -25,6 +27,8 @@
   caption: Fisher shaping and knowledge retention.
 - id: qdc
   class: retrieval
+  topic: C06
+  concept: Retrieval geometry
   short_title: Query Drift Compensation
   title: "Query Drift Compensation: Enabling Compatibility in Continual Learning of Retrieval Embedding Models"
   authors:

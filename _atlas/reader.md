@@ -2,13 +2,129 @@
 
 Liying Wang · 2026 年 12 月 · 研究笔记
 
-这组笔记从五篇曲率与两篇 Fisher 旧稿出发，补上数值分析、LoRA、检索与长期记忆的连接。M 是数学概念，C 是持续学习问题。带有实验建议的段落只表示待验证的研究设计。
+五篇曲率笔记与两篇 Fisher 笔记构成推导主线。M 表示数学主题，C 表示研究问题。可以沿数学路线逐步推导，也可以从研究路线中的一个问题进入相应章节。
 
 [交互知识图谱](https://zuti666.github.io/atlas/) · [英文笔记与交互算例](https://zuti666.github.io/lab/)
 
+## 数学路线
+
+### 1　谁在随机，谁在变化
+
+从一个样本出发，先区分分布与有限观测，再用向量、二阶矩和微分描述样本间的差异。
+
+M01、M03、M02、M13、M14 · 第 01 篇
+
+### 2　从预测到损失
+
+固定输入后，沿模型逐层求导。交叉熵与 KL 何时给出同一个梯度，取决于目标分布是否也在变化。
+
+M04、M05 · 第 01、02 篇
+
+### 3　梯度能预测多远
+
+梯度给出局部斜率。把实际一步拆成方向、长度与积分余项，就能解释为什么沿下降方向走也可能使损失上升。
+
+M06、M09、M15、M17 · 第 03 篇 · [交互算例 · 损失曲率](https://zuti666.github.io/lab/#demo-curvature)
+
+### 4　两层映射的曲率
+
+把余项中的 Hessian 沿链式法则拆开。再让特征和分类头同时移动，找出分别更新时看不到的混合项。
+
+M08 · 第 04、05 篇
+
+### 5　Fisher 对谁取平均
+
+上一段留下了模型二阶项。对模型标签取期望时它为什么消失？换成观测标签或批均值，答案又会怎样变化？
+
+M07 · 第 06、07 篇
+
+### 6　从局部量到实际位移
+
+区分曲率矩阵后，用矩阵向量积读谱，用低秩因子解释更新方向，再沿路径积分，分清端点界与轨迹界。
+
+M16、M19、M10 · 第 08、09、10 篇 · [交互算例 · 因子缩放](https://zuti666.github.io/lab/#demo-lora)
+
+### 7　从分数到长期表现
+
+损失变化还不能告诉我们哪些预测翻转了。看清分数间隔、候选集合和任务次序，才能讨论旧知识与复用成本。
+
+M11、M24、M12 · 第 11、12 篇 · [交互算例 · 记忆的成本](https://zuti666.github.io/lab/#demo-cost)
+
+### 8　选读 · 独立数学支线
+
+沿用前面的向量、函数与关系，分别考察插值、图的依赖、模运算的可逆性和信号平滑。各支线可独立阅读。
+
+M18、M20、M21、M22、M23 · 第 13 篇
+
+## 研究路线
+
+### 1　先确认模型学会了什么
+
+如果五分类的准确率一直是 20%，遗忘量可以等于零。任务矩阵的对角线能帮我们识别这种情况。
+
+C01、M12 · 第 11 篇
+
+### 2　旧分数没变，谁赢了
+
+确认旧任务曾经学会后，把同一组分数分别放进旧类和全部类别中预测。多出的错误有多少来自新候选？
+
+C02、M11 · 第 01、11 篇 · [交互算例 · 类别竞争](https://zuti666.github.io/lab/#demo-forgetting)
+
+### 3　候选没变，查询变了
+
+把上一问的固定量换过来。文档库不动时，一次查询更新是否会让原本领先的文档落到后面？
+
+C06、M24 · 第 11 篇
+
+### 4　同一预测为何走向不同
+
+既然一次更新就可能改变排序，回到更新本身。把同一权重写成两种分解，算出下一步的差别。
+
+C03、M08 · 第 05、09 篇 · [交互算例 · 因子缩放](https://zuti666.github.io/lab/#demo-lora)
+
+### 5　多大的一步才算安全
+
+分解方式会改变有效步长。固定方向后调节长度，观察一阶预测何时与真实损失变化异号。
+
+C04、M06、M09 · 第 03、08 篇 · [交互算例 · 损失曲率](https://zuti666.github.io/lab/#demo-curvature)
+
+### 6　历史保护约束了什么
+
+一步的局部稳定性如何联系旧任务？先辨认重要性矩阵中的标签来源，再看保护项和路径上界各能说明什么。
+
+C05、M07 · 第 06、07、10 篇
+
+### 7　教师信号传递了什么
+
+旧知识也可能由教师分布传给学生。若两个类别编号恰好对调，即使概率向量相同，学生学到的含义还相同吗？
+
+C07、M05 · 第 02、12 篇
+
+### 8　有提示就算学会了吗
+
+把教师信号换成一条可检索的提示，区分即时帮助和独立能力，再看提示的可靠性与有效期何时足以抵偿成本。
+
+C08、M12 · 第 12 篇 · [交互算例 · 提示的可靠性](https://zuti666.github.io/lab/#demo-memory)
+
+## 研究问题的横向对照
+
+这些问题可以互相参照，左右两列没有先修次序。
+
+|问题一|问题二|共同点与区别|
+|---|---|---|
+|C01 获取、保持与评估协议|C02 分类头、表征与类别竞争|同一批旧样本的总降幅可拆成旧类内部准确率的变化与新候选引入的竞争。前一项可以为负。|
+|C01 获取、保持与评估协议|C07 序列无数据蒸馏|获取接近机会水平时，低遗忘很难解释为成功保护。|
+|C02 分类头、表征与类别竞争|C06 检索漂移与旧索引兼容|固定候选改变查询，或固定旧分数扩大候选。两者都可能翻转排序。|
+|C03 连续低秩适配|C04 扰动、平坦性与梯度响应|因子半径相同，诱导的有效权重半径也可能不同。|
+|C03 连续低秩适配|C05 EWC 与 FS-EWC|二次保护所在的参数坐标决定了位移的代价。|
+|C04 扰动、平坦性与梯度响应|C05 EWC 与 FS-EWC|邻域查询是共用工具，需要分别验证优化目标和历史保护。|
+|C06 检索漂移与旧索引兼容|C08 智能体记忆与参数巩固|检到相似内容与能否正确使用该内容应分别评估。|
+|C07 序列无数据蒸馏|C08 智能体记忆与参数巩固|从教师响应或外部经验到参数时，都要验证撤除信息源后的独立能力。|
+|C01 获取、保持与评估协议|C08 智能体记忆与参数巩固|用旧任务复测和新情境迁移区分复用、获取与保持。|
+
 ## 01　数据、模型与求导，先写清楚谁在变化
 
-二阶曲率一 · M01 M04 M13 M14 C02
+二阶曲率一 · M01 M03 M02 M04 M13 M14 C02
 
 同一张旧图换了预测类别，原因可能是特征发生了变化，也可能是新分类行刚好给出了更大的分数。要把这两种机制分开，先把模型画成一个可逐段冻结的复合函数。
 
@@ -21,7 +137,7 @@ L_t(\theta)=\mathbb E_{(x,y)\sim P_t}\ell_\theta(x,y),\qquad
 \widehat L_t(\theta)=\frac{1}{n_t}\sum_i\ell_\theta(x_i,y_i).
 $$
 
-同分布抽样足以给出固定参数处经验均值的无偏性。训练得到的 $\hat\theta$ 已依赖训练集。把它代入后，固定参数处的无偏性不能直接推出泛化误差为零。跨任务比较还要注明是否改变了输入分布、类别空间或评估权重。
+只要每个样本的边缘分布都是 $P_t$ 且损失可积，固定参数处的经验均值就无偏。各样本是否独立还会影响均值的方差。例如，把同一个样本复制十遍不会降低方差。训练得到的 $\hat\theta$ 已依赖训练集，固定参数处的无偏性不能直接推出泛化误差为零。
 
 ### 顺着一次反向传播读矩阵
 
@@ -34,7 +150,7 @@ $$
 
 检验维度比背诵公式可靠。第一式给出一个与 $\phi$ 同维的向量。第二式给出一个 $K\times d$ 矩阵。旧样本同时穿过特征提取器和分类头，最后的准确率只能看到路径的终点。
 
-**最小检查。** 缓存同一批旧特征，冻结旧分类行，只追加新行。逐样本比较旧 logits，再比较候选集合扩大前后的预测。若旧 logits 超出预先给定的浮点容差，先排查预处理、归一化和标签映射。
+**一个自检问题。** 保持 $e$ 和 $W$ 的旧行不变，只给 $W$ 追加一行。旧类的 logits、softmax 概率和最终预测中，哪些一定不变？旧行与特征的点积保持原值，但 softmax 分母多出一项，得分最高的类别也可能更换。
 
 **延伸阅读**　[理解二阶曲率一](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/math/2025-9-12-%20%E7%90%86%E8%A7%A3%E4%BA%8C%E9%98%B6%E6%9B%B2%E7%8E%871%20%E6%95%B0%E6%8D%AE%20%E6%A8%A1%E5%9E%8B%E4%B8%8E%E6%B1%82%E5%AF%BC.md) · [总体、样本与统计量](https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E4%B8%80%201.1%20%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5.md) · [自动微分与计算图](https://github.com/zuti666/Data-Science-Notes/blob/302b3041f256192347795fc615a21b100c912bf8/8.deep-learning/PyTorch_beginner/60%E5%88%86%E9%92%9F%E5%85%A5%E9%97%A8PyTorch-2.AUTOGRAD.ipynb) · [一元微分与 Taylor 公式](https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A62%20%E4%B8%80%E5%85%83%E5%87%BD%E6%95%B0%E5%BE%AE%E5%88%86%E5%AD%A6.md)
 
@@ -66,7 +182,7 @@ $$
 
 取类别随机变量 $Y\sim p$，则 $a^\top Ca=\operatorname{Var}(a_Y)\ge0$。统一平移全部 logits 不会改变概率，对应 $C\mathbf 1=0$。这是后续矩阵向量积实现的一个单元测试。
 
-**蒸馏检查。** 即使两端输出维数相同，局部类别编号也可能对应不同的语义。先用一个明确的类别置换检查映射，再比较温度和蒸馏损失。
+**蒸馏中的类别映射。** 教师和学生都输出 $(0.9,0.1)$，但教师按“猫、狗”排序，学生按“狗、猫”排序。直接比较数组时 KL 为零。按类别对齐后，学生分布变成 $(0.1,0.9)$，正向 KL 为 $0.8\log 9$。相同的向量可以代表相反的偏好。
 
 **延伸阅读**　[二阶曲率二 KL损失与CE损失一](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/math/2025-9-12-%20%E7%90%86%E8%A7%A3%E4%BA%8C%E9%98%B6%E6%9B%B2%E7%8E%872%20KL%E6%8D%9F%E5%A4%B1%E4%B8%8ECE%E6%8D%9F%E5%A4%B1md.md) · [Generalized linear model GLM——Exponential distribution family](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/math/2022-10-01-%20%E5%B9%BF%E4%B9%89%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8BGLM.md) · [Gibbs distribution](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/math/2025-5-27-%20Gibbs%20distribution.md) · [广义线性模型](https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E7%9F%A5%E8%AF%86%E6%89%A9%E5%B1%953%20%E5%B9%BF%E4%B9%89%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.md)
 
@@ -84,7 +200,7 @@ $$
 \underset{\|d\|_2\le r}{\arg\min}\ g^\top d=-r\frac{g}{\|g\|_2}.
 $$
 
-学习率为 $\eta$ 的 SGD 步是 $-\eta g$，长度是 $\eta\|g\|_2$。只有在 $r=\eta\|g\|_2$ 时两步才重合。若 $g=0$，所有可行方向的一阶预测都为零，需要考察更高阶信息。
+取正学习率 $\eta$，普通梯度下降步是 $-\eta g$，长度是 $\eta\|g\|_2$。对于小批量 SGD，这里的 $g$ 取当前小批量的梯度。仅当 $r=\eta\|g\|_2$ 时，非零梯度下的两步才重合。若 $g=0$，所有可行方向的一阶预测都为零，需要考察更高阶信息。
 
 ### 把一阶误差写成可检验的对象
 
@@ -97,7 +213,7 @@ $$
 
 如果整条线段上 $\|H\|_2\le K$，则 $|R(d)|\le K\|d\|_2^2/2$。只测 $H(\theta)$ 不足以给有限步长提供这个上界。若 Hessian 在路径上是 $\rho$-Lipschitz，则二阶 Taylor 截断误差至多为 $\rho\|d\|_2^3/6$。
 
-### 用旧数值分析作业纠正谱界
+### 最大特征值和谱范数
 
 取乘幂法练习中的矩阵
 
@@ -112,13 +228,13 @@ $$
 \max_{\|v\|=1}|v^\top Av|=\max_i|\lambda_i(A)|.
 $$
 
-**修订记录。** 原笔记第 76、99 行涉及两个不同的混淆。固定学习率和固定半径要分开。最大上升曲率和最大绝对曲率也要分开。这个作业矩阵只是反例，不代表任何真实网络的 Hessian。
+**为什么要取绝对值？** 沿最负特征值的单位特征向量，二次型约为 $-3.46$。用 $2.46$ 控制二次型的绝对值就会低估误差。这是一个矩阵反例，具体模型的谱仍由它的损失和参数决定。
 
 **延伸阅读**　[二阶曲率三 权重二阶泰勒展开](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/math/2025-9-12-%20%E7%90%86%E8%A7%A3%E4%BA%8C%E9%98%B6%E6%9B%B2%E7%8E%873%20%E6%9D%83%E9%87%8D%20%E4%BA%8C%E9%98%B6%E6%B3%B0%E5%8B%92%E5%B1%95%E5%BC%80.md) · [二次型与合同变换](https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0%205%20%20%E4%BA%8C%E6%AC%A1%E5%9E%8B.md) · [幂法与谱半径](https://github.com/zuti666/numerical-analysis-method/blob/361aa0638ef8ea0197d10f49b3bba41412010f5f/1%E7%9F%A9%E9%98%B5%E7%89%B9%E5%BE%81%E9%87%8F/5%E7%9F%A9%E9%98%B5%E7%89%B9%E5%BE%81%E5%80%BC%E5%92%8C%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F/%E4%B9%98%E5%B9%82%E6%B3%95/ChengMi.m) · [正定二次型的最速下降](https://github.com/zuti666/Optimization_Algorithm/blob/eff382cf092ebe7e669d6f8a0fcbe5e1b4816df3/2%E6%97%A0%E7%BA%A6%E6%9D%9F%E6%9C%80%E4%BC%98%E5%8C%96%E6%96%B9%E6%B3%95/1%E6%9C%80%E9%80%9F%E4%B8%8B%E9%99%8D%E6%B3%95/GDMin.m)
 
 ## 04　从 logits 到参数，GGN 遗漏了哪一项
 
-二阶曲率四 · M04 M05 M06 M07 M15 C05
+二阶曲率四 · M04 M05 M06 M07 M08 M15 C05
 
 在 logits 上交叉熵是凸的，但神经网络参数上的 Hessian 可以不定。中间发生了什么？
 
@@ -143,7 +259,7 @@ $$
 
 参数驻点不蕴含逐样本残差很小。即使各个样本都有非零梯度，批次内相消也会产生驻点。
 
-**验证。** 在同一输入、同一坐标和同一方向 $v$ 上比较 $Hv$ 与 $J^\top CJv$。先对冻结特征的线性分类头做相等性检查，再放开非线性层。两者不等是可能结果，不能直接据此判定 HVP 代码错误。
+**一个边界情形。** 只对固定特征上的线性分类头求导时，logits 对分类头仿射，故所有方向都有 $Hv=J^\top CJv$。若把分类头写成两个低秩因子的乘积并同时更新它们，映射就不再对这组联合参数仿射。下一篇会给出相应的混合二阶项。
 
 **延伸阅读**　[二阶曲率4 二阶泰勒展开 logit空间 - 概率空间 - 损失函数](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/math/2025-9-12-%20%E7%90%86%E8%A7%A3%E4%BA%8C%E9%98%B6%E6%9B%B2%E7%8E%874%20%20%E4%BA%8C%E9%98%B6%E6%B3%B0%E5%8B%92%E5%B1%95%E5%BC%80%20logit%E7%A9%BA%E9%97%B4-%E6%A6%82%E7%8E%87%E7%A9%BA%E9%97%B4-%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0.md) · [Hessian Matrix  Analyse](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/LLM/Hessian%20Matrix%20%20Analyse.md) · [线性代数与矩阵微积分](https://github.com/zuti666/Data-Science-Notes/blob/302b3041f256192347795fc615a21b100c912bf8/0.math/1.CS229/markdown/1.CS229-LinearAlgebra.md) · [自动微分与计算图](https://github.com/zuti666/Data-Science-Notes/blob/302b3041f256192347795fc615a21b100c912bf8/8.deep-learning/PyTorch_beginner/60%E5%88%86%E9%92%9F%E5%85%A5%E9%97%A8PyTorch-2.AUTOGRAD.ipynb)
 
@@ -176,7 +292,7 @@ $$
 
 混合贡献有两个来源。一个是输出损失二次型中的 $(Ve)^\top CWa$，另一个是模型映射本身的 $r^\top Va$。在 LoRA 的双因子适配中也会看到这一结构。
 
-**修订与自检。** 原笔记第 358 至 386 行低估了第二个混合项。令两个标量因子同时取 $1+t$，乘积严格等于 $1+2t+t^2$。若展开得到 $t^2/2$，则漏算了一次乘积求导。
+**为什么系数是 1？** 令两个标量因子同时取 $1+t$，乘积严格等于 $1+2t+t^2$。若展开得到 $t^2/2$，则漏算了一次乘积求导。
 
 **延伸阅读**　[理解二阶曲率5 二阶泰勒展开 特征空间-logit空间-概率空间-损失函数](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/math/2025-9-13-%20%E7%90%86%E8%A7%A3%E4%BA%8C%E9%98%B6%E6%9B%B2%E7%8E%875%20%E4%BA%8C%E9%98%B6%E6%B3%B0%E5%8B%92%E5%B1%95%E5%BC%80%20%E7%89%B9%E5%BE%81%E7%A9%BA%E9%97%B4-logit%E7%A9%BA%E9%97%B4-%E6%A6%82%E7%8E%87%E7%A9%BA%E9%97%B4-%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0.md) · [理解二阶曲率一](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/math/2025-9-12-%20%E7%90%86%E8%A7%A3%E4%BA%8C%E9%98%B6%E6%9B%B2%E7%8E%871%20%E6%95%B0%E6%8D%AE%20%E6%A8%A1%E5%9E%8B%E4%B8%8E%E6%B1%82%E5%AF%BC.md) · [二阶曲率三 权重二阶泰勒展开](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/math/2025-9-12-%20%E7%90%86%E8%A7%A3%E4%BA%8C%E9%98%B6%E6%9B%B2%E7%8E%873%20%E6%9D%83%E9%87%8D%20%E4%BA%8C%E9%98%B6%E6%B3%B0%E5%8B%92%E5%B1%95%E5%BC%80.md) · [一元微分与 Taylor 公式](https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A62%20%E4%B8%80%E5%85%83%E5%87%BD%E6%95%B0%E5%BE%AE%E5%88%86%E5%AD%A6.md)
 
@@ -200,10 +316,11 @@ $$
 在相应正则条件下，再求一次导数，可得信息等式
 
 $$
-F_x=\mathbb E[ss^\top]=-\mathbb E[\nabla_\theta^2\log p_\theta(Y|x)].
+F_x=\mathbb E_{Y\sim p_\theta(\cdot|x)}[ss^\top]
+=-\mathbb E_{Y\sim p_\theta(\cdot|x)}[\nabla_\theta^2\log p_\theta(Y|x)].
 $$
 
-对于相邻的预测分布，固定左侧，在共同支持和光滑条件下，
+右侧先对给定标签的对数似然求二阶导数，再按当前模型的标签概率平均。对于相邻的预测分布，固定左侧，在共同支持和上述正则条件下，
 
 $$
 D_{\mathrm{KL}}(p_\theta\|p_{\theta+d})=
@@ -214,7 +331,7 @@ $$
 
 EWC 常用历史参考点 $\theta_*$ 与重要性估计 $\Omega$ 构造惩罚 $\lambda(\theta-\theta_*)^\top\Omega(\theta-\theta_*)/2$。对角估计可以有零项，通常只能保证半正定。若想解释成 Laplace 后验精度，还须计入先验精度，区分损失求和与求平均，说明近似的是哪一个 Hessian。
 
-**研究边界。** 历史二次惩罚度量相对参考点的位移。当前解的邻域敏感度是另一种干预。比较两者时分别开关，并报告新任务获取和旧任务保持。
+**零惩罚说明了什么？** 若 $\Omega=\operatorname{diag}(1,0)$，位移 $(0,a)^\top$ 的惩罚恒为零。仅凭这个二次项，无法得出旧任务损失沿第二个坐标也保持不变。
 
 **延伸阅读**　[Fisher 信息矩阵 1](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/math/2025-3-30-%20Finsher%E4%BF%A1%E6%81%AF%E7%9F%A9%E9%98%B5.md) · [充分统计量与完备性](https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E4%B8%80%201.2%20%E5%85%85%E5%88%86%E7%BB%9F%E8%AE%A1%E9%87%8F%E4%B8%8E%E5%AE%8C%E5%A4%87%E7%BB%9F%E8%AE%A1%E9%87%8F.md) · [参数估计与假设检验](https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E4%BA%8C%E5%8F%82%E6%95%B0%E4%BC%B0%E8%AE%A1%E4%B8%8E%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C.md) · [贝叶斯估计与决策](https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E5%9B%9B%E8%B4%9D%E5%8F%B6%E6%96%AF%E4%BC%B0%E8%AE%A1.md)
 
@@ -226,24 +343,39 @@ Fisher 二 · M02 M05 M07 M09 C05
 
 ### 在什么条件下等于 GGN
 
-对于 softmax 分类负对数似然，固定 $x$ 并从当前模型抽取类别 $Y$。记 $\mathbf e_Y$ 为独热向量，则 $\operatorname{Cov}(\mathbf e_Y)=C$。所以
+对于 softmax 分类负对数似然，固定 $x$ 并从当前模型抽取类别 $Y$。记 $\mathbf e_Y$ 为独热向量。逐样本梯度是 $J^\top(p-\mathbf e_Y)$，其中 $\mathbb E[\mathbf e_Y]=p$ 且 $\operatorname{Cov}(\mathbf e_Y)=C$。第 04 篇中模型二阶项的系数在这个期望下为零。于是
 
 $$
-F_{\mathrm{model}}=\mathbb E_x[J^\top C J].
+F_x=J^\top C J=\mathbb E_{Y\sim p_\theta(\cdot|x)}[\nabla_\theta^2\ell(x,Y)],
+\qquad F_{\mathrm{model}}=\mathbb E_x[F_x].
 $$
 
-这正是同一输入分布、同一参数坐标、以 logits 为中间变量的 GGN。若换成观测标签，外积平均一般不再等于这个量。若需要参数 Hessian，还要检查第 04 篇的模型二阶项。
+最后一项对指定的输入分布取平均，等于同一分布、同一参数坐标下以 logits 为中间变量的 GGN。实际观测到的标签未必服从当前模型的预测分布。
 
 ### 为什么批平均会丢失信息
 
-在固定批次中令 $g_i$ 为逐样本负对数似然梯度，$\bar g=n^{-1}\sum_i g_i$。以 $1/n$ 归一化样本二阶中心矩，展开得到
+对固定批次中的**观测标签**，令 $g_i$ 为逐样本负对数似然梯度，$\bar g=n^{-1}\sum_i g_i$。经验 Fisher 先取外积再平均。批梯度代理先平均再取外积。用 $1/n$ 归一化二阶中心矩，得到
 
 $$
-F_{\mathrm{emp}}=\bar g\bar g^\top+
+F_{\mathrm{emp}}=\frac1n\sum_i g_i g_i^\top
+=\underbrace{\bar g\bar g^\top}_{F_{\mathrm{batch}}}+
 \frac1n\sum_i(g_i-\bar g)(g_i-\bar g)^\top.
 $$
 
-取迹后，均方梯度比平均梯度平方多出一个非负的离散度项。取 $g_1=v$、$g_2=-v\ne0$，两者分别为 $\|v\|^2$ 与 0。这一反例否定无条件相等，代理对实际排序的影响还需测量。
+取迹后，平均平方范数比均值的平方范数多出一个非负的离散度项。取 $g_1=v$、$g_2=-v\ne0$，两者分别为 $\|v\|^2$ 与 0。
+
+### 一个参数，四个不同的数
+
+令二分类中类别 1 的概率为 $p=\sigma(z(t))$，其中 $z(t)=\log 4+t+t^2$。在 $t=0$ 处，$p=0.8$、$z'=1$、$z''=2$。同一输入的两条观测标签分别是 0 和 1。对标签 $y$，有
+
+$$
+g_y=(p-y)z',\qquad H_y=p(1-p)(z')^2+(p-y)z''.
+$$
+
+- **模型 Fisher 与 GGN** 都是 $0.8\times0.2=0.16$。模型给标签 0、1 的概率分别是 0.2、0.8。
+- **经验 Fisher** 给两条观测各一半权重，得到 $(0.8^2+(-0.2)^2)/2=0.34$。
+- **批梯度代理** 先把梯度平均成 $0.3$，再平方得到 $0.09$。与经验 Fisher 相差 $0.25$。
+- **观测损失的平均 Hessian** 为 $(1.76-0.24)/2=0.76$。若改用模型的标签概率加权，则 $0.2\times1.76+0.8\times(-0.24)=0.16$，恰好回到第 06 篇的信息等式。
 
 ### 不显式构造 Fisher 的乘法
 
@@ -253,9 +385,7 @@ $$
 b=Ca=p\odot a-p(p^\top a),\qquad F_xv=J^\top b.
 $$
 
-最后一步可用 VJP 完成。原 Fisher 二第 446 行漏掉了首项的逐元素概率权重。令 $a=\mathbf1$，正确实现必须返回零。这个测试比仅确认输出维度更敏感。
-
-**下一步。** 在相同模型和批次上，分别记录逐样本能量、批均值能量和离散度，先检查分解恒等式，再比较各估计对候选方向的排序。
+最后一步可用 VJP 完成。中间的 $Ca$ 可以单独验算。令 $p=(1/2,1/2)^\top$，则 $C\mathbf 1=0$，而 $C(1,0)^\top=(1/4,-1/4)^\top$。只检查最终结果有时会漏掉错误，因为左乘 $J^\top$ 可能恰好把中间误差消掉。
 
 **延伸阅读**　[Fisher 信息矩阵 2](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/math/2025-9-13-%20Finsher%E4%BF%A1%E6%81%AF%E7%9F%A9%E9%98%B52.md) · [Fisher 信息矩阵 1](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/math/2025-3-30-%20Finsher%E4%BF%A1%E6%81%AF%E7%9F%A9%E9%98%B5.md) · [二阶曲率4 二阶泰勒展开 logit空间 - 概率空间 - 损失函数](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/math/2025-9-12-%20%E7%90%86%E8%A7%A3%E4%BA%8C%E9%98%B6%E6%9B%B2%E7%8E%874%20%20%E4%BA%8C%E9%98%B6%E6%B3%B0%E5%8B%92%E5%B1%95%E5%BC%80%20logit%E7%A9%BA%E9%97%B4-%E6%A6%82%E7%8E%87%E7%A9%BA%E9%97%B4-%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0.md) · [概率论与协方差](https://github.com/zuti666/Data-Science-Notes/blob/302b3041f256192347795fc615a21b100c912bf8/0.math/1.CS229/markdown/2.CS229-Prob.md)
 
@@ -263,11 +393,19 @@ $$
 
 数值分析与优化 · M03 M06 M09 M15 M16 M17 C04
 
-一段程序输出“最大特征值”时，我先问它保留了符号吗？旧作业每步挑绝对值最大的分量，用带符号的值归一化。若唯一模最大的特征值为负，方向可以稳定，估计值仍为负。只取向量长度就会丢掉这个信息。
+一段程序输出“最大特征值”时，它保留了符号吗？乘幂法可以用绝对值最大的分量做带符号的归一化。若唯一模最大的特征值为负，方向可以稳定，估计值仍为负。只取向量长度就会丢掉这个信息。
 
 ### 从显式矩阵到算子
 
-给定对称 Hessian $H$，若初始向量在主特征方向上有非零投影，且最大模特征值严格占优，则重复施加 $H$ 后该方向将主导迭代。用 Rayleigh 商 $v^\top Hv/(v^\top v)$ 读取符号。若想取最大代数特征值，需使用对应的谱估计策略，例如检查 Lanczos 投影矩阵的两端及其残差。
+给定实对称 Hessian $H$，若初始向量在主特征方向上有非零投影，且最大模特征值严格占优，则重复施加 $H$ 后该方向将主导迭代。Rayleigh 商 $v^\top Hv/(v^\top v)$ 保留符号。Lanczos 方法则可以从投影矩阵的两端分别估计最大、最小代数特征值。
+
+**残差小就找到谱的端点了吗？** 取单位向量 $v$ 和近似特征值 $\mu$。把 $v$ 在正交特征基下展开，可得
+
+$$
+\min_i|\lambda_i-\mu|\le\|Hv-\mu v\|_2.
+$$
+
+因此小残差保证附近有某个特征值。取 $H=\operatorname{diag}(-5,1,3)$ 和 $v=(0,1,0)^\top$，令 $\mu=1$，残差恰为零，但 1 既非最大代数特征值，也非最大模特征值。以这个 $v$ 开始的迭代看不到另两个方向。
 
 在深度网络上，常能求得 $Hv$，但无法存下 $H$。固定 $v$，令 $g=\nabla L$，则对光滑目标有
 
@@ -282,13 +420,13 @@ $$
 
 Newton 求根使用方程的 Jacobian。令方程为 $g(\theta)=0$，才得到优化中的 Hessian 线性系统。Broyden 与 BFGS 都利用割线信息，但约束和更新对象不同。求得一个驻点不保证找到了极小值。线搜索回答沿既定方向走多远，邻域探测半径回答在哪里取样。
 
-**停止条件。** 连二次函数上的 HVP 与解析值都不一致时，暂停讨论优化收益。几何量的数值一致性通过后，再分别比较更新方向、长度与计算预算。
+**一个精确算例。** 对 $L(\theta)=\theta^\top H\theta/2$ 和上面的对称矩阵，梯度是 $H\theta$。在精确算术下，任意非零 $\delta$ 的中心差分都等于 $Hv$。这个恒等式检验矩阵向量积，无法证明某个方向达到了最大曲率。
 
 **延伸阅读**　[幂法与谱半径](https://github.com/zuti666/numerical-analysis-method/blob/361aa0638ef8ea0197d10f49b3bba41412010f5f/1%E7%9F%A9%E9%98%B5%E7%89%B9%E5%BE%81%E9%87%8F/5%E7%9F%A9%E9%98%B5%E7%89%B9%E5%BE%81%E5%80%BC%E5%92%8C%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F/%E4%B9%98%E5%B9%82%E6%B3%95/ChengMi.m) · [谱条件数](https://github.com/zuti666/numerical-analysis-method/blob/361aa0638ef8ea0197d10f49b3bba41412010f5f/1%E7%9F%A9%E9%98%B5%E7%89%B9%E5%BE%81%E9%87%8F/4%E7%9F%A9%E9%98%B5%E7%9A%84%E6%9D%A1%E4%BB%B6%E6%95%B0/PuTiaoJianShu.m) · [BFGS 拟 Newton 更新](https://github.com/zuti666/Optimization_Algorithm/blob/eff382cf092ebe7e669d6f8a0fcbe5e1b4816df3/2%E6%97%A0%E7%BA%A6%E6%9D%9F%E6%9C%80%E4%BC%98%E5%8C%96%E6%96%B9%E6%B3%95/4%E6%8B%9F%E7%89%9B%E9%A1%BF%E6%B3%95/BFGS.m) · [求根中的 Newton 法](https://github.com/zuti666/numerical-analysis-method/blob/361aa0638ef8ea0197d10f49b3bba41412010f5f/6%E9%9D%9E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%9A%84%E6%95%B0%E5%80%BC%E6%96%B9%E6%B3%95/%E7%89%9B%E9%A1%BF%E8%BF%AD%E4%BB%A3%E6%B3%95/Newton.m) · [Broyden 与非线性系统](https://github.com/zuti666/numerical-analysis-method/blob/361aa0638ef8ea0197d10f49b3bba41412010f5f/7%E9%9D%9E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84/Broyden%E6%B3%95/Broyden2.m) · [Hessian Matrix  Analyse](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/LLM/Hessian%20Matrix%20%20Analyse.md) · [数学基础总结](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/LLM/%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80%E6%80%BB%E7%BB%93.md)
 
 ## 09　LoRA 限制了秩，为什么仍会改变优化几何
 
-参数化 · M03 M04 M06 M08 C03 C04
+参数化 · M03 M04 M06 M08 M10 C03 C04
 
 以 $W=W_0+sBA$ 为例。缩放 $s$ 固定，适配矩阵的秩不超过内部维数 $r$。这句话不限制非零奇异值有多大，也没有唯一确定两个因子。
 
@@ -308,11 +446,20 @@ $$
 
 在 $B=0$ 处，$g_A=0$，非零因子 $A$ 已经通过 $GA^\top A$ 决定首步。将 $A$ 乘以标量 $c$，首步有效位移乘以 $c^2$。两因子均非零后，两个方向分量的相对权重也可能变化。
 
-### 反例比一条训练曲线更便宜
+### 同样的长度，不同的方向
 
 令 $w=ba$、$L=w^2/2$、$a=c$、$b=1/c$。初始 $w=1$，同步更新得到 $w'=1-\eta(c^2+c^{-2})+\eta^2$。在 $\eta=0.1$ 时，$c=1$ 与 $c=2$ 分别得到 $0.81$ 和 $0.585$。由此排除“相同预测必然带来相同因子 SGD 轨迹”的全称判断。
 
-**重新启动的条件。** 标量例子无法验证方向效应。回到同一个非零矩阵检查点，重置优化器状态，先确认原始 logits 一致，再匹配有效更新的 Frobenius 范数。只有方向仍有偏差时才进一步测量对旧任务的影响。
+标量例子主要显示步长差异。再取 $s=1$、$W_0=0$、$B=(1/c,0)^\top$、$A=(c,0)$，损失为 $\|BA-T\|_F^2/2$。直接展开一次同步更新可得
+
+$$
+T=\begin{bmatrix}1&-1\\-1&0\end{bmatrix},
+\qquad \Delta(BA)=\begin{bmatrix}0&-\eta/c^2\\-\eta c^2&\eta^2\end{bmatrix}.
+$$
+
+取 $\eta=0.1$。当 $c=2$ 和 $c=1/2$ 时，两次位移互为转置，Frobenius 范数均约为 $0.401$，方向余弦却只有约 $0.125$。由于目标矩阵对称，两次更新后的损失仍然相等。方向不同能否影响任务表现，还取决于损失的几何结构。
+
+**换一个输入分布会怎样？** 上面的损失把两列误差等权相加。若目标分布只出现 $x=(1,0)^\top$，则平方损失 $\|(BA-T)x\|_2^2/2$ 只看第一列。更新后两种分解对应的损失分别为 $(1-0.4)^2/2=0.18$ 和 $(1-0.025)^2/2\approx0.4753$。训练目标取值相同，换到这个分布上的风险就可以不同。
 
 **延伸阅读**　[Rethink Optimizer · LoRA 与随机扰动](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/ContinualLearning/2025-3-10-ContinualLearning%206%20Rethink%20Optimer.md) · [Continual Learning  7 SAM-LoRA](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/ContinualLearning/2025-5-3-ContinualLearning%206%20Rethink%20SAM-LoRA.md) · [Paper Reading 16 LLM finetuning and forgetting - 5 Orthogonal subspace](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/LLM/2025-1-8-Paper%20Reading%20Note%2018%20%20LLM%20fintuning%20and%20forgetting-5%20Orthogonal%20subspace.md) · [二阶曲率三 权重二阶泰勒展开](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/math/2025-9-12-%20%E7%90%86%E8%A7%A3%E4%BA%8C%E9%98%B6%E6%9B%B2%E7%8E%873%20%E6%9D%83%E9%87%8D%20%E4%BA%8C%E9%98%B6%E6%B3%B0%E5%8B%92%E5%B1%95%E5%BC%80.md) · [线性变换与谱](https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B07%20%20%E7%BA%BF%E6%80%A7%E5%8F%98%E6%8D%A2.md) · [奇异值分解与线性求解](https://github.com/zuti666/numerical-analysis-method/blob/361aa0638ef8ea0197d10f49b3bba41412010f5f/5%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84%E6%B1%82%E8%A7%A3/%E5%A5%87%E5%BC%82%E5%80%BC%E5%88%86%E8%A7%A3%E6%B3%95/li6_11.m)
 
@@ -320,24 +467,34 @@ $$
 
 Fisher 与持续学习 · M02 M06 M07 M10 M19 C05
 
-如果一条真实更新路径很长，起点处的二次曲率能否单独保证终点足够安全？用第 03 篇的直线参数化，把问题改写成对整条路径的测量。
+两次训练可以抵达同一个终点，却在途中经历完全不同的损失。只关心最后的旧任务损失时，连接两个端点的直线就足够。若要约束中途的每一次变化，还需要知道实际经过了哪些位置。
 
 ### 哪一步引入了 Fisher
 
-对同一批旧任务样本的平均负对数似然 $L$，令 $u_t=\theta+td$。由微积分基本定理与第 07 篇的二阶矩分解，
+固定一批旧任务样本，令 $L$ 为它们的平均负对数似然，并假设它在所讨论的区域内连续可微。由第 07 篇的二阶矩分解，$\|\nabla L(u)\|_2^2\le\operatorname{tr}F_{\mathrm{emp}}(u)$。沿两端点间的线段 $u_t=\theta+td$ 积分，由 Cauchy–Schwarz 不等式得到
 
 $$
 |L(\theta+d)-L(\theta)|
 \le \|d\|_2 \int_0^1\sqrt{\operatorname{tr}F_{\mathrm{emp}}(u_t)}\,dt.
 $$
 
-设路径位于半径 $r$ 的欧氏球内，令 $\mathcal R$ 为该球内经验 Fisher 迹的上确界。对所有 $\|d\|_2\le r$，有 $|L(\theta+d)-L(\theta)|^2\le r^2\mathcal R$。这仍是损失的上界，不能直接给出分类准确率下降量。只在有限个采样点取最大值，得到的是所采样的最大值，并无全邻域上界保证。
+令 $\mathcal R$ 为以 $\theta$ 为中心、半径 $r$ 的闭球内经验 Fisher 迹的有限上确界。若 $\|d\|_2\le r$，则整条线段都在球内，故 $|L(\theta+d)-L(\theta)|^2\le r^2\mathcal R$。这个端点界允许实际训练曾经离开球。有限个采样点的最大值一般只能给出 $\mathcal R$ 的下界。
+
+### 实际轨迹可能绕远
+
+令 $\gamma$ 为连接同一对端点的分段连续可微曲线。沿它累计损失的绝对变化，得到
+
+$$
+\int_0^1 |(L\circ\gamma)'(t)|\,dt
+\le \int_0^1 \|\gamma'(t)\|_2
+\sqrt{\operatorname{tr}F_{\mathrm{emp}}(\gamma(t))}\,dt.
+$$
+
+若整条轨迹留在球内，右侧至多为弧长乘以 $\sqrt{\mathcal R}$。弧长可能远大于端点距离。例如，沿 $L(u)=u^2/2$ 从 0 走到 2 再回到 0，端点损失差为零，途中最高损失为 2，累计绝对变化为 4。损失界本身也无法直接给出准确率下降量。
 
 ### 三个不能直接替换的量
 
-逐样本梯度均方、批平均梯度平方和批平均梯度范数是三个对象。后两项在同一非负量上保持最大点排序，但非零处梯度分别为 $2H\bar g$ 与 $H\bar g/\|\bar g\|$。与任务目标加权求和时，系数不会自动匹配。模型 Fisher 换用模型生成标签，也要重新建立它与观测标签损失的联系。
-
-**实验分工。** 一组比较历史重要性矩阵与惩罚强度。另一组在保持后续训练协议一致时改变前一任务解的形成过程。报告实际位移是否落在半径内，以及新任务获取是否相当。数值积分可核对选定路径的积分，不能代替对所有方向的证明。
+逐样本梯度的平均平方范数、批平均梯度的平方范数和批平均梯度的范数是三个对象。后两项单独排序时次序相同。若 $L$ 二阶连续可微，$H=\nabla^2 L$ 且 $\bar g=\nabla L\ne 0$，后两项的梯度分别为 $2H\bar g$ 与 $H\bar g/\|\bar g\|_2$。与任务损失加权求和时，系数不会自动匹配。换用模型 Fisher 也需另行论证，因为上面的不等式对观测标签成立。
 
 **延伸阅读**　[Fisher 信息矩阵 1](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/math/2025-3-30-%20Finsher%E4%BF%A1%E6%81%AF%E7%9F%A9%E9%98%B5.md) · [Fisher 信息矩阵 2](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/math/2025-9-13-%20Finsher%E4%BF%A1%E6%81%AF%E7%9F%A9%E9%98%B52.md) · [From Begin Math · PAC-Bayes](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/ContinualLearning/2025-5-15-ContinualLearning%208%20From%20Begin%20Math.md) · [一元积分](https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A63%20%E4%B8%80%E5%85%83%E5%87%BD%E6%95%B0%E7%A7%AF%E5%88%86%E5%AD%A6.md) · [复合 Simpson 求积](https://github.com/zuti666/numerical-analysis-method/blob/361aa0638ef8ea0197d10f49b3bba41412010f5f/7%E9%9D%9E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84/8%E6%95%B0%E5%80%BC%E7%A7%AF%E5%88%86/%E5%A4%8D%E5%90%88%E8%BE%9B%E6%99%AE%E6%A3%AE%E6%B1%82%E7%A7%AF/Simpson.m) · [Romberg 求积](https://github.com/zuti666/numerical-analysis-method/blob/361aa0638ef8ea0197d10f49b3bba41412010f5f/7%E9%9D%9E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84/8%E6%95%B0%E5%80%BC%E7%A7%AF%E5%88%86/%E9%BE%99%E8%B4%9D%E6%A0%BC%E6%B1%82%E7%A7%AF/romberg.m) · [数值积分](https://github.com/zuti666/Data-Science-Notes/blob/302b3041f256192347795fc615a21b100c912bf8/4.scipy/5.scipy-integrate.ipynb)
 
@@ -355,37 +512,37 @@ $$
 A_R-A_F=P(\text{correct in old set},\ \text{incorrect in full set}).
 $$
 
-与先前准确率 $A_0$ 相比，总差可分成 $(A_0-A_R)+(A_R-A_F)$。后一项直接反映扩展候选的竞争，前一项仍可能混合特征漂移与旧头变化。要进一步区分，需冻结一侧，或对同一旧探针比较前后表征。
+若 $A_0$ 是相同旧样本、相同旧候选范围下的先前准确率，则总差可分成 $(A_0-A_R)+(A_R-A_F)$。后一项直接反映扩展候选的竞争。前一项可正可负，仍可能混合特征漂移与旧分类头变化。单看总差无法区分这两种来源。
 
 ### 固定候选，改变查询
 
-在旧文档向量固定、采用点积评分时，单对正负文档的间隔变化为 $\Delta m=(q'-q)^\top(d^+-d^-)$。这给出从分类器问题到 QDC 的连接。最强负例可能更换，应同时检查全库排序和检索指标。
+在旧文档向量固定、采用点积评分时，单对正负文档的间隔变化为 $\Delta m=(q'-q)^\top(d^+-d^-)$。这给出从分类器问题到 QDC 的连接。取 $d^+=(1,0)^\top$ 和 $d^-=(0,1)^\top$。查询从 $(1,0.9)^\top$ 变到 $(0.9,1)^\top$，间隔从 $0.1$ 变到 $-0.1$，排序翻转。文档更多时，最强负例也可能更换，单对间隔不足以确定全库排序。
 
-**先看获取。** 记 $a_{t,i}$ 为学完任务 $t$ 后对任务 $i$ 的准确率。低遗忘只有在 $a_{i,i}$ 已显示有效获取时才容易解释。报告候选集、任务平均或样本加权方式，以及配对种子的差异。首轮 CIFAR-100 试验只验证冻结旧特征和旧类行时的分数不变量，不宣称取得了新结果。
+**先看获取。** 记 $a_{t,i}$ 为学完任务 $t$ 后对任务 $i$ 的准确率。均衡五分类中，两个模型的准确率分别从 20% 到 20%、从 90% 到 90%。两者的变化都是零，但第一个模型始终停留在随机猜测的期望水平。只看差值会丢掉首次学完时的表现 $a_{i,i}$。
 
 **延伸阅读**　[Paper Reading Note2---SDC-ADC-LDC](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/ContinualLearning/2024-9-20-Paper%20Reading%20Note%202%20SDC-ADC-LDC.md) · [Paper Reading Note3---Continual Learning in Image Retrieval BCT](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/ContinualLearning/2024-9-27-Paper%20Reading%20Note%203%20%20Continual%20Learning%20in%20Image%20Retrieva%20BCT%28AI%29%20.md) · [Paper Reading 10 LLM- Continual Learning of Long Topic Sequences in Neural Information Retrieval](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/LLM/2024-12-1-Paper%20Reading%20Note%2010%20%20Continual%20Learning%20of%20Long%20Topic%20Sequences%20in%20Neural%20Information%20Retrieval%20.md) · [Paper Reading 11 LLM- Studying Catastrophic Forgetting in Neural  Ranking Models](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/LLM/2024-12-1-Paper%20Reading%20Note%2011%20Studying%20Catastrophic%20Forgetting%20in%20Neural%20%20Ranking%20Modelsl%20.md) · [Paper Reading 16 LLM finetuning and forgetting - 2 Probing Performance SEQ*](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/LLM/2025-1-6-Paper%20Reading%20Note%2016%20LLM%20fintuning%20and%20forgetting-2%20SEQ.md) · [理解二阶曲率5 二阶泰勒展开 特征空间-logit空间-概率空间-损失函数](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/math/2025-9-13-%20%E7%90%86%E8%A7%A3%E4%BA%8C%E9%98%B6%E6%9B%B2%E7%8E%875%20%E4%BA%8C%E9%98%B6%E6%B3%B0%E5%8B%92%E5%B1%95%E5%BC%80%20%E7%89%B9%E5%BE%81%E7%A9%BA%E9%97%B4-logit%E7%A9%BA%E9%97%B4-%E6%A6%82%E7%8E%87%E7%A9%BA%E9%97%B4-%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0.md) · [距离与近邻检索](https://github.com/zuti666/Data-Science-Notes/blob/302b3041f256192347795fc615a21b100c912bf8/4.scipy/10.scipy-spatial.ipynb) · [特征缩放与 TF-IDF](https://github.com/zuti666/Data-Science-Notes/blob/302b3041f256192347795fc615a21b100c912bf8/9.feature-engineering/4.%E7%89%B9%E5%BE%81%E7%BC%A9%E6%94%BE%E7%9A%84%E6%95%88%E6%9E%9C%EF%BC%9A%E4%BB%8E%E8%AF%8D%E8%A2%8B%E5%88%B0_TF-IDF.ipynb)
 
 ## 12　从临时检索到可迁移的记忆
 
-研究设计 · M05 M10 M12 M14 C01 C07 C08
+记忆与迁移 · M05 M10 M12 M14 C01 C07 C08
 
 智能体读到昨天的完整解法后成功，是复制了答案、学会了程序，还是获得了额外推理时间？三种解释可能给出相同的任务分数。
 
-### 先打乱，再撤除
+### 提示多可靠才值得用
 
-先按场景划分训练与留出任务，避免同一布局的近重复泄漏。固定基础模型、初始状态、总 token 和动作预算，配对比较无记忆、相关记忆、等长度打乱记忆。另开新会话、重置缓存并撤除检索，区分临时上下文和持久变化。
+假设一条有用的提示能让成功率提高 10 个百分点，一条误导性提示会让成功率降低 20 个百分点。若有用提示的比例为 $p$，平均变化为 $10p-20(1-p)=30p-20$ 个百分点。即便六成提示有用，平均成功率仍下降 2 个百分点。只有当 $p>2/3$ 时，平均收益才为正。
 
-若相关记忆与打乱记忆的效果相当，暂停“特定内容促进迁移”的解释。若撤除检索后优势消失，只报告对检索的依赖。在基础权重不变且所有状态都清空的条件下，不应期待凭空产生持久参数能力。
+这些数字是算例的假设。平均收益取决于提示有用的概率，也取决于一次错误的代价。即使平均收益为正，智能体也可能只是每次都读到了正确答案。
 
-### 再测试参数写入
+### 存下答案与学会规则
 
-让检索臂和 LoRA 臂使用相同经验，另保留不写入基线。对 LoRA 单独评估时关闭检索。比较新实例、规则反转、无关旧任务与纠正成本。若旧能力下降，重新检查标签或动作空间是否对齐，再讨论参数干扰。
+假设智能体昨天读到“钥匙放在最上面的抽屉里”。今天钥匙没动，重复这条提示就足以成功。明天换了房间，如何按顺序搜索、怎样避免反复打开同一抽屉，才是可能迁移的程序。若模型参数保持原样，缓存和外部信息也全部清空，先前的提示就没有通道继续影响同一输入下的预测分布。教师辅助下答对题目与学生独立作答也有类似区别。
 
 ### 多少次复用才值得
 
-在成功率相同、单次成本稳定的简化设定中，写入成本 $W$，基线单次成本 $B$，启用记忆后单次成本 $R$。严格节省要求 $N(B-R)>W$。当 $W=120,B=12,R=8$，第 30 次持平，第 31 次开始节省。若每次都更贵且写入成本为正，不存在有限回收次数。
+在成功率相同、单次成本稳定的简化设定中，写入成本为 $W>0$，基线单次成本为 $B$，启用记忆后单次成本为 $R$。严格节省要求 $N(B-R)>W$。当 $W=120,B=12,R=8$，第 30 次持平，第 31 次开始节省。若 $R\ge B$，不存在有限回收次数。
 
-**证据状态。** 这是拟议协议。真实评估要计入失败重试、过期更新和累计成功数。若记忆有效期内的最大可能复用量也不足以回收成本，暂停扩充记忆库。
+**有效期也会改变答案。** 如果规则只能使用 20 次就过期，基线花费 240，使用记忆反而花费 280。若成功率也发生变化，每次尝试的成本与每次成功的成本便是两个不同的量。
 
 **延伸阅读**　[Paper Reading 7 LLM-RAG(Retrieval-Augmented Generation)-survey](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/LLM/2024-11-27-Paper%20Reading%20Note%207%20LLM%20%20RAG.md) · [Paper Reading 12 LLM-IR-Transformer Memory as a Differentiable Search Index(DSI)](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/LLM/2024-12-2-Paper%20Reading%20Note%2012%20Transformer%20Memory%20as%20a%20Differentiable%20Search%20Index%28DSI%29%20.md) · [Paper Reading 14 RAG- knnLM](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/LLM/2025-1-2-Paper%20Reading%20Note%2014%20%20RAG%20%E6%96%B9%E6%B3%95%E4%BB%8B%E7%BB%8D%20.md) · [Paper Reading 16 LLM finetuning and forgetting - 2 Probing Performance SEQ*](https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/LLM/2025-1-6-Paper%20Reading%20Note%2016%20LLM%20fintuning%20and%20forgetting-2%20SEQ.md) · [参数估计与假设检验](https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E4%BA%8C%E5%8F%82%E6%95%B0%E4%BC%B0%E8%AE%A1%E4%B8%8E%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C.md) · [贝叶斯估计与决策](https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E5%9B%9B%E8%B4%9D%E5%8F%B6%E6%96%AF%E4%BC%B0%E8%AE%A1.md)
 
@@ -401,19 +558,21 @@ $$
 
 ### 从插值到拟合
 
-插值要求逐点通过指定数据，最小二乘拟合则允许残差。给定 $(0,0),(1,1),(2,0)$，二次插值多项式是 $2x-x^2$，常数最小二乘解为 $1/3$。若目标是泛化，必须另外指定噪声模型和测试分布。数值积分关心累积误差，常微分方程求解还要研究逐步传播的误差。
+插值要求逐点通过指定数据，最小二乘拟合则允许残差。给定 $(0,0),(1,1),(2,0)$，二次插值多项式是 $2x-x^2$，常数最小二乘解为 $1/3$。两者在这三个点上表现如何，并不能决定谁在新样本上误差更小。
+
+若关心某个目标分布上的平均平方误差，可以用来自该分布、独立于拟合过程的测试样本估计它，无须先指定显式噪声模型。比如在 $x=3$ 处，两个预测分别为 $-3$ 和 $1/3$。真实值取其中哪一个，就能改变优劣次序。若还要区分观测噪声与拟合偏差，则需要额外假设或重复观测。
 
 ### 图结构与信号
 
 有向依赖图中的边表示先修关系。用于学习次序的子图应当无环，而相似关系和横向比较可以双向。对信号滤波，先标明时间轴、采样频率和保留的量。对一条训练曲线做平滑能辅助观察，无法把观察到的趋势变成优化机制的证明。
 
-**收录规则。** 当一个数学对象明确对应可测变量、控制实验或推导步骤时，再添加通往持续学习的边。否则保留原始资料及数学内部的连接。
+**一个小例子。** 对三个相邻观测 $0,9,0$，中心点的三点滑动平均为 3，中值为 0。仅凭这段序列，无法判断 9 是一次测量误差，还是确实发生过的短时变化。
 
 **延伸阅读**　[数理逻辑](https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A61%20%20%20%20%E6%95%B0%E7%90%86%E9%80%BB%E8%BE%91.md) · [组合计数](https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A64%20%E7%BB%84%E5%90%88%E6%95%B0%E5%AD%A6.md) · [图论](https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A65%20%20%20%20%20%E5%9B%BE%E8%AE%BA.md) · [初等数论](https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A66%20%E5%88%9D%E7%AD%89%E6%95%B0%E8%AE%BA.md) · [二次型与合同变换](https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0%205%20%20%E4%BA%8C%E6%AC%A1%E5%9E%8B.md) · [模矩阵与可逆性](https://github.com/zuti666/Cryptography/blob/964a20413a6fe7495b07565322ec37b690e883cd/2%E5%A4%9A%E8%A1%A8%E4%BB%A3%E6%8D%A2%E5%AF%86%E7%A0%81/MoNiJuZhen.m) · [三次样条插值](https://github.com/zuti666/numerical-analysis-method/blob/361aa0638ef8ea0197d10f49b3bba41412010f5f/3%E6%95%B0%E6%8D%AE%E6%8F%92%E5%80%BC/%E4%B8%89%E6%AC%A1%E6%A0%B7%E6%9D%A1%E6%8F%92%E5%80%BC/SanCiYangTiao.m) · [加权多项式拟合](https://github.com/zuti666/numerical-analysis-method/blob/361aa0638ef8ea0197d10f49b3bba41412010f5f/4%E6%9B%B2%E7%BA%BF%E6%8B%9F%E5%90%88/%E5%8A%A0%E6%9D%83%E6%9C%80%E5%B0%8F%E6%96%B9%E5%B7%AE%E6%8B%9F%E5%90%88/wlsfit.m) · [常微分方程与 RK4](https://github.com/zuti666/numerical-analysis-method/blob/361aa0638ef8ea0197d10f49b3bba41412010f5f/10%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E6%95%B0%E5%80%BC%E8%A7%A3/RK4/RK4.m) · [信号与滤波](https://github.com/zuti666/Data-Science-Notes/blob/302b3041f256192347795fc615a21b100c912bf8/4.scipy/6.scipy-signal.ipynb)
 
 ## 双层主题索引
 
-下表的箭头表示从数学基础到当前主题的直接依赖。没有对应应用时保留数学分支。
+直接依赖列出理解当前主题所需的前置概念。独立数学支线也保留在索引中。
 
 |编号|主题|直接依赖|相关章节|
 |---|---|---|---|
@@ -426,15 +585,15 @@ $$
 |C07|序列无数据蒸馏|M01、M02、M05、M12|02、12|
 |C08|智能体记忆与参数巩固|M05、M10、M11、M12|12|
 |M01|集合、测度、概率空间|起点|01、06|
-|M02|随机向量与二阶矩|M01、M03|06、07、10|
-|M03|内积、投影、范数与谱|起点|03、08、09|
+|M02|随机向量与二阶矩|M01、M03|01、06、07、10|
+|M03|内积、投影、范数与谱|起点|01、03、08、09|
 |M04|复合映射与链式法则|M03、M13|01、02、04、05、09|
 |M05|似然、交叉熵与 KL|M01、M04|02、04、06、07、12|
 |M06|Taylor 展开与梯度变化|M03、M04|03、04、05、08、09、10|
 |M07|Fisher、GGN 与 Hessian|M02、M05、M06|02、04、06、07、10|
-|M08|低秩映射与因子几何|M03、M04、M06|05、09|
+|M08|低秩映射与因子几何|M03、M04、M06|04、05、09|
 |M09|最陡方向与 HVP|M03、M06|03、07、08|
-|M10|风险、噪声与 PAC-Bayes|M02、M05、M06|10、12|
+|M10|风险、噪声与 PAC-Bayes|M02、M05、M06|09、10、12|
 |M11|相似度、排序与间隔|M03、M04|11|
 |M12|序列统计与决策成本|M02、M11|11、12|
 |M13|函数、极限与积分|起点|01、13|

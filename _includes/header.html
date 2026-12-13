@@ -148,6 +148,7 @@
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
   <!-- latex设置完成-->
+<link rel="stylesheet" href="{{ '/assets/css/legacy-archive.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 
 
@@ -157,17 +158,18 @@
 
     <header class="site-header">
         <div class="container">
-            <h1><a href="{{ site.url }}/" title="{{ site.title }}"><span class="octicon octicon-mark-github"></span> {{ site.blog_title | default: site.title }}</a></h1>
-            <button class="collapsed mobile-visible" type="button" onclick="toggleMenu();">
+            <h1><a href="{{ site.url }}/" title="{{ site.title }}">Liying Wang</a></h1>
+            <button aria-label="Toggle navigation" class="collapsed mobile-visible" type="button" onclick="toggleMenu();">
               <span class="icon-bar"></span>
               <span class="icon-bar"></span>
               <span class="icon-bar"></span>
             </button>
-            <nav class="site-header-nav" role="navigation">
-                {% for nav in site.navs %}
-                <a href="{{ site.url }}{{ nav.href }}" class="{% if nav.mobile-hidden %}mobile-hidden {% endif %}{% if page.menu == nav.label %}selected {% endif %}site-header-nav-item" target="{{ nav.target | default: _self }}" title="{{ nav.label }}">{{ nav.label }}</a>
+            <nav class="site-header-nav" aria-label="Main navigation">
+                {% for item in site.data.navigation %}
+                <a href="{{ item.path | relative_url }}" class="site-header-nav-item">{{ item.name }}</a>
                 {% endfor %}
-                <a class="mobile-hidden" href="{{ site.url }}{{ site.subscribe_rss }}"><span class="octicon octicon-rss" style="color:orange;"></span></a>
+                <a href="{{ '/wiki/' | relative_url }}" class="site-header-nav-item">Wiki</a>
+                <a href="{{ '/about me/' | relative_url }}" class="site-header-nav-item">About</a>
             </nav>
         </div>
     </header>

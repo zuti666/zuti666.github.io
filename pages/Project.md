@@ -8,7 +8,9 @@ permalink: /project/
 
 <section class="project-page profile-shell" aria-labelledby="project-page-title">
   <header class="project-page-heading">
+    <p class="folio">Selected work</p>
     <h1 id="project-page-title">Projects</h1>
+    <p>Explore the <a href="/atlas/#math">mathematics atlas</a> and <a href="/lab/#experiments">worked experiments</a>, or try a project below.</p>
   </header>
   {% for project in site.data.projects %}{% include project-card.html project=project heading_tag='h2' %}{% endfor %}
   <section class="project-archive" aria-labelledby="earlier-projects-title">

@@ -1,0 +1,164 @@
+# Use the post path for both the date and the live URL. Keep spaces in filenames.
+# The numbered chapters are the later readings in the Chinese math atlas.
+snapshot: 729cf83a7a5dc0b923dcdab7f43521691f1600af
+topics:
+  - { id: curvature, name: Curvature }
+  - { id: fisher, name: Fisher }
+  - { id: lora, name: LoRA }
+  - { id: retention, name: Retention }
+  - { id: memory, name: Memory }
+
+# Newest original first. Keep each day's series in reading order.
+entries:
+  - id: fisher-product
+    topic: fisher
+    series: Fisher II
+    source: "_posts/math/2025-9-13- Finsher信息矩阵2.md"
+    original: Fisher 信息矩阵（二）
+    lines: L446
+    question: Can a shared shift expose a missing factor?
+    revision: A softmax distribution stays the same when every logit rises equally. My earlier formula dropped a probability weight. The corrected product is p ⊙ a − p(pᵀa).
+    example: Let p = (0.8, 0.2) and a = (1, 1). The old formula returns (0.2, 0.8). The corrected one returns zero.
+    scope: The shared shift tests just one direction. A formula can pass here and still fail elsewhere.
+    chapter: "07"
+    link: /atlas/#M07
+    action: Compare Fisher and Hessian
+
+  - id: mixed-term
+    topic: curvature
+    series: Curvature V
+    source: "_posts/math/2025-9-13- 理解二阶曲率5 二阶泰勒展开 特征空间-logit空间-概率空间-损失函数.md"
+    original: 二阶曲率五 · 特征与分类头
+    lines: L358-L386
+    question: What changes when both factors move?
+    revision: My expansion counted the interaction between the feature and the classifier only once in the second derivative. The product rule contributes it twice.
+    example: Give both factors the value 1 + t. At t = 0.1 their product is 1.21. Keeping only half the mixed term gives 1.205.
+    scope: Freezing either factor hides this interaction.
+    chapter: "05"
+    link: /atlas/#read-09
+    action: Follow the product into LoRA
+
+  - id: chain-rule
+    topic: curvature
+    series: Curvature I
+    source: "_posts/math/2025-9-12- 理解二阶曲率1 数据 模型与求导.md"
+    original: 二阶曲率一 · 数据、模型与求导
+    question: Where did the score change?
+    revision: Write the class score as the product of a classifier weight and a feature. Tracing each path separately makes it possible to change one while holding the other fixed.
+    example: Start at 2 × 3 = 6. Either 3 × 3 or 2 × 4.5 raises the score to 9.
+    scope: The final score alone cannot identify which part of the model moved.
+    chapter: "01"
+
+  - id: soft-targets
+    topic: curvature
+    series: Curvature II
+    source: "_posts/math/2025-9-12- 理解二阶曲率2 KL损失与CE损失md.md"
+    original: 二阶曲率二 · KL 与交叉熵
+    question: When do two losses give the same gradient?
+    revision: Cross-entropy equals forward KL divergence plus the entropy of the target distribution. Holding the target fixed makes that last term constant for the student.
+    example: Set both distributions to (½, ½). KL is zero and cross-entropy is ln 2, about 0.693.
+    scope: If the target also depends on the parameters, its entropy can change.
+    chapter: "02"
+
+  - id: downhill-step
+    topic: curvature
+    series: Curvature III
+    source: "_posts/math/2025-9-12- 理解二阶曲率3 权重 二阶泰勒展开.md"
+    original: 二阶曲率三 · 权重与 Taylor 展开
+    lines: L76-L99
+    question: Can a downhill step raise the loss?
+    revision: A learning rate fixes the multiplier on the gradient. The actual distance also depends on its length. To bound prediction error, follow the curvature along the whole step.
+    example: For L(x) = 0.01x + ½x², move from 0 to −0.1. The slope predicts −0.001. The quadratic adds 0.005, giving +0.004.
+    scope: A curvature measurement at the starting point alone gives no bound along a general path.
+    chapter: "03"
+    link: /lab/#demo-curvature
+    action: Vary the step
+
+  - id: model-curvature
+    topic: curvature
+    series: Curvature IV
+    source: "_posts/math/2025-9-12- 理解二阶曲率4  二阶泰勒展开 logit空间-概率空间-损失函数.md"
+    original: 二阶曲率四 · 从 logits 到损失
+    question: What can Gauss–Newton miss at a stationary point?
+    revision: The generalized Gauss–Newton matrix measures loss curvature after linearizing the model. The exact Hessian also includes the second derivatives of the logits.
+    example: Use a binary logit θ² and label 1. At θ = 0, the logit slope and Gauss–Newton term vanish. The loss has second derivative 2 × (½ − 1) = −1.
+    scope: The extra term vanishes for logits that are affine in the chosen parameters.
+    chapter: "04"
+
+  - id: lora-scale
+    topic: lora
+    series: LoRA
+    source: "_posts/ContinualLearning/2025-5-3-ContinualLearning 6 Rethink SAM-LoRA.md"
+    original: 持续学习 · SAM 与 LoRA
+    question: Does the same weight imply the same next step?
+    revision: A pair of factors can change scale without changing their product. A gradient step acts on the two factors separately, so the scale matters.
+    example: For loss ½w² and w = ba, start with (a, b) = (1, 1) or (2, ½). One simultaneous SGD step of size 0.1 gives w = 0.81 or 0.585.
+    scope: This scalar example establishes scale dependence. It says little about accuracy on a new task.
+    chapter: "09"
+    link: /lab/#demo-lora
+    action: Rescale the factors
+
+  - id: fisher-score
+    topic: fisher
+    series: Fisher I
+    source: "_posts/math/2025-3-30- Finsher信息矩阵.md"
+    original: Fisher 信息矩阵（一）
+    question: How can a zero mean hide sensitivity?
+    revision: For a Bernoulli model with probability p, the derivative of log likelihood with respect to the logit is y − p. Averaging this score under the model gives zero.
+    example: At p = ½, the two equally likely scores are +½ and −½. Their mean is 0. Their mean square is ¼.
+    scope: The model supplies the label probabilities here. Observed labels can give a different second moment.
+    chapter: "06"
+    link: /#fs-ewc
+    action: See the FS-EWC preprint
+
+  - id: cost-of-reuse
+    topic: memory
+    series: Memory
+    source: "_posts/LLM/2025-1-2-Paper Reading Note 14  RAG 方法介绍 .md"
+    original: 论文阅读 14 · RAG 方法介绍
+    question: How many uses pay for a memory?
+    revision: A cheaper lookup has to recover the cost of writing the memory. Compare cumulative costs over the time the information remains useful.
+    example: Suppose writing costs 120 units and each use saves 12 − 8 = 4 units. At 30 uses the totals tie. At 31 the saving reaches 4.
+    scope: The calculation assumes equal quality and constant costs. Expiry can erase the advantage.
+    chapter: "12"
+    link: /lab/#demo-cost
+    action: Adjust the costs
+
+  - id: retrieved-hints
+    topic: memory
+    series: Memory
+    source: "_posts/LLM/2024-11-27-Paper Reading Note 7 LLM  RAG.md"
+    original: 论文阅读 7 · 检索增强生成综述
+    question: How often must a retrieved hint help?
+    revision: A useful hint can improve one attempt while a misleading one can lead the search astray. The average depends on the frequency and size of both effects.
+    example: Suppose good hints add 10 percentage points and bad ones cost 20. At 60% helpful hints, the expected change is 6 − 8 = −2 points.
+    scope: These assumed effects leave open whether an agent can transfer a skill without the hint.
+    chapter: "12"
+    link: /lab/#demo-memory
+    action: Change the mix
+
+  - id: query-drift
+    topic: retention
+    series: Retrieval
+    source: "_posts/ContinualLearning/2024-9-25-Paper Reading 3  Continual Learning in Image Retrieva My summary.md"
+    original: 论文阅读 3 · 图像检索中的持续学习
+    question: When does a small query shift reverse a ranking?
+    revision: Keep the old document vectors fixed. To find the change in a pair’s score margin, take the dot product of the query shift with the difference between the two document vectors.
+    example: Use documents (1, 0) and (0, 1). Moving the query from (0.51, 0.49) to (0.49, 0.51) changes the margin from +0.02 to −0.02.
+    scope: One pair can flip even when the average drift is small. A full index has many competitors.
+    chapter: "11"
+    link: /#qdc
+    action: Read about query compensation
+
+  - id: class-competition
+    topic: retention
+    series: Continual learning
+    source: "_posts/ContinualLearning/2024-1-10-ContinualLearning 1 Introduction.md"
+    original: 持续学习（一）· 引言
+    question: Can accuracy fall with every old feature fixed?
+    revision: Score the same image twice. Restrict the first prediction to old labels and allow a new class in the second. Keep every old score unchanged.
+    example: The correct label scores 2.0 and its old rival scores 1.6. A new class wins at 2.1. At 2.0 the old label wins if ties favor old classes.
+    scope: A change in the candidate set can explain this error. The example cannot establish feature drift.
+    chapter: "11"
+    link: /lab/#demo-forgetting
+    action: Add a new class

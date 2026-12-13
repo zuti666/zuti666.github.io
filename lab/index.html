@@ -42,6 +42,7 @@ demos:
   <header class="book-intro">
     <p class="book-label">Research notebook</p>
     <h1>Learning from experience</h1>
+    <div class="trail"><a href="/atlas/#math">Mathematics path</a> &nbsp; / &nbsp; <a href="/atlas/#research">Continual learning path</a> &nbsp; / &nbsp; <a href="/journal/">Revision history</a></div>
     <p>What stays useful after a model update? In <a href="{{ '/#fs-ewc' | relative_url }}">FS-EWC</a> we ask whether earlier skills survive. In <a href="{{ '/#qdc' | relative_url }}">QDC</a> we ask whether a new model can still search an old index. Start with one image whose prediction changes even though its features stay fixed.</p>
     {% include notebook-links.html %}
   </header>
@@ -105,6 +106,7 @@ demos:
             {% else %}{% assign atlas_section = '12' %}
           {% endcase %}
           <a href="{{ '/atlas/' | relative_url }}#read-{{ atlas_section }}">Related derivation in Chinese</a>
+          <a href="/atlas/#{% case note.key %}{% when 'lora' %}C03{% when 'curvature' %}C04{% when 'forgetting' %}C02{% else %}C08{% endcase %}">Explore the graph</a>
           <a href="#{{ note.key }}">Link to this note</a>
         </div>
       </div>

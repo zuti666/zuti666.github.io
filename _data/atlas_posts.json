@@ -1,0 +1,910 @@
+{
+  "_posts/ContinualLearning/2024-01-12-ContinualLearning 2 Methods.md": {
+    "id": "N01",
+    "url": "/2024/01/12/ContinualLearning-2-Methods/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "M12",
+        "title": "序列统计与决策成本"
+      },
+      {
+        "id": "C01",
+        "title": "获取、保持与评估协议"
+      },
+      {
+        "id": "C05",
+        "title": "EWC 与 FS-EWC"
+      },
+      {
+        "id": "C07",
+        "title": "序列无数据蒸馏"
+      }
+    ]
+  },
+  "_posts/ContinualLearning/2024-08-12-Paper Reading Note 1 Learning a Similarity Metric Discriminatively with Application to Face Verification 2005.md": {
+    "id": "N02",
+    "url": "/2024/08/12/Paper-Reading-Note-1-Learning-a-Similarity-Metric-Discriminatively-with-Application-to-Face-Verification-2005/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "M11",
+        "title": "相似度、排序与间隔"
+      },
+      {
+        "id": "C06",
+        "title": "检索漂移与旧索引兼容"
+      }
+    ]
+  },
+  "_posts/ContinualLearning/2024-1-10-ContinualLearning 1 Introduction.md": {
+    "id": "N03",
+    "url": "/2024/01/10/ContinualLearning-1-Introduction/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "M12",
+        "title": "序列统计与决策成本"
+      },
+      {
+        "id": "C01",
+        "title": "获取、保持与评估协议"
+      }
+    ]
+  },
+  "_posts/ContinualLearning/2024-1-14-Continual Learning 3 Future directions.md": {
+    "id": "N04",
+    "url": "/2024/01/14/Continual-Learning-3-Future-directions/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "M12",
+        "title": "序列统计与决策成本"
+      },
+      {
+        "id": "C01",
+        "title": "获取、保持与评估协议"
+      }
+    ]
+  },
+  "_posts/ContinualLearning/2024-9-20-Paper Reading Note 2 SDC-ADC-LDC.md": {
+    "id": "N05",
+    "url": "/2024/09/20/Paper-Reading-Note-2-SDC-ADC-LDC/",
+    "chapters": [
+      "11"
+    ],
+    "topics": [
+      {
+        "id": "M11",
+        "title": "相似度、排序与间隔"
+      },
+      {
+        "id": "C02",
+        "title": "分类头、表征与类别竞争"
+      },
+      {
+        "id": "C06",
+        "title": "检索漂移与旧索引兼容"
+      }
+    ]
+  },
+  "_posts/ContinualLearning/2024-9-25-Paper Reading 3  Continual Learning in Image Retrieva My summary.md": {
+    "id": "N06",
+    "url": "/2024/09/25/Paper-Reading-3-Continual-Learning-in-Image-Retrieva-My-summary/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "M11",
+        "title": "相似度、排序与间隔"
+      },
+      {
+        "id": "C06",
+        "title": "检索漂移与旧索引兼容"
+      }
+    ]
+  },
+  "_posts/ContinualLearning/2024-9-25-Paper Reading 4  Distributed continual learning.md": {
+    "id": "N07",
+    "url": "/2024/09/25/Paper-Reading-4-Distributed-continual-learning/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "M12",
+        "title": "序列统计与决策成本"
+      },
+      {
+        "id": "C01",
+        "title": "获取、保持与评估协议"
+      }
+    ]
+  },
+  "_posts/ContinualLearning/2024-9-25-Paper Reading Note 3  Continual Learning in Image Retrieva MMD(AI).md": {
+    "id": "N08",
+    "url": "/2024/09/25/Paper-Reading-Note-3-Continual-Learning-in-Image-Retrieva-MMD(AI)/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "M11",
+        "title": "相似度、排序与间隔"
+      },
+      {
+        "id": "C06",
+        "title": "检索漂移与旧索引兼容"
+      }
+    ]
+  },
+  "_posts/ContinualLearning/2024-9-26-Paper Reading Note 3  Continual Learning in Image Retrieva C2LR(AI).md": {
+    "id": "N09",
+    "url": "/2024/09/26/Paper-Reading-Note-3-Continual-Learning-in-Image-Retrieva-C2LR(AI)/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "M11",
+        "title": "相似度、排序与间隔"
+      },
+      {
+        "id": "C06",
+        "title": "检索漂移与旧索引兼容"
+      }
+    ]
+  },
+  "_posts/ContinualLearning/2024-9-27-Paper Reading Note 3  Continual Learning in Image Retrieva BCT(AI) .md": {
+    "id": "N10",
+    "url": "/2024/09/27/Paper-Reading-Note-3-Continual-Learning-in-Image-Retrieva-BCT(AI)/",
+    "chapters": [
+      "11"
+    ],
+    "topics": [
+      {
+        "id": "M11",
+        "title": "相似度、排序与间隔"
+      },
+      {
+        "id": "C06",
+        "title": "检索漂移与旧索引兼容"
+      }
+    ]
+  },
+  "_posts/ContinualLearning/2025-3-10-ContinualLearning 6 Rethink Optimer.md": {
+    "id": "N11",
+    "url": "/2025/03/10/ContinualLearning-6-Rethink-Optimer/",
+    "chapters": [
+      "09"
+    ],
+    "topics": [
+      {
+        "id": "M08",
+        "title": "低秩映射与因子几何"
+      },
+      {
+        "id": "M09",
+        "title": "最陡方向与 HVP"
+      },
+      {
+        "id": "C03",
+        "title": "连续低秩适配"
+      },
+      {
+        "id": "C04",
+        "title": "扰动、平坦性与梯度响应"
+      }
+    ]
+  },
+  "_posts/ContinualLearning/2025-5-13-ContinualLearning 6 Try to Analyse Noise.md": {
+    "id": "N12",
+    "url": "/2025/05/13/ContinualLearning-6-Try-to-Analyse-Noise/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "M02",
+        "title": "随机向量与二阶矩"
+      },
+      {
+        "id": "M10",
+        "title": "风险、噪声与 PAC-Bayes"
+      },
+      {
+        "id": "C04",
+        "title": "扰动、平坦性与梯度响应"
+      }
+    ]
+  },
+  "_posts/ContinualLearning/2025-5-14-ContinualLearning 6 Try to Analyse Noise2.md": {
+    "id": "N13",
+    "url": "/2025/05/14/ContinualLearning-6-Try-to-Analyse-Noise2/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "M10",
+        "title": "风险、噪声与 PAC-Bayes"
+      },
+      {
+        "id": "C04",
+        "title": "扰动、平坦性与梯度响应"
+      }
+    ]
+  },
+  "_posts/ContinualLearning/2025-5-15-ContinualLearning 8 From Begin Math.md": {
+    "id": "N14",
+    "url": "/2025/05/15/ContinualLearning-8-From-Begin-Math/",
+    "chapters": [
+      "10"
+    ],
+    "topics": [
+      {
+        "id": "M10",
+        "title": "风险、噪声与 PAC-Bayes"
+      },
+      {
+        "id": "C04",
+        "title": "扰动、平坦性与梯度响应"
+      }
+    ]
+  },
+  "_posts/ContinualLearning/2025-5-3-ContinualLearning 6 Rethink SAM-LoRA.md": {
+    "id": "N15",
+    "url": "/2025/05/03/ContinualLearning-6-Rethink-SAM-LoRA/",
+    "chapters": [
+      "09"
+    ],
+    "topics": [
+      {
+        "id": "M08",
+        "title": "低秩映射与因子几何"
+      },
+      {
+        "id": "M09",
+        "title": "最陡方向与 HVP"
+      },
+      {
+        "id": "C03",
+        "title": "连续低秩适配"
+      },
+      {
+        "id": "C04",
+        "title": "扰动、平坦性与梯度响应"
+      }
+    ]
+  },
+  "_posts/LLM/2024-11-25-Note  LLM. learning.md": {
+    "id": "N20",
+    "url": "/2024/11/25/Note-LLM.-learning/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "C01",
+        "title": "获取、保持与评估协议"
+      },
+      {
+        "id": "C08",
+        "title": "智能体记忆与参数巩固"
+      }
+    ]
+  },
+  "_posts/LLM/2024-11-25-Paper Reading 5  continual learning  LLM 1.md": {
+    "id": "N21",
+    "url": "/2024/11/25/Paper-Reading-5-continual-learning-LLM-1/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "C01",
+        "title": "获取、保持与评估协议"
+      },
+      {
+        "id": "C07",
+        "title": "序列无数据蒸馏"
+      }
+    ]
+  },
+  "_posts/LLM/2024-11-25-Paper Reading Note 6  continual learning  LLM 2.md": {
+    "id": "N22",
+    "url": "/2024/11/25/Paper-Reading-Note-6-continual-learning-LLM-2/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "C01",
+        "title": "获取、保持与评估协议"
+      },
+      {
+        "id": "C07",
+        "title": "序列无数据蒸馏"
+      }
+    ]
+  },
+  "_posts/LLM/2024-11-27-Paper Reading Note 7 LLM  RAG.md": {
+    "id": "N23",
+    "url": "/2024/11/27/Paper-Reading-Note-7-LLM-RAG/",
+    "chapters": [
+      "12"
+    ],
+    "topics": [
+      {
+        "id": "C08",
+        "title": "智能体记忆与参数巩固"
+      }
+    ]
+  },
+  "_posts/LLM/2024-11-29-Paper Reading Note 8 LLM-（Information Retrieval）IR.md": {
+    "id": "N24",
+    "url": "/2024/11/29/Paper-Reading-Note-8-LLM-Information-Retrieval-IR/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "M11",
+        "title": "相似度、排序与间隔"
+      },
+      {
+        "id": "C06",
+        "title": "检索漂移与旧索引兼容"
+      },
+      {
+        "id": "M24",
+        "title": "特征表示与近邻检索"
+      }
+    ]
+  },
+  "_posts/LLM/2024-11-30-Paper Reading Note 9  First-stage Retrieval L2R .md": {
+    "id": "N25",
+    "url": "/2024/11/30/Paper-Reading-Note-9-First-stage-Retrieval-L2R/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "M11",
+        "title": "相似度、排序与间隔"
+      },
+      {
+        "id": "C06",
+        "title": "检索漂移与旧索引兼容"
+      }
+    ]
+  },
+  "_posts/LLM/2024-12-1-Paper Reading Note 10  Continual Learning of Long Topic Sequences in Neural Information Retrieval .md": {
+    "id": "N26",
+    "url": "/2024/12/01/Paper-Reading-Note-10-Continual-Learning-of-Long-Topic-Sequences-in-Neural-Information-Retrieval/",
+    "chapters": [
+      "11"
+    ],
+    "topics": [
+      {
+        "id": "C06",
+        "title": "检索漂移与旧索引兼容"
+      }
+    ]
+  },
+  "_posts/LLM/2024-12-1-Paper Reading Note 11 Studying Catastrophic Forgetting in Neural  Ranking Modelsl .md": {
+    "id": "N27",
+    "url": "/2024/12/01/Paper-Reading-Note-11-Studying-Catastrophic-Forgetting-in-Neural-Ranking-Modelsl/",
+    "chapters": [
+      "11"
+    ],
+    "topics": [
+      {
+        "id": "C06",
+        "title": "检索漂移与旧索引兼容"
+      }
+    ]
+  },
+  "_posts/LLM/2024-12-2-Paper Reading Note 12 Transformer Memory as a Differentiable Search Index(DSI) .md": {
+    "id": "N28",
+    "url": "/2024/12/02/Paper-Reading-Note-12-Transformer-Memory-as-a-Differentiable-Search-Index(DSI)/",
+    "chapters": [
+      "12"
+    ],
+    "topics": [
+      {
+        "id": "C06",
+        "title": "检索漂移与旧索引兼容"
+      },
+      {
+        "id": "C08",
+        "title": "智能体记忆与参数巩固"
+      }
+    ]
+  },
+  "_posts/LLM/2024-12-6-Coding - mteb-runing.md": {
+    "id": "N29",
+    "url": "/2024/12/06/Coding-mteb-runing/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "M12",
+        "title": "序列统计与决策成本"
+      },
+      {
+        "id": "C06",
+        "title": "检索漂移与旧索引兼容"
+      }
+    ]
+  },
+  "_posts/LLM/2024-12-6-Coding - mteb.md": {
+    "id": "N30",
+    "url": "/2024/12/06/Coding-mteb/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "M12",
+        "title": "序列统计与决策成本"
+      },
+      {
+        "id": "C06",
+        "title": "检索漂移与旧索引兼容"
+      }
+    ]
+  },
+  "_posts/LLM/2025-1-2-Paper Reading Note 13  Retrieval-Augmented Generation for  AI-Generated Content .md": {
+    "id": "N31",
+    "url": "/2025/01/02/Paper-Reading-Note-13-Retrieval-Augmented-Generation-for-AI-Generated-Content/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "C08",
+        "title": "智能体记忆与参数巩固"
+      }
+    ]
+  },
+  "_posts/LLM/2025-1-2-Paper Reading Note 14  RAG 方法介绍 .md": {
+    "id": "N32",
+    "url": "/2025/01/02/Paper-Reading-Note-14-RAG-方法介绍/",
+    "chapters": [
+      "12"
+    ],
+    "topics": [
+      {
+        "id": "C08",
+        "title": "智能体记忆与参数巩固"
+      }
+    ]
+  },
+  "_posts/LLM/2025-1-6-Paper Reading Note 15 LLM fintuning and forgetting Question.md": {
+    "id": "N33",
+    "url": "/2025/01/06/Paper-Reading-Note-15-LLM-fintuning-and-forgetting-Question/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "C01",
+        "title": "获取、保持与评估协议"
+      },
+      {
+        "id": "C08",
+        "title": "智能体记忆与参数巩固"
+      }
+    ]
+  },
+  "_posts/LLM/2025-1-6-Paper Reading Note 15 LLM fintuning and forgetting-Ppaer List.md": {
+    "id": "N34",
+    "url": "/2025/01/06/Paper-Reading-Note-15-LLM-fintuning-and-forgetting-Ppaer-List/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "C01",
+        "title": "获取、保持与评估协议"
+      }
+    ]
+  },
+  "_posts/LLM/2025-1-6-Paper Reading Note 16 LLM fintuning and forgetting-2 SEQ.md": {
+    "id": "N35",
+    "url": "/2025/01/06/Paper-Reading-Note-16-LLM-fintuning-and-forgetting-2-SEQ/",
+    "chapters": [
+      "11",
+      "12"
+    ],
+    "topics": [
+      {
+        "id": "M12",
+        "title": "序列统计与决策成本"
+      },
+      {
+        "id": "C01",
+        "title": "获取、保持与评估协议"
+      },
+      {
+        "id": "C02",
+        "title": "分类头、表征与类别竞争"
+      },
+      {
+        "id": "C07",
+        "title": "序列无数据蒸馏"
+      }
+    ]
+  },
+  "_posts/LLM/2025-1-7-Paper Reading Note 17 LLM fintuning and forgetting-3 Experiment Explore.md": {
+    "id": "N36",
+    "url": "/2025/01/07/Paper-Reading-Note-17-LLM-fintuning-and-forgetting-3-Experiment-Explore/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "M12",
+        "title": "序列统计与决策成本"
+      },
+      {
+        "id": "C01",
+        "title": "获取、保持与评估协议"
+      },
+      {
+        "id": "C02",
+        "title": "分类头、表征与类别竞争"
+      }
+    ]
+  },
+  "_posts/LLM/2025-1-8-Paper Reading Note 18  LLM fintuning and forgetting-4 Instruction Finetuning.md": {
+    "id": "N37",
+    "url": "/2025/01/08/Paper-Reading-Note-18-LLM-fintuning-and-forgetting-4-Instruction-Finetuning/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "C01",
+        "title": "获取、保持与评估协议"
+      },
+      {
+        "id": "C08",
+        "title": "智能体记忆与参数巩固"
+      }
+    ]
+  },
+  "_posts/LLM/2025-1-8-Paper Reading Note 18  LLM fintuning and forgetting-5 Orthogonal subspace.md": {
+    "id": "N38",
+    "url": "/2025/01/08/Paper-Reading-Note-18-LLM-fintuning-and-forgetting-5-Orthogonal-subspace/",
+    "chapters": [
+      "09"
+    ],
+    "topics": [
+      {
+        "id": "M03",
+        "title": "内积、投影、范数与谱"
+      },
+      {
+        "id": "M08",
+        "title": "低秩映射与因子几何"
+      },
+      {
+        "id": "C03",
+        "title": "连续低秩适配"
+      }
+    ]
+  },
+  "_posts/LLM/2025-2-21-Paper Reading Note 19  LLM fintuning and forgetting-6 Flat Minima .md": {
+    "id": "N39",
+    "url": "/2025/02/21/Paper-Reading-Note-19-LLM-fintuning-and-forgetting-6-Flat-Minima/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "M06",
+        "title": "Taylor 展开与梯度变化"
+      },
+      {
+        "id": "M10",
+        "title": "风险、噪声与 PAC-Bayes"
+      },
+      {
+        "id": "C04",
+        "title": "扰动、平坦性与梯度响应"
+      }
+    ]
+  },
+  "_posts/math/2022-10-01- 广义线性模型GLM.md": {
+    "id": "N43",
+    "url": "/2022/10/01/广义线性模型GLM/",
+    "chapters": [
+      "02"
+    ],
+    "topics": [
+      {
+        "id": "M05",
+        "title": "似然、交叉熵与 KL"
+      }
+    ]
+  },
+  "_posts/math/2023-08-02- activation function.md": {
+    "id": "N44",
+    "url": "/2023/08/02/activation-function/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "M04",
+        "title": "复合映射与链式法则"
+      }
+    ]
+  },
+  "_posts/math/2023-10-11- 最小二乘法.md": {
+    "id": "N45",
+    "url": "/2023/10/11/最小二乘法/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "M03",
+        "title": "内积、投影、范数与谱"
+      }
+    ]
+  },
+  "_posts/math/2023-10-13- 概率论.md": {
+    "id": "N46",
+    "url": "/2023/10/13/概率论/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "M01",
+        "title": "集合、测度、概率空间"
+      },
+      {
+        "id": "M02",
+        "title": "随机向量与二阶矩"
+      }
+    ]
+  },
+  "_posts/math/2023-10-15- 测度论.md": {
+    "id": "N47",
+    "url": "/2023/10/15/测度论/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "M01",
+        "title": "集合、测度、概率空间"
+      }
+    ]
+  },
+  "_posts/math/2024-03-08- 集合论1基数 从集合到无穷.md": {
+    "id": "N48",
+    "url": "/2024/03/08/集合论1基数-从集合到无穷/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "M01",
+        "title": "集合、测度、概率空间"
+      }
+    ]
+  },
+  "_posts/math/2024-03-10- 集合论2序数 集合的排序.md": {
+    "id": "N49",
+    "url": "/2024/03/10/集合论2序数-集合的排序/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "M01",
+        "title": "集合、测度、概率空间"
+      }
+    ]
+  },
+  "_posts/math/2024-03-12- 集合论3公理化 罗素悖论到集合的严谨定义.md": {
+    "id": "N50",
+    "url": "/2024/03/12/集合论3公理化-罗素悖论到集合的严谨定义/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "M01",
+        "title": "集合、测度、概率空间"
+      }
+    ]
+  },
+  "_posts/math/2024-03-16-  泛函分析1 简介.md": {
+    "id": "N51",
+    "url": "/2024/03/16/泛函分析1-简介/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "M03",
+        "title": "内积、投影、范数与谱"
+      }
+    ]
+  },
+  "_posts/math/2024-11-10-  数据降维与可视化2 t-SNE.md": {
+    "id": "N52",
+    "url": "/2024/11/10/数据降维与可视化2-t-SNE/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "M11",
+        "title": "相似度、排序与间隔"
+      }
+    ]
+  },
+  "_posts/math/2024-11-11-  数据降维与可视化3 UMAP.md": {
+    "id": "N53",
+    "url": "/2024/11/11/数据降维与可视化3-UMAP/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "M11",
+        "title": "相似度、排序与间隔"
+      }
+    ]
+  },
+  "_posts/math/2024-11-9-  数据降维与可视化1 PCA.md": {
+    "id": "N54",
+    "url": "/2024/11/09/数据降维与可视化1-PCA/",
+    "chapters": [],
+    "topics": [
+      {
+        "id": "M03",
+        "title": "内积、投影、范数与谱"
+      },
+      {
+        "id": "M11",
+        "title": "相似度、排序与间隔"
+      },
+      {
+        "id": "M24",
+        "title": "特征表示与近邻检索"
+      }
+    ]
+  },
+  "_posts/math/2025-3-30- Finsher信息矩阵.md": {
+    "id": "N55",
+    "url": "/2025/03/30/Finsher信息矩阵/",
+    "chapters": [
+      "06",
+      "07",
+      "10"
+    ],
+    "topics": [
+      {
+        "id": "M02",
+        "title": "随机向量与二阶矩"
+      },
+      {
+        "id": "M07",
+        "title": "Fisher、GGN 与 Hessian"
+      },
+      {
+        "id": "C05",
+        "title": "EWC 与 FS-EWC"
+      }
+    ]
+  },
+  "_posts/math/2025-5-27- Gibbs distribution.md": {
+    "id": "N56",
+    "url": "/2025/05/27/Gibbs-distribution/",
+    "chapters": [
+      "02"
+    ],
+    "topics": [
+      {
+        "id": "M05",
+        "title": "似然、交叉熵与 KL"
+      },
+      {
+        "id": "M10",
+        "title": "风险、噪声与 PAC-Bayes"
+      }
+    ]
+  },
+  "_posts/math/2025-9-12- 理解二阶曲率1 数据 模型与求导.md": {
+    "id": "N57",
+    "url": "/2025/09/12/理解二阶曲率1-数据-模型与求导/",
+    "chapters": [
+      "01",
+      "05"
+    ],
+    "topics": [
+      {
+        "id": "M04",
+        "title": "复合映射与链式法则"
+      },
+      {
+        "id": "M06",
+        "title": "Taylor 展开与梯度变化"
+      }
+    ]
+  },
+  "_posts/math/2025-9-12- 理解二阶曲率2 KL损失与CE损失md.md": {
+    "id": "N58",
+    "url": "/2025/09/12/理解二阶曲率2-KL损失与CE损失md/",
+    "chapters": [
+      "02"
+    ],
+    "topics": [
+      {
+        "id": "M05",
+        "title": "似然、交叉熵与 KL"
+      },
+      {
+        "id": "M07",
+        "title": "Fisher、GGN 与 Hessian"
+      },
+      {
+        "id": "C05",
+        "title": "EWC 与 FS-EWC"
+      },
+      {
+        "id": "C07",
+        "title": "序列无数据蒸馏"
+      }
+    ]
+  },
+  "_posts/math/2025-9-12- 理解二阶曲率3 权重 二阶泰勒展开.md": {
+    "id": "N59",
+    "url": "/2025/09/12/理解二阶曲率3-权重-二阶泰勒展开/",
+    "chapters": [
+      "03",
+      "05",
+      "09"
+    ],
+    "topics": [
+      {
+        "id": "M03",
+        "title": "内积、投影、范数与谱"
+      },
+      {
+        "id": "M06",
+        "title": "Taylor 展开与梯度变化"
+      },
+      {
+        "id": "M09",
+        "title": "最陡方向与 HVP"
+      }
+    ]
+  },
+  "_posts/math/2025-9-12- 理解二阶曲率4  二阶泰勒展开 logit空间-概率空间-损失函数.md": {
+    "id": "N60",
+    "url": "/2025/09/12/理解二阶曲率4-二阶泰勒展开-logit空间-概率空间-损失函数/",
+    "chapters": [
+      "04",
+      "07"
+    ],
+    "topics": [
+      {
+        "id": "M04",
+        "title": "复合映射与链式法则"
+      },
+      {
+        "id": "M05",
+        "title": "似然、交叉熵与 KL"
+      },
+      {
+        "id": "M06",
+        "title": "Taylor 展开与梯度变化"
+      },
+      {
+        "id": "M07",
+        "title": "Fisher、GGN 与 Hessian"
+      }
+    ]
+  },
+  "_posts/math/2025-9-13- Finsher信息矩阵2.md": {
+    "id": "N61",
+    "url": "/2025/09/13/Finsher信息矩阵2/",
+    "chapters": [
+      "07",
+      "10"
+    ],
+    "topics": [
+      {
+        "id": "M02",
+        "title": "随机向量与二阶矩"
+      },
+      {
+        "id": "M07",
+        "title": "Fisher、GGN 与 Hessian"
+      },
+      {
+        "id": "C05",
+        "title": "EWC 与 FS-EWC"
+      }
+    ]
+  },
+  "_posts/math/2025-9-13- 理解二阶曲率5 二阶泰勒展开 特征空间-logit空间-概率空间-损失函数.md": {
+    "id": "N62",
+    "url": "/2025/09/13/理解二阶曲率5-二阶泰勒展开-特征空间-logit空间-概率空间-损失函数/",
+    "chapters": [
+      "05",
+      "11"
+    ],
+    "topics": [
+      {
+        "id": "M04",
+        "title": "复合映射与链式法则"
+      },
+      {
+        "id": "M06",
+        "title": "Taylor 展开与梯度变化"
+      },
+      {
+        "id": "M07",
+        "title": "Fisher、GGN 与 Hessian"
+      },
+      {
+        "id": "C02",
+        "title": "分类头、表征与类别竞争"
+      }
+    ]
+  }
+}

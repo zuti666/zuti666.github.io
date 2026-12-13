@@ -77,6 +77,14 @@ navs:
     label: Publications
 
   -
+    href: /atlas/
+    label: Atlas
+
+  -
+    href: /journal/
+    label: Journal
+
+  -
     href: /lab/
     label: Notebook
 

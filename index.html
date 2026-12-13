@@ -6,6 +6,7 @@ description: Liying Wang is a PhD researcher in the LAMP group at CVC and UAB, s
 {% assign profile = site.data.profile %}
 <section class="hero profile-shell" aria-labelledby="profile-name">
   <div class="hero-copy">
+    <p class="folio">Continual learning &nbsp; / &nbsp; CVC · UAB</p>
     <h1 id="profile-name">{{ profile.name }}</h1>
     <p class="hero-role">{{ profile.role }}</p>
     <p class="hero-affiliation"><a href="https://www.cvc.uab.es/" target="_blank" rel="noopener noreferrer">Computer Vision Center</a> · <a href="https://www.uab.cat/" target="_blank" rel="noopener noreferrer">Universitat Autònoma de Barcelona</a></p>
@@ -22,6 +23,8 @@ description: Liying Wang is a PhD researcher in the LAMP group at CVC and UAB, s
     <img src="{{ profile.portrait | relative_url }}" width="1280" height="1337" alt="Liying Wang" fetchpriority="high" decoding="async">
   </div>
 </section>
+
+{% include atlas-entry.html %}
 
 <section class="research-section profile-shell" id="research" aria-labelledby="research-title">
   <div class="section-heading"><h2 id="research-title">Selected publications</h2></div>
@@ -40,6 +43,7 @@ description: Liying Wang is a PhD researcher in the LAMP group at CVC and UAB, s
       <p class="research-description">{{ work.description }}</p>
       <div class="research-links">
         <a href="{{ work.paper }}" target="_blank" rel="noopener noreferrer">Paper</a>
+        <a href="/atlas/#{{ work.topic }}">{{ work.concept }} ↗</a>
         {% if work.code %}<a href="{{ work.code }}" target="_blank" rel="noopener noreferrer">Code</a>{% endif %}
       </div>
     </div>
@@ -54,7 +58,7 @@ description: Liying Wang is a PhD researcher in the LAMP group at CVC and UAB, s
   </div>
   <p>Can accuracy fall even when the features stay fixed? <a href="{{ '/lab/#demo-forgetting' | relative_url }}">Try adding one new class</a>.</p>
   {% include notebook-links.html %}
-  <p id="atlas" style="margin-top:20px"><a href="{{ '/atlas/' | relative_url }}"><strong>Continual Learning through Mathematics</strong></a> · Explore the <a href="{{ '/atlas/' | relative_url }}#matrix">knowledge graph</a>, <a href="{{ '/atlas/' | relative_url }}#notes">13 notes in Chinese</a> and <a href="{{ '/atlas/' | relative_url }}#questions">open questions</a>.</p>
+  <p class="trail"><a href="/atlas/#notes">Chinese derivations</a> &nbsp; / &nbsp; <a href="/journal/">Read the research journal</a></p>
 </section>
 
 {% assign featured_projects = site.data.projects | where: 'featured', true %}

@@ -4,6 +4,15 @@
 
 [Homepage](https://zuti666.github.io/) · [Research notebook](https://zuti666.github.io/lab/) · [Chinese blog](https://zuti666.github.io/blog/) · [Projects](https://zuti666.github.io/project/) · [CV](https://zuti666.github.io/cv/)
 
+## Continual Learning through Mathematics
+
+| Start here | Follow the evidence |
+| --- | --- |
+| [Learn Mathematics](https://zuti666.github.io/atlas/#math) | Follow the prerequisites from probability through derivatives, curvature and Fisher information. |
+| [Explore Continual Learning](https://zuti666.github.io/atlas/#research) | Start with acquisition and forgetting, then look for the mechanism behind a changed prediction. |
+| [Knowledge Graph](https://zuti666.github.io/atlas/#M01) | Open a topic, its neighbours, the original source and the revised derivation. |
+| [Research Journal](https://zuti666.github.io/journal/) | Compare the first version with a correction or a counterexample and check it by hand. |
+
 ## Selected research
 
 | Question | Work | Resources |
@@ -29,7 +38,9 @@ An old image scores 2.0 for the correct class and 1.6 for its nearest rival. Add
 
 从[曲率](https://zuti666.github.io/atlas/#read-03)、[Fisher](https://zuti666.github.io/atlas/#read-07) 和 [LoRA](https://zuti666.github.io/atlas/#read-09) 进入[数学与持续学习的关系图](https://zuti666.github.io/atlas/#matrix)。[完整笔记](_atlas/reader.md)附带六个公开仓库的来源索引。
 
-To edit the atlas, update [chapters](_atlas/chapters.md), [topics and sources](_atlas/catalog.json) or [the template](_atlas/template.html). Run `python3 _atlas/build.py` with Python 3.10+ and Pandoc 3. Commit both generated files, `atlas/index.html` and `_atlas/reader.md`. The built page uses native MathML with an offline fallback.
+Edit [chapters](_atlas/chapters.md), [topics and sources](_atlas/catalog.json), [reading paths](_atlas/routes.json) or [the template](_atlas/template.html). For dated posts, keep the reviewed Jekyll URLs in [permalinks](_atlas/permalinks.json). Run `python -B -X utf8 _atlas/build.py` with Python 3.10+ and Pandoc 3. Set `PANDOC` to the executable if needed. Commit the generated `atlas/index.html`, `_atlas/reader.md` and `_data/atlas_posts.json`. The latter maps each original post back to the graph.
+
+The homepage and CV share [profile](_data/profile.yml), [publications](_data/research.yml) and [projects](_data/projects.yml). The PDF is a separately reviewed snapshot. [Journal entries](_data/journal.yml) reference an original article, the current argument and its limits.
 
 ## Build locally
 
@@ -37,7 +48,7 @@ The site uses Jekyll and GitHub Pages. With Ruby, Bundler and Node.js installed,
 
 ```sh
 bundle install
-node --test _tests/test_calculations.cjs
+node --test _tests/test_calculations.cjs _tests/test_atlas.cjs
 bundle exec jekyll serve
 ```
 

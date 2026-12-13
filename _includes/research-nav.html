@@ -1,0 +1,5 @@
+<nav class="profile-nav" aria-label="Main navigation">
+  {% for item in site.data.navigation %}
+  <a href="{{ item.path | relative_url }}"{% if item.key == page.section %} aria-current="page"{% endif %}>{{ item.name }}</a>
+  {% endfor %}
+</nav>
