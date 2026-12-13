@@ -1,9 +1,11 @@
 'use strict';
 
 (() => {
-  const workbench = document.querySelector('.workbench');
-  const buttons = [...workbench.querySelectorAll('.demo-picker button')];
-  const panels = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
+  const reader = document.getElementById('notebook-reader');
+  if (!reader) return;
+  const entries = [...reader.querySelectorAll('.reader-view')];
+  const back = reader.querySelector('[data-reader-return]');
+  const defaultBack = back.getAttribute('href');
   const signed = (n, decimals) => (n > 0 ? '+' : '') + n.toFixed(decimals);
 
   // The text output carries the same comparisons for non-visual readers.
@@ -89,16 +91,10 @@
     }
   };
 
-  function select(index) {
-    panels.forEach((panel, i) => {
-      panel.hidden = i !== index;
-      buttons[i].setAttribute('aria-pressed', String(i === index));
-    });
-  }
-
-  panels.forEach((panel, i) => {
+  // Keep the slider state when moving between a note and its worked example.
+  function prepareDemo(panel) {
     const inputs = [...panel.querySelectorAll('input')];
-    const render = views[panel.id.slice('demo-'.length)];
+    const render = views[panel.dataset.demo];
     function update() {
       const { chart, text } = render(...inputs.map(input => input.valueAsNumber));
       inputs.forEach(input => { input.previousElementSibling.textContent = input.value; });
@@ -110,27 +106,31 @@
       inputs.forEach(input => { input.value = input.defaultValue; });
       update();
     });
-    buttons[i].addEventListener('click', () => {
-      select(i);
-      history.replaceState(null, '', '#' + panel.id);
-    });
     update();
-  });
-
-  function followLink() {
-    const target = document.getElementById(location.hash.slice(1));
-    if (!target) return;
-    if (panels.includes(target)) {
-      select(panels.indexOf(target));
-      workbench.scrollIntoView();
-    } else if (target.matches('details.entry')) {
-      target.open = true;
-      target.scrollIntoView();
-    }
   }
 
-  select(0);
-  workbench.hidden = false;
+  const prepared = new WeakSet();
+  function followLink() {
+    const target = entries.find(entry => entry.id === location.hash.slice(1));
+    reader.hidden = !target;
+    for (const entry of entries) entry.hidden = entry !== target;
+    if (!target) return;
+
+    back.setAttribute('href', location.search ? '#list' : defaultBack);
+    back.textContent = location.search ? '← Back to list' : '← Notebook list';
+    const panel = target.querySelector('[data-demo]');
+    if (panel && !prepared.has(panel)) {
+      prepareDemo(panel);
+      prepared.add(panel);
+    }
+    // Let the archive finish switching views before positioning this page.
+    requestAnimationFrame(() => {
+      if (reader.hidden || target.hidden || location.hash !== '#' + target.id) return;
+      target.querySelector('h1').focus({ preventScroll: true });
+      reader.scrollIntoView({ block: 'start' });
+    });
+  }
+
   window.addEventListener('hashchange', followLink);
   followLink();
 })();

@@ -1,0 +1,19 @@
+<figure class="revision-sketch">
+  <figcaption>A downhill step, a higher loss</figcaption>
+  <svg viewBox="0 0 386 163" role="img" aria-labelledby="revision-plot-title revision-plot-description">
+    <title id="revision-plot-title">Predicted and actual change in a quadratic loss</title>
+    <desc id="revision-plot-description">Moving a distance h to the left from zero, the slope predicts minus 0.01 h. The true change adds half h squared. At h of 0.1 the prediction is minus 0.001 and the actual change is plus 0.004.</desc>
+    <!-- x = 20 + 2500h, y = 104 − 20000 ΔL. The quadratic is an exact Bézier. -->
+    <path d="M20 14V136 M20 104H270 M270 24V124" fill="none" stroke="#b8cbc7" />
+    <path d="M20 104 Q145 114 270 24 L270 124 Z" fill="#e1eeea" opacity=".8"/>
+    <path d="M20 104 Q145 114 270 24" fill="none" stroke="#096c63" stroke-width="2.6"/>
+    <path d="M20 104L270 124" fill="none" stroke="#b45631" stroke-width="2" stroke-dasharray="6 4"/>
+    <circle cx="270" cy="24" r="4" fill="#096c63"/>
+    <circle cx="270" cy="124" r="4" fill="#b45631"/>
+    <g font-size="13">
+      <g fill="#096c63"><text x="284" y="21">Actual</text><text x="284" y="38" font-weight="650">+0.004</text></g>
+      <g fill="#a14a28"><text x="284" y="119">Predicted</text><text x="284" y="136" font-weight="650">−0.001</text></g>
+      <g fill="#50666a"><text x="0" y="109">0</text><text x="16" y="155">0</text><text x="145" y="155" text-anchor="middle">Step length h</text><text x="270" y="155" text-anchor="middle">0.1</text></g>
+    </g>
+  </svg>
+</figure>

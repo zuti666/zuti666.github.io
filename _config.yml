@@ -81,12 +81,8 @@ navs:
     label: Atlas
 
   -
-    href: /journal/
-    label: Journal
-
-  -
-    href: /lab/
-    label: Notebook
+    href: /blog/
+    label: Notes
 
   -
     href: /project/
@@ -95,10 +91,6 @@ navs:
   -
     href: /cv/
     label: CV
-
-  -
-    href: /blog/
-    label: Blog
 
   -
     href: /wiki/

@@ -183,11 +183,26 @@ def main(root=ROOT):
     from connections import connect
 
     data, bodies = load_data(root)
-    rendered = "\n".join(f'<article id="text-{cid}">{md(body)}</article>' for cid, body in bodies.items())
+    fragments = {cid: md(body) for cid, body in bodies.items()}
+    rendered = "\n".join(f'<article id="text-{cid}">{markup}</article>' for cid, markup in fragments.items())
     template = (root / "template.html").read_text(encoding="utf-8")
     connect(data, root)
+    # First public release of these derivations. Never use a rebuild timestamp.
+    published = json.loads((root / "published.json").read_text(encoding="utf-8"))
+    collection = []
+    for cid, chapter in data["chapters"].items():
+        chapter['date'] = published[cid]
+        refs = [dict(id=key, title=data["sources"][key]["t"],
+                     url=data["sources"][key].get("post") or data["sources"][key]["url"])
+                for key in chapter["src"]]
+        routes = [dict(hash=key if i == 1 else f'{key}-{i}', name=ROUTE_NAMES[key], title=step['title'])
+                  for key, steps in data['routes'].items() for i, step in enumerate(steps, 1)
+                  if cid in step['chapters']]
+        collection.append(dict(**chapter, refs=refs, routes=routes, html=fragments[cid]))
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     page = template.replace("@@DATA@@", payload).replace("@@ARTICLES@@", rendered)
+    search = (root.parent / 'assets/js/note-search.js').read_text(encoding='utf-8')
+    page = page.replace("@@search.js@@", search.rstrip())
     for name in ("network.js", "timeline.js", "network.css"):
         page = page.replace("@@" + name + "@@", (root / name).read_text(encoding="utf-8").rstrip())
     if "@@" in page:
@@ -195,6 +210,7 @@ def main(root=ROOT):
     out = root.parent / "atlas"
     out.mkdir(exist_ok=True)
     (root / "reader.md").write_text(reader(data, bodies), encoding="utf-8")
+    (out / "chapters.json").write_text(json.dumps(collection, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (out / "index.html").write_text(page, encoding="utf-8")
     print(len(data["nodes"]), "nodes,", len(data["sources"]), "sources,",
           len(data["chapters"]), "chapters,", len(page.encode("utf-8")), "bytes")

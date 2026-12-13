@@ -1,0 +1,852 @@
+[
+  {
+    "id": "01",
+    "title": "数据、模型与求导，先写清楚谁在变化",
+    "series": "二阶曲率一",
+    "nodes": [
+      "M01",
+      "M03",
+      "M02",
+      "M04",
+      "M13",
+      "M14",
+      "C02"
+    ],
+    "src": [
+      "N57",
+      "A07",
+      "D11",
+      "A36"
+    ],
+    "date": "2026-12-13",
+    "refs": [
+      {
+        "id": "N57",
+        "title": "理解二阶曲率一",
+        "url": "/2025/09/12/%E7%90%86%E8%A7%A3%E4%BA%8C%E9%98%B6%E6%9B%B2%E7%8E%871-%E6%95%B0%E6%8D%AE-%E6%A8%A1%E5%9E%8B%E4%B8%8E%E6%B1%82%E5%AF%BC/"
+      },
+      {
+        "id": "A07",
+        "title": "总体、样本与统计量",
+        "url": "https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E4%B8%80%201.1%20%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5.md"
+      },
+      {
+        "id": "D11",
+        "title": "自动微分与计算图",
+        "url": "https://github.com/zuti666/Data-Science-Notes/blob/302b3041f256192347795fc615a21b100c912bf8/8.deep-learning/PyTorch_beginner/60%E5%88%86%E9%92%9F%E5%85%A5%E9%97%A8PyTorch-2.AUTOGRAD.ipynb"
+      },
+      {
+        "id": "A36",
+        "title": "一元微分与 Taylor 公式",
+        "url": "https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A62%20%E4%B8%80%E5%85%83%E5%87%BD%E6%95%B0%E5%BE%AE%E5%88%86%E5%AD%A6.md"
+      }
+    ],
+    "routes": [
+      {
+        "hash": "math",
+        "name": "数学路线",
+        "title": "谁在随机，谁在变化"
+      },
+      {
+        "hash": "math-2",
+        "name": "数学路线",
+        "title": "从预测到损失"
+      },
+      {
+        "hash": "research-2",
+        "name": "研究路线",
+        "title": "旧分数没变，谁赢了"
+      }
+    ],
+    "html": "<p>同一张旧图换了预测类别，原因可能是特征发生了变化，也可能是新分类行刚好给出了更大的分数。要把这两种机制分开，先把模型画成一个可逐段冻结的复合函数。</p>\n<h3 id=\"从一个样本到一次任务\">从一个样本到一次任务</h3>\n<p>第 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>t</mi><annotation encoding=\"application/x-tex\">t</annotation></semantics></math> 个任务的联合分布记为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msub><mi>P</mi><mi>t</mi></msub><annotation encoding=\"application/x-tex\">P_t</annotation></semantics></math>。对固定参数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>θ</mi><annotation encoding=\"application/x-tex\">\\theta</annotation></semantics></math>，总体风险与经验风险分别为</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>L</mi><mi>t</mi></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>θ</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><msub><mi mathvariant=\"double-struck\">𝔼</mi><mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∼</mo><msub><mi>P</mi><mi>t</mi></msub></mrow></msub><msub><mi>ℓ</mi><mi>θ</mi></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>,</mo><mspace width=\"2.0em\"></mspace><msub><mover><mi>L</mi><mo accent=\"true\">̂</mo></mover><mi>t</mi></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>θ</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mfrac><mn>1</mn><msub><mi>n</mi><mi>t</mi></msub></mfrac><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>ℓ</mi><mi>θ</mi></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>,</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\nL_t(\\theta)=\\mathbb E_{(x,y)\\sim P_t}\\ell_\\theta(x,y),\\qquad\n\\widehat L_t(\\theta)=\\frac{1}{n_t}\\sum_i\\ell_\\theta(x_i,y_i).\n</annotation></semantics></math></p>\n<p>只要每个样本的边缘分布都是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msub><mi>P</mi><mi>t</mi></msub><annotation encoding=\"application/x-tex\">P_t</annotation></semantics></math> 且损失可积，固定参数处的经验均值就无偏。各样本是否独立还会影响均值的方差。例如，把同一个样本复制十遍不会降低方差。训练得到的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mover><mi>θ</mi><mo accent=\"true\">̂</mo></mover><annotation encoding=\"application/x-tex\">\\hat\\theta</annotation></semantics></math> 已依赖训练集，固定参数处的无偏性不能直接推出泛化误差为零。</p>\n<h3 id=\"顺着一次反向传播读矩阵\">顺着一次反向传播读矩阵</h3>\n<p>设 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>e</mi><mo>=</mo><msub><mi>f</mi><mi>ϕ</mi></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∈</mo><msup><mi mathvariant=\"double-struck\">ℝ</mi><mi>d</mi></msup></mrow><annotation encoding=\"application/x-tex\">e=f_\\phi(x)\\in\\mathbb R^d</annotation></semantics></math>、<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>W</mi><mo>∈</mo><msup><mi mathvariant=\"double-struck\">ℝ</mi><mrow><mi>K</mi><mo>×</mo><mi>d</mi></mrow></msup></mrow><annotation encoding=\"application/x-tex\">W\\in\\mathbb R^{K\\times d}</annotation></semantics></math>、<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>z</mi><mo>=</mo><mi>W</mi><mi>e</mi></mrow><annotation encoding=\"application/x-tex\">z=We</annotation></semantics></math>、<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>p</mi><mo>=</mo><mrow><mi mathvariant=\"normal\">softmax</mi><mo>&#8289;</mo></mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><annotation encoding=\"application/x-tex\">p=\\operatorname{softmax}(z)</annotation></semantics></math>。梯度均用列向量，标签 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>y</mi><annotation encoding=\"application/x-tex\">y</annotation></semantics></math> 是总和为 1 的概率向量。交叉熵对 logits 的梯度为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>r</mi><mo>=</mo><mi>p</mi><mo>−</mo><mi>y</mi></mrow><annotation encoding=\"application/x-tex\">r=p-y</annotation></semantics></math>。由微分 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>d</mi><mi>z</mi><mo>=</mo><mi>W</mi><mspace width=\"0.167em\"></mspace><mi>d</mi><mi>e</mi><mo>+</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>d</mi><mi>W</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>e</mi></mrow><annotation encoding=\"application/x-tex\">dz=W\\,de+(dW)e</annotation></semantics></math> 得</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>∇</mi><mi>ϕ</mi></msub><mi>ℓ</mi><mo>=</mo><msubsup><mi>J</mi><mi>e</mi><mi>⊤</mi></msubsup><msup><mi>W</mi><mi>⊤</mi></msup><mi>r</mi><mo>,</mo><mspace width=\"2.0em\"></mspace><msub><mi>∇</mi><mi>W</mi></msub><mi>ℓ</mi><mo>=</mo><mi>r</mi><msup><mi>e</mi><mi>⊤</mi></msup><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\n\\nabla_\\phi\\ell=J_e^\\top W^\\top r,\\qquad\n\\nabla_W\\ell=r e^\\top.\n</annotation></semantics></math></p>\n<p>检验维度比背诵公式可靠。第一式给出一个与 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>ϕ</mi><annotation encoding=\"application/x-tex\">\\phi</annotation></semantics></math> 同维的向量。第二式给出一个 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>K</mi><mo>×</mo><mi>d</mi></mrow><annotation encoding=\"application/x-tex\">K\\times d</annotation></semantics></math> 矩阵。旧样本同时穿过特征提取器和分类头，最后的准确率只能看到路径的终点。</p>\n<p><strong>一个自检问题。</strong> 保持 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>e</mi><annotation encoding=\"application/x-tex\">e</annotation></semantics></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>W</mi><annotation encoding=\"application/x-tex\">W</annotation></semantics></math> 的旧行不变，只给 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>W</mi><annotation encoding=\"application/x-tex\">W</annotation></semantics></math> 追加一行。旧类的 logits、softmax 概率和最终预测中，哪些一定不变？旧行与特征的点积保持原值，但 softmax 分母多出一项，得分最高的类别也可能更换。</p>\n"
+  },
+  {
+    "id": "02",
+    "title": "交叉熵、KL 与 softmax 的局部几何",
+    "series": "二阶曲率二",
+    "nodes": [
+      "M04",
+      "M05",
+      "M07",
+      "C07"
+    ],
+    "src": [
+      "N58",
+      "N43",
+      "N56",
+      "A19"
+    ],
+    "date": "2026-12-13",
+    "refs": [
+      {
+        "id": "N58",
+        "title": "二阶曲率二 KL损失与CE损失一",
+        "url": "/2025/09/12/%E7%90%86%E8%A7%A3%E4%BA%8C%E9%98%B6%E6%9B%B2%E7%8E%872-KL%E6%8D%9F%E5%A4%B1%E4%B8%8ECE%E6%8D%9F%E5%A4%B1md/"
+      },
+      {
+        "id": "N43",
+        "title": "Generalized linear model GLM——Exponential distribution family",
+        "url": "/2022/10/01/%E5%B9%BF%E4%B9%89%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8BGLM/"
+      },
+      {
+        "id": "N56",
+        "title": "Gibbs distribution",
+        "url": "/2025/05/27/Gibbs-distribution/"
+      },
+      {
+        "id": "A19",
+        "title": "广义线性模型",
+        "url": "https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E7%9F%A5%E8%AF%86%E6%89%A9%E5%B1%953%20%E5%B9%BF%E4%B9%89%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B.md"
+      }
+    ],
+    "routes": [
+      {
+        "hash": "math-2",
+        "name": "数学路线",
+        "title": "从预测到损失"
+      },
+      {
+        "hash": "research-7",
+        "name": "研究路线",
+        "title": "教师信号传递了什么"
+      }
+    ],
+    "html": "<p>当蒸馏损失下降时，究竟是学生接近了教师，还是两者一起变化？要回答这个问题，需要先明确哪一个分布保持固定。</p>\n<h3 id=\"相同的导数需要什么条件\">相同的导数需要什么条件</h3>\n<p>对目标分布 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>y</mi><annotation encoding=\"application/x-tex\">y</annotation></semantics></math> 和正概率预测 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>p</mi><annotation encoding=\"application/x-tex\">p</annotation></semantics></math>，采用自然对数，约定 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn><mrow><mi mathvariant=\"normal\">log</mi><mo>&#8289;</mo></mrow><mn>0</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0\\log 0=0</annotation></semantics></math>。拆开对数比值可得</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mrow><mi mathvariant=\"normal\">K</mi><mi mathvariant=\"normal\">L</mi></mrow></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">∥</mo><mi>p</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>y</mi><mi>k</mi></msub><mrow><mi mathvariant=\"normal\">log</mi><mo>&#8289;</mo></mrow><msub><mi>y</mi><mi>k</mi></msub><mo>−</mo><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>y</mi><mi>k</mi></msub><mrow><mi mathvariant=\"normal\">log</mi><mo>&#8289;</mo></mrow><msub><mi>p</mi><mi>k</mi></msub><mo>=</mo><mrow><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">E</mi></mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>p</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>−</mo><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\nD_{\\mathrm{KL}}(y\\|p)=\\sum_k y_k\\log y_k-\\sum_k y_k\\log p_k\n=\\mathrm{CE}(y,p)-H(y).\n</annotation></semantics></math></p>\n<p>固定 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>y</mi><annotation encoding=\"application/x-tex\">y</annotation></semantics></math> 后，交叉熵与正向 KL 对学生参数的导数相同。若 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>y</mi><annotation encoding=\"application/x-tex\">y</annotation></semantics></math> 是独热标签，熵为零，两者数值也相等。若目标分支同时参与求导，熵项一般不能丢掉。方向也不能随意交换，独热标签的零概率可使反向 KL 发散。</p>\n<h3 id=\"为什么-hessian-中会出现协方差\">为什么 Hessian 中会出现协方差</h3>\n<p>由 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>ℓ</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mrow><mi mathvariant=\"normal\">log</mi><mo>&#8289;</mo></mrow><msub><mo>∑</mo><mi>j</mi></msub><mrow><mi mathvariant=\"normal\">exp</mi><mo>&#8289;</mo></mrow><msub><mi>z</mi><mi>j</mi></msub><mo>−</mo><msup><mi>y</mi><mi>⊤</mi></msup><mi>z</mi></mrow><annotation encoding=\"application/x-tex\">\\ell(z)=\\log\\sum_j \\exp z_j-y^\\top z</annotation></semantics></math>，先求一次导数，再对 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>p</mi><annotation encoding=\"application/x-tex\">p</annotation></semantics></math> 求导，有</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>∇</mi><mi>z</mi></msub><mi>ℓ</mi><mo>=</mo><mi>p</mi><mo>−</mo><mi>y</mi><mo>,</mo><mspace width=\"2.0em\"></mspace><mi>C</mi><mo>=</mo><msubsup><mi>∇</mi><mi>z</mi><mn>2</mn></msubsup><mi>ℓ</mi><mo>=</mo><mrow><mi mathvariant=\"normal\">diag</mi><mo>&#8289;</mo></mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>p</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>−</mo><mi>p</mi><msup><mi>p</mi><mi>⊤</mi></msup><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\n\\nabla_z\\ell=p-y,\\qquad\nC=\\nabla_z^2\\ell=\\operatorname{diag}(p)-pp^\\top.\n</annotation></semantics></math></p>\n<p>取类别随机变量 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>Y</mi><mo>∼</mo><mi>p</mi></mrow><annotation encoding=\"application/x-tex\">Y\\sim p</annotation></semantics></math>，则 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>a</mi><mi>⊤</mi></msup><mi>C</mi><mi>a</mi><mo>=</mo><mrow><mi mathvariant=\"normal\">Var</mi><mo>&#8289;</mo></mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><msub><mi>a</mi><mi>Y</mi></msub><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">a^\\top Ca=\\operatorname{Var}(a_Y)\\ge0</annotation></semantics></math>。统一平移全部 logits 不会改变概率，对应 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>C</mi><mn mathvariant=\"bold\">𝟏</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">C\\mathbf 1=0</annotation></semantics></math>。这是后续矩阵向量积实现的一个单元测试。</p>\n<p><strong>蒸馏中的类别映射。</strong> 教师和学生都输出 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>0.9</mn><mo>,</mo><mn>0.1</mn><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><annotation encoding=\"application/x-tex\">(0.9,0.1)</annotation></semantics></math>，但教师按“猫、狗”排序，学生按“狗、猫”排序。直接比较数组时 KL 为零。按类别对齐后，学生分布变成 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>0.1</mn><mo>,</mo><mn>0.9</mn><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><annotation encoding=\"application/x-tex\">(0.1,0.9)</annotation></semantics></math>，正向 KL 为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.8</mn><mrow><mi mathvariant=\"normal\">log</mi><mo>&#8289;</mo></mrow><mn>9</mn></mrow><annotation encoding=\"application/x-tex\">0.8\\log 9</annotation></semantics></math>。相同的向量可以代表相反的偏好。</p>\n"
+  },
+  {
+    "id": "03",
+    "title": "权重空间中的 Taylor 余项与谱范数",
+    "series": "二阶曲率三",
+    "nodes": [
+      "M03",
+      "M06",
+      "M09",
+      "M15",
+      "M17",
+      "C04"
+    ],
+    "src": [
+      "N59",
+      "A27",
+      "O11",
+      "O03"
+    ],
+    "date": "2026-12-13",
+    "refs": [
+      {
+        "id": "N59",
+        "title": "二阶曲率三 权重二阶泰勒展开",
+        "url": "/2025/09/12/%E7%90%86%E8%A7%A3%E4%BA%8C%E9%98%B6%E6%9B%B2%E7%8E%873-%E6%9D%83%E9%87%8D-%E4%BA%8C%E9%98%B6%E6%B3%B0%E5%8B%92%E5%B1%95%E5%BC%80/"
+      },
+      {
+        "id": "A27",
+        "title": "二次型与合同变换",
+        "url": "https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0%205%20%20%E4%BA%8C%E6%AC%A1%E5%9E%8B.md"
+      },
+      {
+        "id": "O11",
+        "title": "幂法与谱半径",
+        "url": "https://github.com/zuti666/numerical-analysis-method/blob/361aa0638ef8ea0197d10f49b3bba41412010f5f/1%E7%9F%A9%E9%98%B5%E7%89%B9%E5%BE%81%E9%87%8F/5%E7%9F%A9%E9%98%B5%E7%89%B9%E5%BE%81%E5%80%BC%E5%92%8C%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F/%E4%B9%98%E5%B9%82%E6%B3%95/ChengMi.m"
+      },
+      {
+        "id": "O03",
+        "title": "正定二次型的最速下降",
+        "url": "https://github.com/zuti666/Optimization_Algorithm/blob/eff382cf092ebe7e669d6f8a0fcbe5e1b4816df3/2%E6%97%A0%E7%BA%A6%E6%9D%9F%E6%9C%80%E4%BC%98%E5%8C%96%E6%96%B9%E6%B3%95/1%E6%9C%80%E9%80%9F%E4%B8%8B%E9%99%8D%E6%B3%95/GDMin.m"
+      }
+    ],
+    "routes": [
+      {
+        "hash": "math-3",
+        "name": "数学路线",
+        "title": "梯度能预测多远"
+      },
+      {
+        "hash": "research-5",
+        "name": "研究路线",
+        "title": "多大的一步才算安全"
+      }
+    ],
+    "html": "<p>要预测一次更新的效果，需要区分更新的方向、实际长度和沿途曲率。设损失在所讨论的线段附近二阶连续可微，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>g</mi><mo>=</mo><mi>∇</mi><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>θ</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><annotation encoding=\"application/x-tex\">g=\\nabla L(\\theta)</annotation></semantics></math>，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>H</mi><mo>=</mo><msup><mi>∇</mi><mn>2</mn></msup><mi>L</mi></mrow><annotation encoding=\"application/x-tex\">H=\\nabla^2 L</annotation></semantics></math>。</p>\n<h3 id=\"先固定半径再谈最陡方向\">先固定半径，再谈最陡方向</h3>\n<p>由 Cauchy–Schwarz 不等式，非零梯度下</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mrow><mrow><mi mathvariant=\"normal\">arg</mi><mo>&#8289;</mo></mrow><mi mathvariant=\"normal\">min</mi></mrow><mrow><mo stretchy=\"false\" form=\"postfix\">∥</mo><mi>d</mi><msub><mo stretchy=\"false\" form=\"postfix\">∥</mo><mn>2</mn></msub><mo>≤</mo><mi>r</mi></mrow></munder><mspace width=\"0.222em\"></mspace><msup><mi>g</mi><mi>⊤</mi></msup><mi>d</mi><mo>=</mo><mi>−</mi><mi>r</mi><mfrac><mi>g</mi><mrow><mo stretchy=\"false\" form=\"postfix\">∥</mo><mi>g</mi><msub><mo stretchy=\"false\" form=\"postfix\">∥</mo><mn>2</mn></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\n\\underset{\\|d\\|_2\\le r}{\\arg\\min}\\ g^\\top d=-r\\frac{g}{\\|g\\|_2}.\n</annotation></semantics></math></p>\n<p>取正学习率 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>η</mi><annotation encoding=\"application/x-tex\">\\eta</annotation></semantics></math>，普通梯度下降步是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>−</mi><mi>η</mi><mi>g</mi></mrow><annotation encoding=\"application/x-tex\">-\\eta g</annotation></semantics></math>，长度是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>η</mi><mo stretchy=\"false\" form=\"postfix\">∥</mo><mi>g</mi><msub><mo stretchy=\"false\" form=\"postfix\">∥</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">\\eta\\|g\\|_2</annotation></semantics></math>。对于小批量 SGD，这里的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>g</mi><annotation encoding=\"application/x-tex\">g</annotation></semantics></math> 取当前小批量的梯度。仅当 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>r</mi><mo>=</mo><mi>η</mi><mo stretchy=\"false\" form=\"postfix\">∥</mo><mi>g</mi><msub><mo stretchy=\"false\" form=\"postfix\">∥</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">r=\\eta\\|g\\|_2</annotation></semantics></math> 时，非零梯度下的两步才重合。若 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>g</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">g=0</annotation></semantics></math>，所有可行方向的一阶预测都为零，需要考察更高阶信息。</p>\n<h3 id=\"把一阶误差写成可检验的对象\">把一阶误差写成可检验的对象</h3>\n<p>沿 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>ϕ</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>t</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>θ</mi><mo>+</mo><mi>t</mi><mi>d</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\phi(t)=L(\\theta+td)</annotation></semantics></math> 两次使用微积分基本定理，得到精确等式</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>d</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>θ</mi><mo>+</mo><mi>d</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>−</mo><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>θ</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>−</mo><msup><mi>g</mi><mi>⊤</mi></msup><mi>d</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><msup><mi>d</mi><mi>⊤</mi></msup><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>θ</mi><mo>+</mo><mi>t</mi><mi>d</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>d</mi><mspace width=\"0.167em\"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\nR(d)=L(\\theta+d)-L(\\theta)-g^\\top d\n=\\int_0^1(1-t)d^\\top H(\\theta+td)d\\,dt.\n</annotation></semantics></math></p>\n<p>如果整条线段上 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\" form=\"postfix\">∥</mo><mi>H</mi><msub><mo stretchy=\"false\" form=\"postfix\">∥</mo><mn>2</mn></msub><mo>≤</mo><mi>K</mi></mrow><annotation encoding=\"application/x-tex\">\\|H\\|_2\\le K</annotation></semantics></math>，则 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\" form=\"prefix\">|</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>d</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"false\" form=\"prefix\">|</mo><mo>≤</mo><mi>K</mi><mo stretchy=\"false\" form=\"postfix\">∥</mo><mi>d</mi><msubsup><mo stretchy=\"false\" form=\"postfix\">∥</mo><mn>2</mn><mn>2</mn></msubsup><mi>/</mi><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">|R(d)|\\le K\\|d\\|_2^2/2</annotation></semantics></math>。只测 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>θ</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><annotation encoding=\"application/x-tex\">H(\\theta)</annotation></semantics></math> 不足以给有限步长提供这个上界。若 Hessian 在路径上是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>ρ</mi><annotation encoding=\"application/x-tex\">\\rho</annotation></semantics></math>-Lipschitz，则二阶 Taylor 截断误差至多为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>ρ</mi><mo stretchy=\"false\" form=\"postfix\">∥</mo><mi>d</mi><msubsup><mo stretchy=\"false\" form=\"postfix\">∥</mo><mn>2</mn><mn>3</mn></msubsup><mi>/</mi><mn>6</mn></mrow><annotation encoding=\"application/x-tex\">\\rho\\|d\\|_2^3/6</annotation></semantics></math>。</p>\n<h3 id=\"最大特征值和谱范数\">最大特征值和谱范数</h3>\n<p>取乘幂法练习中的矩阵</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy=\"true\" form=\"prefix\">[</mo><mtable><mtr><mtd columnalign=\"center\" style=\"text-align: center\"><mi>−</mi><mn>2</mn></mtd><mtd columnalign=\"center\" style=\"text-align: center\"><mi>−</mi><mn>1</mn></mtd><mtd columnalign=\"center\" style=\"text-align: center\"><mi>−</mi><mn>1</mn></mtd></mtr><mtr><mtd columnalign=\"center\" style=\"text-align: center\"><mi>−</mi><mn>1</mn></mtd><mtd columnalign=\"center\" style=\"text-align: center\"><mi>−</mi><mn>2.2</mn></mtd><mtd columnalign=\"center\" style=\"text-align: center\"><mi>−</mi><mn>1</mn></mtd></mtr><mtr><mtd columnalign=\"center\" style=\"text-align: center\"><mi>−</mi><mn>1</mn></mtd><mtd columnalign=\"center\" style=\"text-align: center\"><mi>−</mi><mn>1</mn></mtd><mtd columnalign=\"center\" style=\"text-align: center\"><mn>2.1</mn></mtd></mtr></mtable><mo stretchy=\"true\" form=\"postfix\">]</mo></mrow><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\nA=\\begin{bmatrix}-2&amp;-1&amp;-1\\\\-1&amp;-2.2&amp;-1\\\\-1&amp;-1&amp;2.1\\end{bmatrix}.\n</annotation></semantics></math></p>\n<p>重算特征值得 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>−</mi><mn>3.463703</mn></mrow><annotation encoding=\"application/x-tex\">-3.463703</annotation></semantics></math>、<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>−</mi><mn>1.096197</mn></mrow><annotation encoding=\"application/x-tex\">-1.096197</annotation></semantics></math>、<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mn>2.459901</mn><annotation encoding=\"application/x-tex\">2.459901</annotation></semantics></math>（近似）。所以 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>λ</mi><mi mathvariant=\"normal\">max</mi></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>A</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>≈</mo><mn>2.46</mn></mrow><annotation encoding=\"application/x-tex\">\\lambda_{\\max}(A)\\approx2.46</annotation></semantics></math>，而 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\" form=\"postfix\">∥</mo><mi>A</mi><msub><mo stretchy=\"false\" form=\"postfix\">∥</mo><mn>2</mn></msub><mo>≈</mo><mn>3.46</mn></mrow><annotation encoding=\"application/x-tex\">\\|A\\|_2\\approx3.46</annotation></semantics></math>。一般实对称矩阵满足</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mi mathvariant=\"normal\">max</mi><mrow><mo stretchy=\"false\" form=\"postfix\">∥</mo><mi>v</mi><mo stretchy=\"false\" form=\"postfix\">∥</mo><mo>=</mo><mn>1</mn></mrow></munder><msup><mi>v</mi><mi>⊤</mi></msup><mi>A</mi><mi>v</mi><mo>=</mo><msub><mi>λ</mi><mi mathvariant=\"normal\">max</mi></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>A</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>,</mo><mspace width=\"2.0em\"></mspace><munder><mi mathvariant=\"normal\">max</mi><mrow><mo stretchy=\"false\" form=\"postfix\">∥</mo><mi>v</mi><mo stretchy=\"false\" form=\"postfix\">∥</mo><mo>=</mo><mn>1</mn></mrow></munder><mo stretchy=\"false\" form=\"prefix\">|</mo><msup><mi>v</mi><mi>⊤</mi></msup><mi>A</mi><mi>v</mi><mo stretchy=\"false\" form=\"prefix\">|</mo><mo>=</mo><munder><mi mathvariant=\"normal\">max</mi><mi>i</mi></munder><mo stretchy=\"false\" form=\"prefix\">|</mo><msub><mi>λ</mi><mi>i</mi></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>A</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"false\" form=\"prefix\">|</mo><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\n\\max_{\\|v\\|=1}v^\\top Av=\\lambda_{\\max}(A),\\qquad\n\\max_{\\|v\\|=1}|v^\\top Av|=\\max_i|\\lambda_i(A)|.\n</annotation></semantics></math></p>\n<p><strong>为什么要取绝对值？</strong> 沿最负特征值的单位特征向量，二次型约为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>−</mi><mn>3.46</mn></mrow><annotation encoding=\"application/x-tex\">-3.46</annotation></semantics></math>。用 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mn>2.46</mn><annotation encoding=\"application/x-tex\">2.46</annotation></semantics></math> 控制二次型的绝对值就会低估误差。这是一个矩阵反例，具体模型的谱仍由它的损失和参数决定。</p>\n"
+  },
+  {
+    "id": "04",
+    "title": "从 logits 到参数，GGN 遗漏了哪一项",
+    "series": "二阶曲率四",
+    "nodes": [
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M15",
+      "C05"
+    ],
+    "src": [
+      "N60",
+      "N40",
+      "D00",
+      "D11"
+    ],
+    "date": "2026-12-13",
+    "refs": [
+      {
+        "id": "N60",
+        "title": "二阶曲率4 二阶泰勒展开 logit空间 - 概率空间 - 损失函数",
+        "url": "/2025/09/12/%E7%90%86%E8%A7%A3%E4%BA%8C%E9%98%B6%E6%9B%B2%E7%8E%874-%E4%BA%8C%E9%98%B6%E6%B3%B0%E5%8B%92%E5%B1%95%E5%BC%80-logit%E7%A9%BA%E9%97%B4-%E6%A6%82%E7%8E%87%E7%A9%BA%E9%97%B4-%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/"
+      },
+      {
+        "id": "N40",
+        "title": "Hessian Matrix  Analyse",
+        "url": "https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/LLM/Hessian%20Matrix%20%20Analyse.md"
+      },
+      {
+        "id": "D00",
+        "title": "线性代数与矩阵微积分",
+        "url": "https://github.com/zuti666/Data-Science-Notes/blob/302b3041f256192347795fc615a21b100c912bf8/0.math/1.CS229/markdown/1.CS229-LinearAlgebra.md"
+      },
+      {
+        "id": "D11",
+        "title": "自动微分与计算图",
+        "url": "https://github.com/zuti666/Data-Science-Notes/blob/302b3041f256192347795fc615a21b100c912bf8/8.deep-learning/PyTorch_beginner/60%E5%88%86%E9%92%9F%E5%85%A5%E9%97%A8PyTorch-2.AUTOGRAD.ipynb"
+      }
+    ],
+    "routes": [
+      {
+        "hash": "math-4",
+        "name": "数学路线",
+        "title": "两层映射的曲率"
+      }
+    ],
+    "html": "<p>在 logits 上交叉熵是凸的，但神经网络参数上的 Hessian 可以不定。中间发生了什么？</p>\n<h3 id=\"对一阶链式法则再求导\">对一阶链式法则再求导</h3>\n<p>记 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>J</mi><mo>=</mo><mi>∂</mi><mi>z</mi><mi>/</mi><mi>∂</mi><mi>θ</mi></mrow><annotation encoding=\"application/x-tex\">J=\\partial z/\\partial\\theta</annotation></semantics></math>，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>r</mi><mo>=</mo><mi>p</mi><mo>−</mo><mi>y</mi></mrow><annotation encoding=\"application/x-tex\">r=p-y</annotation></semantics></math>，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>C</mi><mo>=</mo><mrow><mi mathvariant=\"normal\">diag</mi><mo>&#8289;</mo></mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>p</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>−</mo><mi>p</mi><msup><mi>p</mi><mi>⊤</mi></msup></mrow><annotation encoding=\"application/x-tex\">C=\\operatorname{diag}(p)-pp^\\top</annotation></semantics></math>。对 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>J</mi><mi>⊤</mi></msup><mi>r</mi></mrow><annotation encoding=\"application/x-tex\">J^\\top r</annotation></semantics></math> 用乘积法则，得到逐样本分解</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>H</mi><mi>θ</mi></msub><mo>=</mo><msup><mi>J</mi><mi>⊤</mi></msup><mi>C</mi><mi>J</mi><mo>+</mo><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>r</mi><mi>k</mi></msub><msubsup><mi>∇</mi><mi>θ</mi><mn>2</mn></msubsup><msub><mi>z</mi><mi>k</mi></msub><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\nH_\\theta=J^\\top C J+\\sum_k r_k\\nabla_\\theta^2 z_k.\n</annotation></semantics></math></p>\n<p>第一项是以 logits 为中间变量的广义 Gauss–Newton 矩阵。它描述在当前点线性化模型后，输出损失贡献的曲率。第二项来自模型映射自身的二阶变化。若 logits 对所选参数仿射，第二项严格为零。</p>\n<h3 id=\"一个驻点反例\">一个驻点反例</h3>\n<p>令二元模型的单一 logit 为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>z</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>θ</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><msup><mi>θ</mi><mn>2</mn></msup></mrow><annotation encoding=\"application/x-tex\">z(\\theta)=\\theta^2</annotation></semantics></math>，标签为 1，损失为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mrow><mi mathvariant=\"normal\">log</mi><mo>&#8289;</mo></mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>1</mn><mo>+</mo><mrow><mi mathvariant=\"normal\">exp</mi><mo>&#8289;</mo></mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>−</mi><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\log(1+\\exp(-z))</annotation></semantics></math>。在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>θ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">\\theta=0</annotation></semantics></math>，预测概率为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">1/2</annotation></semantics></math>，而 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>J</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">J=0</annotation></semantics></math>。于是</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>∇</mi><mi>θ</mi></msub><mi>ℓ</mi><mo>=</mo><mn>0</mn><mo>,</mo><mspace width=\"2.0em\"></mspace><msub><mi>G</mi><mrow><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">N</mi></mrow></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width=\"2.0em\"></mspace><msubsup><mi>∇</mi><mi>θ</mi><mn>2</mn></msubsup><mi>ℓ</mi><mo>=</mo><mn>2</mn><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>−</mo><mn>1</mn><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>−</mi><mn>1</mn><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\n\\nabla_\\theta\\ell=0,\\qquad G_{\\mathrm{GN}}=0,\\qquad\n\\nabla_\\theta^2\\ell=2(1/2-1)=-1.\n</annotation></semantics></math></p>\n<p>参数驻点不蕴含逐样本残差很小。即使各个样本都有非零梯度，批次内相消也会产生驻点。</p>\n<p><strong>一个边界情形。</strong> 只对固定特征上的线性分类头求导时，logits 对分类头仿射，故所有方向都有 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>H</mi><mi>v</mi><mo>=</mo><msup><mi>J</mi><mi>⊤</mi></msup><mi>C</mi><mi>J</mi><mi>v</mi></mrow><annotation encoding=\"application/x-tex\">Hv=J^\\top CJv</annotation></semantics></math>。若把分类头写成两个低秩因子的乘积并同时更新它们，映射就不再对这组联合参数仿射。下一篇会给出相应的混合二阶项。</p>\n"
+  },
+  {
+    "id": "05",
+    "title": "特征和分类头同时更新时的混合二阶项",
+    "series": "二阶曲率五",
+    "nodes": [
+      "M04",
+      "M06",
+      "M08",
+      "C02",
+      "C03"
+    ],
+    "src": [
+      "N62",
+      "N57",
+      "N59",
+      "A36"
+    ],
+    "date": "2026-12-13",
+    "refs": [
+      {
+        "id": "N62",
+        "title": "理解二阶曲率5 二阶泰勒展开 特征空间-logit空间-概率空间-损失函数",
+        "url": "/2025/09/13/%E7%90%86%E8%A7%A3%E4%BA%8C%E9%98%B6%E6%9B%B2%E7%8E%875-%E4%BA%8C%E9%98%B6%E6%B3%B0%E5%8B%92%E5%B1%95%E5%BC%80-%E7%89%B9%E5%BE%81%E7%A9%BA%E9%97%B4-logit%E7%A9%BA%E9%97%B4-%E6%A6%82%E7%8E%87%E7%A9%BA%E9%97%B4-%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/"
+      },
+      {
+        "id": "N57",
+        "title": "理解二阶曲率一",
+        "url": "/2025/09/12/%E7%90%86%E8%A7%A3%E4%BA%8C%E9%98%B6%E6%9B%B2%E7%8E%871-%E6%95%B0%E6%8D%AE-%E6%A8%A1%E5%9E%8B%E4%B8%8E%E6%B1%82%E5%AF%BC/"
+      },
+      {
+        "id": "N59",
+        "title": "二阶曲率三 权重二阶泰勒展开",
+        "url": "/2025/09/12/%E7%90%86%E8%A7%A3%E4%BA%8C%E9%98%B6%E6%9B%B2%E7%8E%873-%E6%9D%83%E9%87%8D-%E4%BA%8C%E9%98%B6%E6%B3%B0%E5%8B%92%E5%B1%95%E5%BC%80/"
+      },
+      {
+        "id": "A36",
+        "title": "一元微分与 Taylor 公式",
+        "url": "https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A62%20%E4%B8%80%E5%85%83%E5%87%BD%E6%95%B0%E5%BE%AE%E5%88%86%E5%AD%A6.md"
+      }
+    ],
+    "routes": [
+      {
+        "hash": "math-4",
+        "name": "数学路线",
+        "title": "两层映射的曲率"
+      },
+      {
+        "hash": "research-4",
+        "name": "研究路线",
+        "title": "同一预测为何走向不同"
+      }
+    ],
+    "html": "<p>冻结特征或冻结分类头分别做得很好，能否直接把两个效果相加？即使分类头是线性的，联合扰动仍会多出一项。</p>\n<h3 id=\"沿同一个标量路径求导\">沿同一个标量路径求导</h3>\n<p>写 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>e</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>t</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><msub><mi>f</mi><mrow><mi>ϕ</mi><mo>+</mo><mi>t</mi><mi>u</mi></mrow></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><annotation encoding=\"application/x-tex\">e(t)=f_{\\phi+tu}(x)</annotation></semantics></math>，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>W</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>t</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>W</mi><mo>+</mo><mi>t</mi><mi>V</mi></mrow><annotation encoding=\"application/x-tex\">W(t)=W+tV</annotation></semantics></math>，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>z</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>t</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>W</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>t</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>e</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>t</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><annotation encoding=\"application/x-tex\">z(t)=W(t)e(t)</annotation></semantics></math>。记 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a</mi><mo>=</mo><msub><mi>J</mi><mi>e</mi></msub><mi>u</mi></mrow><annotation encoding=\"application/x-tex\">a=J_eu</annotation></semantics></math>、<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi><mo>=</mo><msup><mi>D</mi><mn>2</mn></msup><mi>e</mi><mo stretchy=\"false\" form=\"prefix\">[</mo><mi>u</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">]</mo></mrow><annotation encoding=\"application/x-tex\">b=D^2e[u,u]</annotation></semantics></math>，则</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>z</mi><mo>′</mo></msup><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>0</mn><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>W</mi><mi>a</mi><mo>+</mo><mi>V</mi><mi>e</mi><mo>,</mo><mspace width=\"2.0em\"></mspace><msup><mi>z</mi><mo>″</mo></msup><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>0</mn><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>W</mi><mi>b</mi><mo>+</mo><mn>2</mn><mi>V</mi><mi>a</mi><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\nz&#39;(0)=Wa+Ve,\\qquad z&#39;&#39;(0)=Wb+2Va.\n</annotation></semantics></math></p>\n<p>因为求导时 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>V</mi><mi>e</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>t</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><annotation encoding=\"application/x-tex\">Ve(t)</annotation></semantics></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>W</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>t</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><msup><mi>e</mi><mo>′</mo></msup><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>t</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><annotation encoding=\"application/x-tex\">W(t)e&#39;(t)</annotation></semantics></math> 都会贡献 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>V</mi><mi>a</mi></mrow><annotation encoding=\"application/x-tex\">Va</annotation></semantics></math>，故在二阶增量中，混合项系数是 1。设 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>h</mi><mo>=</mo><mi>W</mi><mi>a</mi><mo>+</mo><mi>V</mi><mi>e</mi></mrow><annotation encoding=\"application/x-tex\">h=Wa+Ve</annotation></semantics></math>，有</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"normal\">Δ</mi><mi>z</mi><mo>=</mo><mi>h</mi><mo>+</mo><mi>V</mi><mi>a</mi><mo>+</mo><mstyle displaystyle=\"false\"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>W</mi><mi>b</mi><mo>+</mo><mi>o</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mo stretchy=\"false\" form=\"postfix\">∥</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo>,</mo><mi>V</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><msup><mo stretchy=\"false\" form=\"postfix\">∥</mo><mn>2</mn></msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\n\\Delta z=h+Va+\\tfrac12 Wb+o(\\|(u,V)\\|^2).\n</annotation></semantics></math></p>\n<p>代回损失，写 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>r</mi><mo>=</mo><msub><mi>∇</mi><mi>z</mi></msub><mi>ℓ</mi></mrow><annotation encoding=\"application/x-tex\">r=\\nabla_z\\ell</annotation></semantics></math>、<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>C</mi><mo>=</mo><msubsup><mi>∇</mi><mi>z</mi><mn>2</mn></msubsup><mi>ℓ</mi></mrow><annotation encoding=\"application/x-tex\">C=\\nabla_z^2\\ell</annotation></semantics></math>，保留二阶项。</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"normal\">Δ</mi><mi>ℓ</mi><mo>=</mo><msup><mi>r</mi><mi>⊤</mi></msup><mi>h</mi><mo>+</mo><mstyle displaystyle=\"false\"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi>h</mi><mi>⊤</mi></msup><mi>C</mi><mi>h</mi><mo>+</mo><msup><mi>r</mi><mi>⊤</mi></msup><mi>V</mi><mi>a</mi><mo>+</mo><mstyle displaystyle=\"false\"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi>r</mi><mi>⊤</mi></msup><mi>W</mi><mi>b</mi><mo>+</mo><mi>o</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mo stretchy=\"false\" form=\"postfix\">∥</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo>,</mo><mi>V</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><msup><mo stretchy=\"false\" form=\"postfix\">∥</mo><mn>2</mn></msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\n\\Delta\\ell=r^\\top h+\\tfrac12h^\\top Ch+\nr^\\top Va+\\tfrac12r^\\top Wb+o(\\|(u,V)\\|^2).\n</annotation></semantics></math></p>\n<p>混合贡献有两个来源。一个是输出损失二次型中的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>V</mi><mi>e</mi><msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>⊤</mi></msup><mi>C</mi><mi>W</mi><mi>a</mi></mrow><annotation encoding=\"application/x-tex\">(Ve)^\\top CWa</annotation></semantics></math>，另一个是模型映射本身的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>r</mi><mi>⊤</mi></msup><mi>V</mi><mi>a</mi></mrow><annotation encoding=\"application/x-tex\">r^\\top Va</annotation></semantics></math>。在 LoRA 的双因子适配中也会看到这一结构。</p>\n<p><strong>为什么系数是 1？</strong> 令两个标量因子同时取 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo>+</mo><mi>t</mi></mrow><annotation encoding=\"application/x-tex\">1+t</annotation></semantics></math>，乘积严格等于 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mi>t</mi><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding=\"application/x-tex\">1+2t+t^2</annotation></semantics></math>。若展开得到 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>t</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">t^2/2</annotation></semantics></math>，则漏算了一次乘积求导。</p>\n"
+  },
+  {
+    "id": "06",
+    "title": "从 score 到 Fisher，再到历史保护",
+    "series": "Fisher 一",
+    "nodes": [
+      "M01",
+      "M02",
+      "M05",
+      "M07",
+      "M14",
+      "C05"
+    ],
+    "src": [
+      "N55",
+      "A08",
+      "A11",
+      "A13"
+    ],
+    "date": "2026-12-13",
+    "refs": [
+      {
+        "id": "N55",
+        "title": "Fisher 信息矩阵 1",
+        "url": "/2025/03/30/Finsher%E4%BF%A1%E6%81%AF%E7%9F%A9%E9%98%B5/"
+      },
+      {
+        "id": "A08",
+        "title": "充分统计量与完备性",
+        "url": "https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E4%B8%80%201.2%20%E5%85%85%E5%88%86%E7%BB%9F%E8%AE%A1%E9%87%8F%E4%B8%8E%E5%AE%8C%E5%A4%87%E7%BB%9F%E8%AE%A1%E9%87%8F.md"
+      },
+      {
+        "id": "A11",
+        "title": "参数估计与假设检验",
+        "url": "https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E4%BA%8C%E5%8F%82%E6%95%B0%E4%BC%B0%E8%AE%A1%E4%B8%8E%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C.md"
+      },
+      {
+        "id": "A13",
+        "title": "贝叶斯估计与决策",
+        "url": "https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E5%9B%9B%E8%B4%9D%E5%8F%B6%E6%96%AF%E4%BC%B0%E8%AE%A1.md"
+      }
+    ],
+    "routes": [
+      {
+        "hash": "math-5",
+        "name": "数学路线",
+        "title": "Fisher 对谁取平均"
+      },
+      {
+        "hash": "research-6",
+        "name": "研究路线",
+        "title": "历史保护约束了什么"
+      }
+    ],
+    "html": "<p>Fisher 的期望是对谁取的？这是从统计估计走向 EWC 时最容易被省略的条件。</p>\n<h3 id=\"两个不同的零均值\">两个不同的零均值</h3>\n<p>固定输入 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>x</mi><annotation encoding=\"application/x-tex\">x</annotation></semantics></math>，令 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>s</mi><mi>θ</mi></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><msub><mi>∇</mi><mi>θ</mi></msub><mrow><mi mathvariant=\"normal\">log</mi><mo>&#8289;</mo></mrow><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"prefix\">|</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><annotation encoding=\"application/x-tex\">s_\\theta(y)=\\nabla_\\theta\\log p_\\theta(y|x)</annotation></semantics></math>。若支持集固定且可交换微分和求和，模型分布下</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi mathvariant=\"double-struck\">𝔼</mi><mrow><mi>Y</mi><mo>∼</mo><msub><mi>p</mi><mi>θ</mi></msub></mrow></msub><msub><mi>s</mi><mi>θ</mi></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>Y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><munder><mo>∑</mo><mi>y</mi></munder><msub><mi>∇</mi><mi>θ</mi></msub><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"prefix\">|</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\n\\mathbb E_{Y\\sim p_\\theta}s_\\theta(Y)\n=\\sum_y\\nabla_\\theta p_\\theta(y|x)=0.\n</annotation></semantics></math></p>\n<p>这个结论对满足条件的每个参数都成立。另一种情形是样本对数似然在可微内点极大值处导数为零。后者涉及观测数据和特定估计值，不能拿来证明前者。</p>\n<p>在相应正则条件下，再求一次导数，可得信息等式</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>F</mi><mi>x</mi></msub><mo>=</mo><msub><mi mathvariant=\"double-struck\">𝔼</mi><mrow><mi>Y</mi><mo>∼</mo><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>⋅</mi><mo stretchy=\"false\" form=\"prefix\">|</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></msub><mo stretchy=\"false\" form=\"prefix\">[</mo><mi>s</mi><msup><mi>s</mi><mi>⊤</mi></msup><mo stretchy=\"false\" form=\"postfix\">]</mo><mo>=</mo><mi>−</mi><msub><mi mathvariant=\"double-struck\">𝔼</mi><mrow><mi>Y</mi><mo>∼</mo><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>⋅</mi><mo stretchy=\"false\" form=\"prefix\">|</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></msub><mo stretchy=\"false\" form=\"prefix\">[</mo><msubsup><mi>∇</mi><mi>θ</mi><mn>2</mn></msubsup><mrow><mi mathvariant=\"normal\">log</mi><mo>&#8289;</mo></mrow><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>Y</mi><mo stretchy=\"false\" form=\"prefix\">|</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"false\" form=\"postfix\">]</mo><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\nF_x=\\mathbb E_{Y\\sim p_\\theta(\\cdot|x)}[ss^\\top]\n=-\\mathbb E_{Y\\sim p_\\theta(\\cdot|x)}[\\nabla_\\theta^2\\log p_\\theta(Y|x)].\n</annotation></semantics></math></p>\n<p>右侧先对给定标签的对数似然求二阶导数，再按当前模型的标签概率平均。对于相邻的预测分布，固定左侧，在共同支持和上述正则条件下，</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mrow><mi mathvariant=\"normal\">K</mi><mi mathvariant=\"normal\">L</mi></mrow></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy=\"false\" form=\"postfix\">∥</mo><msub><mi>p</mi><mrow><mi>θ</mi><mo>+</mo><mi>d</mi></mrow></msub><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mstyle displaystyle=\"false\"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi>d</mi><mi>⊤</mi></msup><msub><mi>F</mi><mi>x</mi></msub><mi>d</mi><mo>+</mo><mi>o</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mo stretchy=\"false\" form=\"postfix\">∥</mo><mi>d</mi><msup><mo stretchy=\"false\" form=\"postfix\">∥</mo><mn>2</mn></msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\nD_{\\mathrm{KL}}(p_\\theta\\|p_{\\theta+d})=\n\\tfrac12 d^\\top F_xd+o(\\|d\\|^2).\n</annotation></semantics></math></p>\n<h3 id=\"保护矩阵到底保护什么\">保护矩阵到底保护什么</h3>\n<p>EWC 常用历史参考点 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msub><mi>θ</mi><mo>*</mo></msub><annotation encoding=\"application/x-tex\">\\theta_*</annotation></semantics></math> 与重要性估计 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi mathvariant=\"normal\">Ω</mi><annotation encoding=\"application/x-tex\">\\Omega</annotation></semantics></math> 构造惩罚 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>λ</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>θ</mi><mo>−</mo><msub><mi>θ</mi><mo>*</mo></msub><msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>⊤</mi></msup><mi mathvariant=\"normal\">Ω</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>θ</mi><mo>−</mo><msub><mi>θ</mi><mo>*</mo></msub><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">\\lambda(\\theta-\\theta_*)^\\top\\Omega(\\theta-\\theta_*)/2</annotation></semantics></math>。对角估计可以有零项，通常只能保证半正定。若想解释成 Laplace 后验精度，还须计入先验精度，区分损失求和与求平均，说明近似的是哪一个 Hessian。</p>\n<p><strong>零惩罚说明了什么？</strong> 若 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"normal\">Ω</mi><mo>=</mo><mrow><mi mathvariant=\"normal\">diag</mi><mo>&#8289;</mo></mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\Omega=\\operatorname{diag}(1,0)</annotation></semantics></math>，位移 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>0</mn><mo>,</mo><mi>a</mi><msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>⊤</mi></msup></mrow><annotation encoding=\"application/x-tex\">(0,a)^\\top</annotation></semantics></math> 的惩罚恒为零。仅凭这个二次项，无法得出旧任务损失沿第二个坐标也保持不变。</p>\n"
+  },
+  {
+    "id": "07",
+    "title": "模型 Fisher、经验 Fisher 与批梯度代理",
+    "series": "Fisher 二",
+    "nodes": [
+      "M02",
+      "M05",
+      "M07",
+      "M09",
+      "C05"
+    ],
+    "src": [
+      "N61",
+      "N55",
+      "N60",
+      "D01"
+    ],
+    "date": "2026-12-13",
+    "refs": [
+      {
+        "id": "N61",
+        "title": "Fisher 信息矩阵 2",
+        "url": "/2025/09/13/Finsher%E4%BF%A1%E6%81%AF%E7%9F%A9%E9%98%B52/"
+      },
+      {
+        "id": "N55",
+        "title": "Fisher 信息矩阵 1",
+        "url": "/2025/03/30/Finsher%E4%BF%A1%E6%81%AF%E7%9F%A9%E9%98%B5/"
+      },
+      {
+        "id": "N60",
+        "title": "二阶曲率4 二阶泰勒展开 logit空间 - 概率空间 - 损失函数",
+        "url": "/2025/09/12/%E7%90%86%E8%A7%A3%E4%BA%8C%E9%98%B6%E6%9B%B2%E7%8E%874-%E4%BA%8C%E9%98%B6%E6%B3%B0%E5%8B%92%E5%B1%95%E5%BC%80-logit%E7%A9%BA%E9%97%B4-%E6%A6%82%E7%8E%87%E7%A9%BA%E9%97%B4-%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/"
+      },
+      {
+        "id": "D01",
+        "title": "概率论与协方差",
+        "url": "https://github.com/zuti666/Data-Science-Notes/blob/302b3041f256192347795fc615a21b100c912bf8/0.math/1.CS229/markdown/2.CS229-Prob.md"
+      }
+    ],
+    "routes": [
+      {
+        "hash": "math-5",
+        "name": "数学路线",
+        "title": "Fisher 对谁取平均"
+      },
+      {
+        "hash": "research-6",
+        "name": "研究路线",
+        "title": "历史保护约束了什么"
+      }
+    ],
+    "html": "<p>同一模型、同一输入、同一个参数点上，三种常被称作 Fisher 的量也可能给出不同判断。先标明标签来源与平均顺序。</p>\n<h3 id=\"在什么条件下等于-ggn\">在什么条件下等于 GGN</h3>\n<p>对于 softmax 分类负对数似然，固定 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>x</mi><annotation encoding=\"application/x-tex\">x</annotation></semantics></math> 并从当前模型抽取类别 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>Y</mi><annotation encoding=\"application/x-tex\">Y</annotation></semantics></math>。记 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msub><mi mathvariant=\"bold-italic\">𝒆</mi><mi>Y</mi></msub><annotation encoding=\"application/x-tex\">\\mathbf e_Y</annotation></semantics></math> 为独热向量。逐样本梯度是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>J</mi><mi>⊤</mi></msup><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>p</mi><mo>−</mo><msub><mi mathvariant=\"bold-italic\">𝒆</mi><mi>Y</mi></msub><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><annotation encoding=\"application/x-tex\">J^\\top(p-\\mathbf e_Y)</annotation></semantics></math>，其中 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"double-struck\">𝔼</mi><mo stretchy=\"false\" form=\"prefix\">[</mo><msub><mi mathvariant=\"bold-italic\">𝒆</mi><mi>Y</mi></msub><mo stretchy=\"false\" form=\"postfix\">]</mo><mo>=</mo><mi>p</mi></mrow><annotation encoding=\"application/x-tex\">\\mathbb E[\\mathbf e_Y]=p</annotation></semantics></math> 且 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mrow><mi mathvariant=\"normal\">Cov</mi><mo>&#8289;</mo></mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><msub><mi mathvariant=\"bold-italic\">𝒆</mi><mi>Y</mi></msub><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">\\operatorname{Cov}(\\mathbf e_Y)=C</annotation></semantics></math>。第 04 篇中模型二阶项的系数在这个期望下为零。于是</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>F</mi><mi>x</mi></msub><mo>=</mo><msup><mi>J</mi><mi>⊤</mi></msup><mi>C</mi><mi>J</mi><mo>=</mo><msub><mi mathvariant=\"double-struck\">𝔼</mi><mrow><mi>Y</mi><mo>∼</mo><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>⋅</mi><mo stretchy=\"false\" form=\"prefix\">|</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></msub><mo stretchy=\"false\" form=\"prefix\">[</mo><msubsup><mi>∇</mi><mi>θ</mi><mn>2</mn></msubsup><mi>ℓ</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>Y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"false\" form=\"postfix\">]</mo><mo>,</mo><mspace width=\"2.0em\"></mspace><msub><mi>F</mi><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">l</mi></mrow></msub><mo>=</mo><msub><mi mathvariant=\"double-struck\">𝔼</mi><mi>x</mi></msub><mo stretchy=\"false\" form=\"prefix\">[</mo><msub><mi>F</mi><mi>x</mi></msub><mo stretchy=\"false\" form=\"postfix\">]</mo><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\nF_x=J^\\top C J=\\mathbb E_{Y\\sim p_\\theta(\\cdot|x)}[\\nabla_\\theta^2\\ell(x,Y)],\n\\qquad F_{\\mathrm{model}}=\\mathbb E_x[F_x].\n</annotation></semantics></math></p>\n<p>最后一项对指定的输入分布取平均，等于同一分布、同一参数坐标下以 logits 为中间变量的 GGN。实际观测到的标签未必服从当前模型的预测分布。</p>\n<h3 id=\"为什么批平均会丢失信息\">为什么批平均会丢失信息</h3>\n<p>对固定批次中的<strong>观测标签</strong>，令 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msub><mi>g</mi><mi>i</mi></msub><annotation encoding=\"application/x-tex\">g_i</annotation></semantics></math> 为逐样本负对数似然梯度，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover><mi>g</mi><mo accent=\"true\">‾</mo></mover><mo>=</mo><msup><mi>n</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>g</mi><mi>i</mi></msub></mrow><annotation encoding=\"application/x-tex\">\\bar g=n^{-1}\\sum_i g_i</annotation></semantics></math>。经验 Fisher 先取外积再平均。批梯度代理先平均再取外积。用 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mi>/</mi><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">1/n</annotation></semantics></math> 归一化二阶中心矩，得到</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>F</mi><mrow><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">p</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>g</mi><mi>i</mi></msub><msubsup><mi>g</mi><mi>i</mi><mi>⊤</mi></msubsup><mo>=</mo><munder><munder><mrow><mover><mi>g</mi><mo accent=\"true\">‾</mo></mover><msup><mover><mi>g</mi><mo accent=\"true\">‾</mo></mover><mi>⊤</mi></msup></mrow><mo accent=\"true\">⏟</mo></munder><msub><mi>F</mi><mrow><mi mathvariant=\"normal\">b</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">h</mi></mrow></msub></munder><mo>+</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy=\"false\" form=\"prefix\">(</mo><msub><mi>g</mi><mi>i</mi></msub><mo>−</mo><mover><mi>g</mi><mo accent=\"true\">‾</mo></mover><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><msub><mi>g</mi><mi>i</mi></msub><mo>−</mo><mover><mi>g</mi><mo accent=\"true\">‾</mo></mover><msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>⊤</mi></msup><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\nF_{\\mathrm{emp}}=\\frac1n\\sum_i g_i g_i^\\top\n=\\underbrace{\\bar g\\bar g^\\top}_{F_{\\mathrm{batch}}}+\n\\frac1n\\sum_i(g_i-\\bar g)(g_i-\\bar g)^\\top.\n</annotation></semantics></math></p>\n<p>取迹后，平均平方范数比均值的平方范数多出一个非负的离散度项。取 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>g</mi><mn>1</mn></msub><mo>=</mo><mi>v</mi></mrow><annotation encoding=\"application/x-tex\">g_1=v</annotation></semantics></math>、<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>g</mi><mn>2</mn></msub><mo>=</mo><mi>−</mi><mi>v</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">g_2=-v\\ne0</annotation></semantics></math>，两者分别为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\" form=\"postfix\">∥</mo><mi>v</mi><msup><mo stretchy=\"false\" form=\"postfix\">∥</mo><mn>2</mn></msup></mrow><annotation encoding=\"application/x-tex\">\\|v\\|^2</annotation></semantics></math> 与 0。</p>\n<h3 id=\"一个参数四个不同的数\">一个参数，四个不同的数</h3>\n<p>令二分类中类别 1 的概率为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>p</mi><mo>=</mo><mi>σ</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>t</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><annotation encoding=\"application/x-tex\">p=\\sigma(z(t))</annotation></semantics></math>，其中 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>z</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>t</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mrow><mi mathvariant=\"normal\">log</mi><mo>&#8289;</mo></mrow><mn>4</mn><mo>+</mo><mi>t</mi><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding=\"application/x-tex\">z(t)=\\log 4+t+t^2</annotation></semantics></math>。在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">t=0</annotation></semantics></math> 处，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.8</mn></mrow><annotation encoding=\"application/x-tex\">p=0.8</annotation></semantics></math>、<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>z</mi><mo>′</mo></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">z&#39;=1</annotation></semantics></math>、<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>z</mi><mo>″</mo></msup><mo>=</mo><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">z&#39;&#39;=2</annotation></semantics></math>。同一输入的两条观测标签分别是 0 和 1。对标签 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>y</mi><annotation encoding=\"application/x-tex\">y</annotation></semantics></math>，有</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>g</mi><mi>y</mi></msub><mo>=</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>p</mi><mo>−</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><msup><mi>z</mi><mo>′</mo></msup><mo>,</mo><mspace width=\"2.0em\"></mspace><msub><mi>H</mi><mi>y</mi></msub><mo>=</mo><mi>p</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><msup><mi>z</mi><mo>′</mo></msup><msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>p</mi><mo>−</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><msup><mi>z</mi><mo>″</mo></msup><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\ng_y=(p-y)z&#39;,\\qquad H_y=p(1-p)(z&#39;)^2+(p-y)z&#39;&#39;.\n</annotation></semantics></math></p>\n<ul>\n<li><strong>模型 Fisher 与 GGN</strong> 都是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.8</mn><mo>×</mo><mn>0.2</mn><mo>=</mo><mn>0.16</mn></mrow><annotation encoding=\"application/x-tex\">0.8\\times0.2=0.16</annotation></semantics></math>。模型给标签 0、1 的概率分别是 0.2、0.8。</li>\n<li><strong>经验 Fisher</strong> 给两条观测各一半权重，得到 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><msup><mn>0.8</mn><mn>2</mn></msup><mo>+</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>−</mi><mn>0.2</mn><msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mn>2</mn></msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><mn>0.34</mn></mrow><annotation encoding=\"application/x-tex\">(0.8^2+(-0.2)^2)/2=0.34</annotation></semantics></math>。</li>\n<li><strong>批梯度代理</strong> 先把梯度平均成 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mn>0.3</mn><annotation encoding=\"application/x-tex\">0.3</annotation></semantics></math>，再平方得到 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mn>0.09</mn><annotation encoding=\"application/x-tex\">0.09</annotation></semantics></math>。与经验 Fisher 相差 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mn>0.25</mn><annotation encoding=\"application/x-tex\">0.25</annotation></semantics></math>。</li>\n<li><strong>观测损失的平均 Hessian</strong> 为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>1.76</mn><mo>−</mo><mn>0.24</mn><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><mn>0.76</mn></mrow><annotation encoding=\"application/x-tex\">(1.76-0.24)/2=0.76</annotation></semantics></math>。若改用模型的标签概率加权，则 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.2</mn><mo>×</mo><mn>1.76</mn><mo>+</mo><mn>0.8</mn><mo>×</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>−</mi><mn>0.24</mn><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mn>0.16</mn></mrow><annotation encoding=\"application/x-tex\">0.2\\times1.76+0.8\\times(-0.24)=0.16</annotation></semantics></math>，恰好回到第 06 篇的信息等式。</li>\n</ul>\n<h3 id=\"不显式构造-fisher-的乘法\">不显式构造 Fisher 的乘法</h3>\n<p>计算 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>F</mi><mi>x</mi></msub><mi>v</mi></mrow><annotation encoding=\"application/x-tex\">F_x v</annotation></semantics></math> 时先用 JVP 得 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a</mi><mo>=</mo><mi>J</mi><mi>v</mi></mrow><annotation encoding=\"application/x-tex\">a=Jv</annotation></semantics></math>，再利用</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi><mo>=</mo><mi>C</mi><mi>a</mi><mo>=</mo><mi>p</mi><mo>⊙</mo><mi>a</mi><mo>−</mo><mi>p</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><msup><mi>p</mi><mi>⊤</mi></msup><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>,</mo><mspace width=\"2.0em\"></mspace><msub><mi>F</mi><mi>x</mi></msub><mi>v</mi><mo>=</mo><msup><mi>J</mi><mi>⊤</mi></msup><mi>b</mi><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\nb=Ca=p\\odot a-p(p^\\top a),\\qquad F_xv=J^\\top b.\n</annotation></semantics></math></p>\n<p>最后一步可用 VJP 完成。中间的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>C</mi><mi>a</mi></mrow><annotation encoding=\"application/x-tex\">Ca</annotation></semantics></math> 可以单独验算。令 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>p</mi><mo>=</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>2</mn><msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>⊤</mi></msup></mrow><annotation encoding=\"application/x-tex\">p=(1/2,1/2)^\\top</annotation></semantics></math>，则 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>C</mi><mn mathvariant=\"bold\">𝟏</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">C\\mathbf 1=0</annotation></semantics></math>，而 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>C</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>⊤</mi></msup><mo>=</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo>,</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>4</mn><msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>⊤</mi></msup></mrow><annotation encoding=\"application/x-tex\">C(1,0)^\\top=(1/4,-1/4)^\\top</annotation></semantics></math>。只检查最终结果有时会漏掉错误，因为左乘 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msup><mi>J</mi><mi>⊤</mi></msup><annotation encoding=\"application/x-tex\">J^\\top</annotation></semantics></math> 可能恰好把中间误差消掉。</p>\n"
+  },
+  {
+    "id": "08",
+    "title": "从乘幂法到 HVP，估计的到底是哪一种曲率",
+    "series": "数值分析与优化",
+    "nodes": [
+      "M03",
+      "M06",
+      "M09",
+      "M15",
+      "M16",
+      "M17",
+      "C04"
+    ],
+    "src": [
+      "O11",
+      "O10",
+      "O06",
+      "O20",
+      "O21",
+      "N40",
+      "N42"
+    ],
+    "date": "2026-12-13",
+    "refs": [
+      {
+        "id": "O11",
+        "title": "幂法与谱半径",
+        "url": "https://github.com/zuti666/numerical-analysis-method/blob/361aa0638ef8ea0197d10f49b3bba41412010f5f/1%E7%9F%A9%E9%98%B5%E7%89%B9%E5%BE%81%E9%87%8F/5%E7%9F%A9%E9%98%B5%E7%89%B9%E5%BE%81%E5%80%BC%E5%92%8C%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F/%E4%B9%98%E5%B9%82%E6%B3%95/ChengMi.m"
+      },
+      {
+        "id": "O10",
+        "title": "谱条件数",
+        "url": "https://github.com/zuti666/numerical-analysis-method/blob/361aa0638ef8ea0197d10f49b3bba41412010f5f/1%E7%9F%A9%E9%98%B5%E7%89%B9%E5%BE%81%E9%87%8F/4%E7%9F%A9%E9%98%B5%E7%9A%84%E6%9D%A1%E4%BB%B6%E6%95%B0/PuTiaoJianShu.m"
+      },
+      {
+        "id": "O06",
+        "title": "BFGS 拟 Newton 更新",
+        "url": "https://github.com/zuti666/Optimization_Algorithm/blob/eff382cf092ebe7e669d6f8a0fcbe5e1b4816df3/2%E6%97%A0%E7%BA%A6%E6%9D%9F%E6%9C%80%E4%BC%98%E5%8C%96%E6%96%B9%E6%B3%95/4%E6%8B%9F%E7%89%9B%E9%A1%BF%E6%B3%95/BFGS.m"
+      },
+      {
+        "id": "O20",
+        "title": "求根中的 Newton 法",
+        "url": "https://github.com/zuti666/numerical-analysis-method/blob/361aa0638ef8ea0197d10f49b3bba41412010f5f/6%E9%9D%9E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%9A%84%E6%95%B0%E5%80%BC%E6%96%B9%E6%B3%95/%E7%89%9B%E9%A1%BF%E8%BF%AD%E4%BB%A3%E6%B3%95/Newton.m"
+      },
+      {
+        "id": "O21",
+        "title": "Broyden 与非线性系统",
+        "url": "https://github.com/zuti666/numerical-analysis-method/blob/361aa0638ef8ea0197d10f49b3bba41412010f5f/7%E9%9D%9E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84/Broyden%E6%B3%95/Broyden2.m"
+      },
+      {
+        "id": "N40",
+        "title": "Hessian Matrix  Analyse",
+        "url": "https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/LLM/Hessian%20Matrix%20%20Analyse.md"
+      },
+      {
+        "id": "N42",
+        "title": "数学基础总结",
+        "url": "https://github.com/zuti666/zuti666.github.io/blob/729cf83a7a5dc0b923dcdab7f43521691f1600af/_posts/LLM/%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80%E6%80%BB%E7%BB%93.md"
+      }
+    ],
+    "routes": [
+      {
+        "hash": "math-6",
+        "name": "数学路线",
+        "title": "从局部量到实际位移"
+      },
+      {
+        "hash": "research-5",
+        "name": "研究路线",
+        "title": "多大的一步才算安全"
+      }
+    ],
+    "html": "<p>一段程序输出“最大特征值”时，它保留了符号吗？乘幂法可以用绝对值最大的分量做带符号的归一化。若唯一模最大的特征值为负，方向可以稳定，估计值仍为负。只取向量长度就会丢掉这个信息。</p>\n<h3 id=\"从显式矩阵到算子\">从显式矩阵到算子</h3>\n<p>给定实对称 Hessian <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>H</mi><annotation encoding=\"application/x-tex\">H</annotation></semantics></math>，若初始向量在主特征方向上有非零投影，且最大模特征值严格占优，则重复施加 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>H</mi><annotation encoding=\"application/x-tex\">H</annotation></semantics></math> 后该方向将主导迭代。Rayleigh 商 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>v</mi><mi>⊤</mi></msup><mi>H</mi><mi>v</mi><mi>/</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><msup><mi>v</mi><mi>⊤</mi></msup><mi>v</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><annotation encoding=\"application/x-tex\">v^\\top Hv/(v^\\top v)</annotation></semantics></math> 保留符号。Lanczos 方法则可以从投影矩阵的两端分别估计最大、最小代数特征值。</p>\n<p><strong>残差小就找到谱的端点了吗？</strong> 取单位向量 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>v</mi><annotation encoding=\"application/x-tex\">v</annotation></semantics></math> 和近似特征值 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>μ</mi><annotation encoding=\"application/x-tex\">\\mu</annotation></semantics></math>。把 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>v</mi><annotation encoding=\"application/x-tex\">v</annotation></semantics></math> 在正交特征基下展开，可得</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><munder><mi mathvariant=\"normal\">min</mi><mi>i</mi></munder><mo stretchy=\"false\" form=\"prefix\">|</mo><msub><mi>λ</mi><mi>i</mi></msub><mo>−</mo><mi>μ</mi><mo stretchy=\"false\" form=\"prefix\">|</mo><mo>≤</mo><mo stretchy=\"false\" form=\"postfix\">∥</mo><mi>H</mi><mi>v</mi><mo>−</mo><mi>μ</mi><mi>v</mi><msub><mo stretchy=\"false\" form=\"postfix\">∥</mo><mn>2</mn></msub><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\n\\min_i|\\lambda_i-\\mu|\\le\\|Hv-\\mu v\\|_2.\n</annotation></semantics></math></p>\n<p>因此小残差保证附近有某个特征值。取 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>H</mi><mo>=</mo><mrow><mi mathvariant=\"normal\">diag</mi><mo>&#8289;</mo></mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>−</mi><mn>5</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><annotation encoding=\"application/x-tex\">H=\\operatorname{diag}(-5,1,3)</annotation></semantics></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>v</mi><mo>=</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>⊤</mi></msup></mrow><annotation encoding=\"application/x-tex\">v=(0,1,0)^\\top</annotation></semantics></math>，令 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">\\mu=1</annotation></semantics></math>，残差恰为零，但 1 既非最大代数特征值，也非最大模特征值。以这个 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>v</mi><annotation encoding=\"application/x-tex\">v</annotation></semantics></math> 开始的迭代看不到另两个方向。</p>\n<p>在深度网络上，常能求得 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>H</mi><mi>v</mi></mrow><annotation encoding=\"application/x-tex\">Hv</annotation></semantics></math>，但无法存下 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>H</mi><annotation encoding=\"application/x-tex\">H</annotation></semantics></math>。固定 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>v</mi><annotation encoding=\"application/x-tex\">v</annotation></semantics></math>，令 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>g</mi><mo>=</mo><mi>∇</mi><mi>L</mi></mrow><annotation encoding=\"application/x-tex\">g=\\nabla L</annotation></semantics></math>，则对光滑目标有</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>H</mi><mi>v</mi><mo>=</mo><msub><mi>∇</mi><mi>θ</mi></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><msup><mi>g</mi><mi>⊤</mi></msup><mi>v</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>≈</mo><mfrac><mrow><mi>g</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>θ</mi><mo>+</mo><mi>δ</mi><mi>v</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>−</mo><mi>g</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>θ</mi><mo>−</mo><mi>δ</mi><mi>v</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><mrow><mn>2</mn><mi>δ</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\nHv=\\nabla_\\theta(g^\\top v)\n\\approx\\frac{g(\\theta+\\delta v)-g(\\theta-\\delta v)}{2\\delta}.\n</annotation></semantics></math></p>\n<p>左右两侧重用同一批次、随机掩码与模型状态。改变 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>δ</mi><annotation encoding=\"application/x-tex\">\\delta</annotation></semantics></math>，将中心差分与自动微分 HVP 比较。过小的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>δ</mi><annotation encoding=\"application/x-tex\">\\delta</annotation></semantics></math> 会放大相消误差。若令 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>v</mi><annotation encoding=\"application/x-tex\">v</annotation></semantics></math> 随参数一起求导，会引入额外项。</p>\n<h3 id=\"一条容易混淆的连接\">一条容易混淆的连接</h3>\n<p>Newton 求根使用方程的 Jacobian。令方程为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>g</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>θ</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">g(\\theta)=0</annotation></semantics></math>，才得到优化中的 Hessian 线性系统。Broyden 与 BFGS 都利用割线信息，但约束和更新对象不同。求得一个驻点不保证找到了极小值。线搜索回答沿既定方向走多远，邻域探测半径回答在哪里取样。</p>\n<p><strong>一个精确算例。</strong> 对 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>θ</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><msup><mi>θ</mi><mi>⊤</mi></msup><mi>H</mi><mi>θ</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">L(\\theta)=\\theta^\\top H\\theta/2</annotation></semantics></math> 和上面的对称矩阵，梯度是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>H</mi><mi>θ</mi></mrow><annotation encoding=\"application/x-tex\">H\\theta</annotation></semantics></math>。在精确算术下，任意非零 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>δ</mi><annotation encoding=\"application/x-tex\">\\delta</annotation></semantics></math> 的中心差分都等于 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>H</mi><mi>v</mi></mrow><annotation encoding=\"application/x-tex\">Hv</annotation></semantics></math>。这个恒等式检验矩阵向量积，无法证明某个方向达到了最大曲率。</p>\n"
+  },
+  {
+    "id": "09",
+    "title": "LoRA 限制了秩，为什么仍会改变优化几何",
+    "series": "参数化",
+    "nodes": [
+      "M03",
+      "M04",
+      "M06",
+      "M08",
+      "M10",
+      "C03",
+      "C04"
+    ],
+    "src": [
+      "N11",
+      "N15",
+      "N38",
+      "N59",
+      "A33",
+      "O14"
+    ],
+    "date": "2026-12-13",
+    "refs": [
+      {
+        "id": "N11",
+        "title": "Rethink Optimizer · LoRA 与随机扰动",
+        "url": "/2025/03/10/ContinualLearning-6-Rethink-Optimer/"
+      },
+      {
+        "id": "N15",
+        "title": "Continual Learning  7 SAM-LoRA",
+        "url": "/2025/05/03/ContinualLearning-6-Rethink-SAM-LoRA/"
+      },
+      {
+        "id": "N38",
+        "title": "Paper Reading 16 LLM finetuning and forgetting - 5 Orthogonal subspace",
+        "url": "/2025/01/08/Paper-Reading-Note-18-LLM-fintuning-and-forgetting-5-Orthogonal-subspace/"
+      },
+      {
+        "id": "N59",
+        "title": "二阶曲率三 权重二阶泰勒展开",
+        "url": "/2025/09/12/%E7%90%86%E8%A7%A3%E4%BA%8C%E9%98%B6%E6%9B%B2%E7%8E%873-%E6%9D%83%E9%87%8D-%E4%BA%8C%E9%98%B6%E6%B3%B0%E5%8B%92%E5%B1%95%E5%BC%80/"
+      },
+      {
+        "id": "A33",
+        "title": "线性变换与谱",
+        "url": "https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B07%20%20%E7%BA%BF%E6%80%A7%E5%8F%98%E6%8D%A2.md"
+      },
+      {
+        "id": "O14",
+        "title": "奇异值分解与线性求解",
+        "url": "https://github.com/zuti666/numerical-analysis-method/blob/361aa0638ef8ea0197d10f49b3bba41412010f5f/5%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84%E6%B1%82%E8%A7%A3/%E5%A5%87%E5%BC%82%E5%80%BC%E5%88%86%E8%A7%A3%E6%B3%95/li6_11.m"
+      }
+    ],
+    "routes": [
+      {
+        "hash": "math-6",
+        "name": "数学路线",
+        "title": "从局部量到实际位移"
+      },
+      {
+        "hash": "research-4",
+        "name": "研究路线",
+        "title": "同一预测为何走向不同"
+      }
+    ],
+    "html": "<p>以 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>W</mi><mo>=</mo><msub><mi>W</mi><mn>0</mn></msub><mo>+</mo><mi>s</mi><mi>B</mi><mi>A</mi></mrow><annotation encoding=\"application/x-tex\">W=W_0+sBA</annotation></semantics></math> 为例。缩放 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>s</mi><annotation encoding=\"application/x-tex\">s</annotation></semantics></math> 固定，适配矩阵的秩不超过内部维数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>r</mi><annotation encoding=\"application/x-tex\">r</annotation></semantics></math>。这句话不限制非零奇异值有多大，也没有唯一确定两个因子。</p>\n<h3 id=\"两个等价起点\">两个等价起点</h3>\n<p>对任意可逆 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>Q</mi><annotation encoding=\"application/x-tex\">Q</annotation></semantics></math>，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>B</mi><mi>Q</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><msup><mi>Q</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>A</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>B</mi><mi>A</mi></mrow><annotation encoding=\"application/x-tex\">(BQ)(Q^{-1}A)=BA</annotation></semantics></math>。在损失仅通过 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>W</mi><annotation encoding=\"application/x-tex\">W</annotation></semantics></math> 依赖两个因子的条件下，记 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>G</mi><mo>=</mo><msub><mi>∇</mi><mi>W</mi></msub><mi>L</mi></mrow><annotation encoding=\"application/x-tex\">G=\\nabla_W L</annotation></semantics></math>。链式法则给出</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>g</mi><mi>A</mi></msub><mo>=</mo><mi>s</mi><msup><mi>B</mi><mi>⊤</mi></msup><mi>G</mi><mo>,</mo><mspace width=\"2.0em\"></mspace><msub><mi>g</mi><mi>B</mi></msub><mo>=</mo><mi>s</mi><mi>G</mi><msup><mi>A</mi><mi>⊤</mi></msup><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\ng_A=sB^\\top G,\\qquad g_B=sGA^\\top .\n</annotation></semantics></math></p>\n<p>设两因子同步采用相同学习率做普通 SGD。保留一阶项可得</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>δ</mi><mi>W</mi><mo>=</mo><mi>−</mi><mi>η</mi><msup><mi>s</mi><mn>2</mn></msup><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>B</mi><msup><mi>B</mi><mi>⊤</mi></msup><mi>G</mi><mo>+</mo><mi>G</mi><msup><mi>A</mi><mi>⊤</mi></msup><mi>A</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>+</mo><mi>O</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><msup><mi>η</mi><mn>2</mn></msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\n\\delta W=-\\eta s^2(BB^\\top G+GA^\\top A)+O(\\eta^2).\n</annotation></semantics></math></p>\n<p>在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>B</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">B=0</annotation></semantics></math> 处，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>g</mi><mi>A</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">g_A=0</annotation></semantics></math>，非零因子 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>A</mi><annotation encoding=\"application/x-tex\">A</annotation></semantics></math> 已经通过 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>G</mi><msup><mi>A</mi><mi>⊤</mi></msup><mi>A</mi></mrow><annotation encoding=\"application/x-tex\">GA^\\top A</annotation></semantics></math> 决定首步。将 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>A</mi><annotation encoding=\"application/x-tex\">A</annotation></semantics></math> 乘以标量 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>c</mi><annotation encoding=\"application/x-tex\">c</annotation></semantics></math>，首步有效位移乘以 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msup><mi>c</mi><mn>2</mn></msup><annotation encoding=\"application/x-tex\">c^2</annotation></semantics></math>。两因子均非零后，两个方向分量的相对权重也可能变化。</p>\n<h3 id=\"同样的长度不同的方向\">同样的长度，不同的方向</h3>\n<p>令 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>w</mi><mo>=</mo><mi>b</mi><mi>a</mi></mrow><annotation encoding=\"application/x-tex\">w=ba</annotation></semantics></math>、<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>L</mi><mo>=</mo><msup><mi>w</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">L=w^2/2</annotation></semantics></math>、<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a</mi><mo>=</mo><mi>c</mi></mrow><annotation encoding=\"application/x-tex\">a=c</annotation></semantics></math>、<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi><mo>=</mo><mn>1</mn><mi>/</mi><mi>c</mi></mrow><annotation encoding=\"application/x-tex\">b=1/c</annotation></semantics></math>。初始 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>w</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">w=1</annotation></semantics></math>，同步更新得到 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>w</mi><mo>′</mo></msup><mo>=</mo><mn>1</mn><mo>−</mo><mi>η</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><msup><mi>c</mi><mn>2</mn></msup><mo>+</mo><msup><mi>c</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>+</mo><msup><mi>η</mi><mn>2</mn></msup></mrow><annotation encoding=\"application/x-tex\">w&#39;=1-\\eta(c^2+c^{-2})+\\eta^2</annotation></semantics></math>。在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding=\"application/x-tex\">\\eta=0.1</annotation></semantics></math> 时，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">c=1</annotation></semantics></math> 与 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>c</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">c=2</annotation></semantics></math> 分别得到 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mn>0.81</mn><annotation encoding=\"application/x-tex\">0.81</annotation></semantics></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mn>0.585</mn><annotation encoding=\"application/x-tex\">0.585</annotation></semantics></math>。由此排除“相同预测必然带来相同因子 SGD 轨迹”的全称判断。</p>\n<p>标量例子主要显示步长差异。再取 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">s=1</annotation></semantics></math>、<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>W</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">W_0=0</annotation></semantics></math>、<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>B</mi><mo>=</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>1</mn><mi>/</mi><mi>c</mi><mo>,</mo><mn>0</mn><msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>⊤</mi></msup></mrow><annotation encoding=\"application/x-tex\">B=(1/c,0)^\\top</annotation></semantics></math>、<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo>,</mo><mn>0</mn><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><annotation encoding=\"application/x-tex\">A=(c,0)</annotation></semantics></math>，损失为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\" form=\"postfix\">∥</mo><mi>B</mi><mi>A</mi><mo>−</mo><mi>T</mi><msubsup><mo stretchy=\"false\" form=\"postfix\">∥</mo><mi>F</mi><mn>2</mn></msubsup><mi>/</mi><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">\\|BA-T\\|_F^2/2</annotation></semantics></math>。直接展开一次同步更新可得</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>T</mi><mo>=</mo><mrow><mo stretchy=\"true\" form=\"prefix\">[</mo><mtable><mtr><mtd columnalign=\"center\" style=\"text-align: center\"><mn>1</mn></mtd><mtd columnalign=\"center\" style=\"text-align: center\"><mi>−</mi><mn>1</mn></mtd></mtr><mtr><mtd columnalign=\"center\" style=\"text-align: center\"><mi>−</mi><mn>1</mn></mtd><mtd columnalign=\"center\" style=\"text-align: center\"><mn>0</mn></mtd></mtr></mtable><mo stretchy=\"true\" form=\"postfix\">]</mo></mrow><mo>,</mo><mspace width=\"2.0em\"></mspace><mi mathvariant=\"normal\">Δ</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>B</mi><mi>A</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mrow><mo stretchy=\"true\" form=\"prefix\">[</mo><mtable><mtr><mtd columnalign=\"center\" style=\"text-align: center\"><mn>0</mn></mtd><mtd columnalign=\"center\" style=\"text-align: center\"><mi>−</mi><mi>η</mi><mi>/</mi><msup><mi>c</mi><mn>2</mn></msup></mtd></mtr><mtr><mtd columnalign=\"center\" style=\"text-align: center\"><mi>−</mi><mi>η</mi><msup><mi>c</mi><mn>2</mn></msup></mtd><mtd columnalign=\"center\" style=\"text-align: center\"><msup><mi>η</mi><mn>2</mn></msup></mtd></mtr></mtable><mo stretchy=\"true\" form=\"postfix\">]</mo></mrow><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\nT=\\begin{bmatrix}1&amp;-1\\\\-1&amp;0\\end{bmatrix},\n\\qquad \\Delta(BA)=\\begin{bmatrix}0&amp;-\\eta/c^2\\\\-\\eta c^2&amp;\\eta^2\\end{bmatrix}.\n</annotation></semantics></math></p>\n<p>取 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding=\"application/x-tex\">\\eta=0.1</annotation></semantics></math>。当 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>c</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">c=2</annotation></semantics></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">c=1/2</annotation></semantics></math> 时，两次位移互为转置，Frobenius 范数均约为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mn>0.401</mn><annotation encoding=\"application/x-tex\">0.401</annotation></semantics></math>，方向余弦却只有约 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mn>0.125</mn><annotation encoding=\"application/x-tex\">0.125</annotation></semantics></math>。由于目标矩阵对称，两次更新后的损失仍然相等。方向不同能否影响任务表现，还取决于损失的几何结构。</p>\n<p><strong>换一个输入分布会怎样？</strong> 上面的损失把两列误差等权相加。若目标分布只出现 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>=</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>⊤</mi></msup></mrow><annotation encoding=\"application/x-tex\">x=(1,0)^\\top</annotation></semantics></math>，则平方损失 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\" form=\"postfix\">∥</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>B</mi><mi>A</mi><mo>−</mo><mi>T</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>x</mi><msubsup><mo stretchy=\"false\" form=\"postfix\">∥</mo><mn>2</mn><mn>2</mn></msubsup><mi>/</mi><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">\\|(BA-T)x\\|_2^2/2</annotation></semantics></math> 只看第一列。更新后两种分解对应的损失分别为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>1</mn><mo>−</mo><mn>0.4</mn><msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo>=</mo><mn>0.18</mn></mrow><annotation encoding=\"application/x-tex\">(1-0.4)^2/2=0.18</annotation></semantics></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>1</mn><mo>−</mo><mn>0.025</mn><msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo>≈</mo><mn>0.4753</mn></mrow><annotation encoding=\"application/x-tex\">(1-0.025)^2/2\\approx0.4753</annotation></semantics></math>。训练目标取值相同，换到这个分布上的风险就可以不同。</p>\n"
+  },
+  {
+    "id": "10",
+    "title": "从沿途梯度能量到持续学习中的历史保护",
+    "series": "Fisher 与持续学习",
+    "nodes": [
+      "M02",
+      "M06",
+      "M07",
+      "M10",
+      "M19",
+      "C05"
+    ],
+    "src": [
+      "N55",
+      "N61",
+      "N14",
+      "A37",
+      "O22",
+      "O23",
+      "D07"
+    ],
+    "date": "2026-12-13",
+    "refs": [
+      {
+        "id": "N55",
+        "title": "Fisher 信息矩阵 1",
+        "url": "/2025/03/30/Finsher%E4%BF%A1%E6%81%AF%E7%9F%A9%E9%98%B5/"
+      },
+      {
+        "id": "N61",
+        "title": "Fisher 信息矩阵 2",
+        "url": "/2025/09/13/Finsher%E4%BF%A1%E6%81%AF%E7%9F%A9%E9%98%B52/"
+      },
+      {
+        "id": "N14",
+        "title": "From Begin Math · PAC-Bayes",
+        "url": "/2025/05/15/ContinualLearning-8-From-Begin-Math/"
+      },
+      {
+        "id": "A37",
+        "title": "一元积分",
+        "url": "https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A63%20%E4%B8%80%E5%85%83%E5%87%BD%E6%95%B0%E7%A7%AF%E5%88%86%E5%AD%A6.md"
+      },
+      {
+        "id": "O22",
+        "title": "复合 Simpson 求积",
+        "url": "https://github.com/zuti666/numerical-analysis-method/blob/361aa0638ef8ea0197d10f49b3bba41412010f5f/7%E9%9D%9E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84/8%E6%95%B0%E5%80%BC%E7%A7%AF%E5%88%86/%E5%A4%8D%E5%90%88%E8%BE%9B%E6%99%AE%E6%A3%AE%E6%B1%82%E7%A7%AF/Simpson.m"
+      },
+      {
+        "id": "O23",
+        "title": "Romberg 求积",
+        "url": "https://github.com/zuti666/numerical-analysis-method/blob/361aa0638ef8ea0197d10f49b3bba41412010f5f/7%E9%9D%9E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84/8%E6%95%B0%E5%80%BC%E7%A7%AF%E5%88%86/%E9%BE%99%E8%B4%9D%E6%A0%BC%E6%B1%82%E7%A7%AF/romberg.m"
+      },
+      {
+        "id": "D07",
+        "title": "数值积分",
+        "url": "https://github.com/zuti666/Data-Science-Notes/blob/302b3041f256192347795fc615a21b100c912bf8/4.scipy/5.scipy-integrate.ipynb"
+      }
+    ],
+    "routes": [
+      {
+        "hash": "math-6",
+        "name": "数学路线",
+        "title": "从局部量到实际位移"
+      },
+      {
+        "hash": "research-6",
+        "name": "研究路线",
+        "title": "历史保护约束了什么"
+      }
+    ],
+    "html": "<p>两次训练可以抵达同一个终点，却在途中经历完全不同的损失。只关心最后的旧任务损失时，连接两个端点的直线就足够。若要约束中途的每一次变化，还需要知道实际经过了哪些位置。</p>\n<h3 id=\"哪一步引入了-fisher\">哪一步引入了 Fisher</h3>\n<p>固定一批旧任务样本，令 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>L</mi><annotation encoding=\"application/x-tex\">L</annotation></semantics></math> 为它们的平均负对数似然，并假设它在所讨论的区域内连续可微。由第 07 篇的二阶矩分解，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\" form=\"postfix\">∥</mo><mi>∇</mi><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><msubsup><mo stretchy=\"false\" form=\"postfix\">∥</mo><mn>2</mn><mn>2</mn></msubsup><mo>≤</mo><mrow><mi mathvariant=\"normal\">tr</mi><mo>&#8289;</mo></mrow><msub><mi>F</mi><mrow><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">p</mi></mrow></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\|\\nabla L(u)\\|_2^2\\le\\operatorname{tr}F_{\\mathrm{emp}}(u)</annotation></semantics></math>。沿两端点间的线段 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>u</mi><mi>t</mi></msub><mo>=</mo><mi>θ</mi><mo>+</mo><mi>t</mi><mi>d</mi></mrow><annotation encoding=\"application/x-tex\">u_t=\\theta+td</annotation></semantics></math> 积分，由 Cauchy–Schwarz 不等式得到</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\" form=\"prefix\">|</mo><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>θ</mi><mo>+</mo><mi>d</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>−</mo><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>θ</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"false\" form=\"prefix\">|</mo><mo>≤</mo><mo stretchy=\"false\" form=\"postfix\">∥</mo><mi>d</mi><msub><mo stretchy=\"false\" form=\"postfix\">∥</mo><mn>2</mn></msub><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msqrt><mrow><mrow><mi mathvariant=\"normal\">tr</mi><mo>&#8289;</mo></mrow><msub><mi>F</mi><mrow><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">p</mi></mrow></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><msub><mi>u</mi><mi>t</mi></msub><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></msqrt><mspace width=\"0.167em\"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\n|L(\\theta+d)-L(\\theta)|\n\\le \\|d\\|_2 \\int_0^1\\sqrt{\\operatorname{tr}F_{\\mathrm{emp}}(u_t)}\\,dt.\n</annotation></semantics></math></p>\n<p>令 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi mathvariant=\"script\">ℛ</mi><annotation encoding=\"application/x-tex\">\\mathcal R</annotation></semantics></math> 为以 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>θ</mi><annotation encoding=\"application/x-tex\">\\theta</annotation></semantics></math> 为中心、半径 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>r</mi><annotation encoding=\"application/x-tex\">r</annotation></semantics></math> 的闭球内经验 Fisher 迹的有限上确界。若 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\" form=\"postfix\">∥</mo><mi>d</mi><msub><mo stretchy=\"false\" form=\"postfix\">∥</mo><mn>2</mn></msub><mo>≤</mo><mi>r</mi></mrow><annotation encoding=\"application/x-tex\">\\|d\\|_2\\le r</annotation></semantics></math>，则整条线段都在球内，故 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\" form=\"prefix\">|</mo><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>θ</mi><mo>+</mo><mi>d</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>−</mo><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>θ</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><msup><mo stretchy=\"false\" form=\"prefix\">|</mo><mn>2</mn></msup><mo>≤</mo><msup><mi>r</mi><mn>2</mn></msup><mi mathvariant=\"script\">ℛ</mi></mrow><annotation encoding=\"application/x-tex\">|L(\\theta+d)-L(\\theta)|^2\\le r^2\\mathcal R</annotation></semantics></math>。这个端点界允许实际训练曾经离开球。有限个采样点的最大值一般只能给出 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi mathvariant=\"script\">ℛ</mi><annotation encoding=\"application/x-tex\">\\mathcal R</annotation></semantics></math> 的下界。</p>\n<h3 id=\"实际轨迹可能绕远\">实际轨迹可能绕远</h3>\n<p>令 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>γ</mi><annotation encoding=\"application/x-tex\">\\gamma</annotation></semantics></math> 为连接同一对端点的分段连续可微曲线。沿它累计损失的绝对变化，得到</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mo stretchy=\"false\" form=\"prefix\">|</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>L</mi><mo>∘</mo><mi>γ</mi><msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>′</mo></msup><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>t</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"false\" form=\"prefix\">|</mo><mspace width=\"0.167em\"></mspace><mi>d</mi><mi>t</mi><mo>≤</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mo stretchy=\"false\" form=\"postfix\">∥</mo><msup><mi>γ</mi><mo>′</mo></msup><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>t</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><msub><mo stretchy=\"false\" form=\"postfix\">∥</mo><mn>2</mn></msub><msqrt><mrow><mrow><mi mathvariant=\"normal\">tr</mi><mo>&#8289;</mo></mrow><msub><mi>F</mi><mrow><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">p</mi></mrow></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>γ</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>t</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></msqrt><mspace width=\"0.167em\"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\n\\int_0^1 |(L\\circ\\gamma)&#39;(t)|\\,dt\n\\le \\int_0^1 \\|\\gamma&#39;(t)\\|_2\n\\sqrt{\\operatorname{tr}F_{\\mathrm{emp}}(\\gamma(t))}\\,dt.\n</annotation></semantics></math></p>\n<p>若整条轨迹留在球内，右侧至多为弧长乘以 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msqrt><mi mathvariant=\"script\">ℛ</mi></msqrt><annotation encoding=\"application/x-tex\">\\sqrt{\\mathcal R}</annotation></semantics></math>。弧长可能远大于端点距离。例如，沿 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><msup><mi>u</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">L(u)=u^2/2</annotation></semantics></math> 从 0 走到 2 再回到 0，端点损失差为零，途中最高损失为 2，累计绝对变化为 4。损失界本身也无法直接给出准确率下降量。</p>\n<h3 id=\"三个不能直接替换的量\">三个不能直接替换的量</h3>\n<p>逐样本梯度的平均平方范数、批平均梯度的平方范数和批平均梯度的范数是三个对象。后两项单独排序时次序相同。若 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>L</mi><annotation encoding=\"application/x-tex\">L</annotation></semantics></math> 二阶连续可微，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>H</mi><mo>=</mo><msup><mi>∇</mi><mn>2</mn></msup><mi>L</mi></mrow><annotation encoding=\"application/x-tex\">H=\\nabla^2 L</annotation></semantics></math> 且 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover><mi>g</mi><mo accent=\"true\">‾</mo></mover><mo>=</mo><mi>∇</mi><mi>L</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">\\bar g=\\nabla L\\ne 0</annotation></semantics></math>，后两项的梯度分别为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mi>H</mi><mover><mi>g</mi><mo accent=\"true\">‾</mo></mover></mrow><annotation encoding=\"application/x-tex\">2H\\bar g</annotation></semantics></math> 与 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>H</mi><mover><mi>g</mi><mo accent=\"true\">‾</mo></mover><mi>/</mi><mo stretchy=\"false\" form=\"postfix\">∥</mo><mover><mi>g</mi><mo accent=\"true\">‾</mo></mover><msub><mo stretchy=\"false\" form=\"postfix\">∥</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">H\\bar g/\\|\\bar g\\|_2</annotation></semantics></math>。与任务损失加权求和时，系数不会自动匹配。换用模型 Fisher 也需另行论证，因为上面的不等式对观测标签成立。</p>\n"
+  },
+  {
+    "id": "11",
+    "title": "什么时候旧知识真的丢失了",
+    "series": "分类与检索",
+    "nodes": [
+      "M11",
+      "M12",
+      "M14",
+      "M24",
+      "C01",
+      "C02",
+      "C06"
+    ],
+    "src": [
+      "N05",
+      "N10",
+      "N26",
+      "N27",
+      "N35",
+      "N62",
+      "D10",
+      "D12"
+    ],
+    "date": "2026-12-13",
+    "refs": [
+      {
+        "id": "N05",
+        "title": "Paper Reading Note2---SDC-ADC-LDC",
+        "url": "/2024/09/20/Paper-Reading-Note-2-SDC-ADC-LDC/"
+      },
+      {
+        "id": "N10",
+        "title": "Paper Reading Note3---Continual Learning in Image Retrieval BCT",
+        "url": "/2024/09/27/Paper-Reading-Note-3-Continual-Learning-in-Image-Retrieva-BCT(AI)/"
+      },
+      {
+        "id": "N26",
+        "title": "Paper Reading 10 LLM- Continual Learning of Long Topic Sequences in Neural Information Retrieval",
+        "url": "/2024/12/01/Paper-Reading-Note-10-Continual-Learning-of-Long-Topic-Sequences-in-Neural-Information-Retrieval/"
+      },
+      {
+        "id": "N27",
+        "title": "Paper Reading 11 LLM- Studying Catastrophic Forgetting in Neural  Ranking Models",
+        "url": "/2024/12/01/Paper-Reading-Note-11-Studying-Catastrophic-Forgetting-in-Neural-Ranking-Modelsl/"
+      },
+      {
+        "id": "N35",
+        "title": "Paper Reading 16 LLM finetuning and forgetting - 2 Probing Performance SEQ*",
+        "url": "/2025/01/06/Paper-Reading-Note-16-LLM-fintuning-and-forgetting-2-SEQ/"
+      },
+      {
+        "id": "N62",
+        "title": "理解二阶曲率5 二阶泰勒展开 特征空间-logit空间-概率空间-损失函数",
+        "url": "/2025/09/13/%E7%90%86%E8%A7%A3%E4%BA%8C%E9%98%B6%E6%9B%B2%E7%8E%875-%E4%BA%8C%E9%98%B6%E6%B3%B0%E5%8B%92%E5%B1%95%E5%BC%80-%E7%89%B9%E5%BE%81%E7%A9%BA%E9%97%B4-logit%E7%A9%BA%E9%97%B4-%E6%A6%82%E7%8E%87%E7%A9%BA%E9%97%B4-%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/"
+      },
+      {
+        "id": "D10",
+        "title": "距离与近邻检索",
+        "url": "https://github.com/zuti666/Data-Science-Notes/blob/302b3041f256192347795fc615a21b100c912bf8/4.scipy/10.scipy-spatial.ipynb"
+      },
+      {
+        "id": "D12",
+        "title": "特征缩放与 TF-IDF",
+        "url": "https://github.com/zuti666/Data-Science-Notes/blob/302b3041f256192347795fc615a21b100c912bf8/9.feature-engineering/4.%E7%89%B9%E5%BE%81%E7%BC%A9%E6%94%BE%E7%9A%84%E6%95%88%E6%9E%9C%EF%BC%9A%E4%BB%8E%E8%AF%8D%E8%A2%8B%E5%88%B0_TF-IDF.ipynb"
+      }
+    ],
+    "routes": [
+      {
+        "hash": "math-7",
+        "name": "数学路线",
+        "title": "从分数到长期表现"
+      },
+      {
+        "hash": "research",
+        "name": "研究路线",
+        "title": "先确认模型学会了什么"
+      },
+      {
+        "hash": "research-2",
+        "name": "研究路线",
+        "title": "旧分数没变，谁赢了"
+      },
+      {
+        "hash": "research-3",
+        "name": "研究路线",
+        "title": "候选没变，查询变了"
+      }
+    ],
+    "html": "<p>假设一张旧图片的正确类别得分为 2.0，最强旧对手为 1.6。加入得分 2.1 的新类别后，预测发生翻转。所有旧分数都没有改变，这个例子已经足以否定“准确率降低必然意味着旧表示受损”。</p>\n<h3 id=\"固定分数改变候选\">固定分数，改变候选</h3>\n<p>对同一模型和相同旧样本，令 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msub><mi>A</mi><mi>R</mi></msub><annotation encoding=\"application/x-tex\">A_R</annotation></semantics></math> 为仅在旧类中预测的准确率，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msub><mi>A</mi><mi>F</mi></msub><annotation encoding=\"application/x-tex\">A_F</annotation></semantics></math> 为所有已见类上的准确率。在固定的全局并列次序下，全类预测正确必然蕴含受限预测正确，因此</p>\n<p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>A</mi><mi>R</mi></msub><mo>−</mo><msub><mi>A</mi><mi>F</mi></msub><mo>=</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mtext mathvariant=\"normal\">correct in old set</mtext><mo>,</mo><mspace width=\"0.222em\"></mspace><mtext mathvariant=\"normal\">incorrect in full set</mtext><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>.</mi></mrow><annotation encoding=\"application/x-tex\">\nA_R-A_F=P(\\text{correct in old set},\\ \\text{incorrect in full set}).\n</annotation></semantics></math></p>\n<p>若 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msub><mi>A</mi><mn>0</mn></msub><annotation encoding=\"application/x-tex\">A_0</annotation></semantics></math> 是相同旧样本、相同旧候选范围下的先前准确率，则总差可分成 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><msub><mi>A</mi><mn>0</mn></msub><mo>−</mo><msub><mi>A</mi><mi>R</mi></msub><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>+</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><msub><mi>A</mi><mi>R</mi></msub><mo>−</mo><msub><mi>A</mi><mi>F</mi></msub><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><annotation encoding=\"application/x-tex\">(A_0-A_R)+(A_R-A_F)</annotation></semantics></math>。后一项直接反映扩展候选的竞争。前一项可正可负，仍可能混合特征漂移与旧分类头变化。单看总差无法区分这两种来源。</p>\n<h3 id=\"固定候选改变查询\">固定候选，改变查询</h3>\n<p>在旧文档向量固定、采用点积评分时，单对正负文档的间隔变化为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"normal\">Δ</mi><mi>m</mi><mo>=</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><msup><mi>q</mi><mo>′</mo></msup><mo>−</mo><mi>q</mi><msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>⊤</mi></msup><mo stretchy=\"false\" form=\"prefix\">(</mo><msup><mi>d</mi><mo>+</mo></msup><mo>−</mo><msup><mi>d</mi><mo>−</mo></msup><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\Delta m=(q&#39;-q)^\\top(d^+-d^-)</annotation></semantics></math>。这给出从分类器问题到 QDC 的连接。取 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>d</mi><mo>+</mo></msup><mo>=</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>⊤</mi></msup></mrow><annotation encoding=\"application/x-tex\">d^+=(1,0)^\\top</annotation></semantics></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>d</mi><mo>−</mo></msup><mo>=</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>⊤</mi></msup></mrow><annotation encoding=\"application/x-tex\">d^-=(0,1)^\\top</annotation></semantics></math>。查询从 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>1</mn><mo>,</mo><mn>0.9</mn><msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>⊤</mi></msup></mrow><annotation encoding=\"application/x-tex\">(1,0.9)^\\top</annotation></semantics></math> 变到 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>0.9</mn><mo>,</mo><mn>1</mn><msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>⊤</mi></msup></mrow><annotation encoding=\"application/x-tex\">(0.9,1)^\\top</annotation></semantics></math>，间隔从 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mn>0.1</mn><annotation encoding=\"application/x-tex\">0.1</annotation></semantics></math> 变到 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>−</mi><mn>0.1</mn></mrow><annotation encoding=\"application/x-tex\">-0.1</annotation></semantics></math>，排序翻转。文档更多时，最强负例也可能更换，单对间隔不足以确定全库排序。</p>\n<p><strong>先看获取。</strong> 记 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msub><mi>a</mi><mrow><mi>t</mi><mo>,</mo><mi>i</mi></mrow></msub><annotation encoding=\"application/x-tex\">a_{t,i}</annotation></semantics></math> 为学完任务 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>t</mi><annotation encoding=\"application/x-tex\">t</annotation></semantics></math> 后对任务 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>i</mi><annotation encoding=\"application/x-tex\">i</annotation></semantics></math> 的准确率。均衡五分类中，两个模型的准确率分别从 20% 到 20%、从 90% 到 90%。两者的变化都是零，但第一个模型始终停留在随机猜测的期望水平。只看差值会丢掉首次学完时的表现 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msub><mi>a</mi><mrow><mi>i</mi><mo>,</mo><mi>i</mi></mrow></msub><annotation encoding=\"application/x-tex\">a_{i,i}</annotation></semantics></math>。</p>\n"
+  },
+  {
+    "id": "12",
+    "title": "从临时检索到可迁移的记忆",
+    "series": "记忆与迁移",
+    "nodes": [
+      "M05",
+      "M10",
+      "M12",
+      "M14",
+      "C01",
+      "C07",
+      "C08"
+    ],
+    "src": [
+      "N23",
+      "N28",
+      "N32",
+      "N35",
+      "A11",
+      "A13"
+    ],
+    "date": "2026-12-13",
+    "refs": [
+      {
+        "id": "N23",
+        "title": "Paper Reading 7 LLM-RAG(Retrieval-Augmented Generation)-survey",
+        "url": "/2024/11/27/Paper-Reading-Note-7-LLM-RAG/"
+      },
+      {
+        "id": "N28",
+        "title": "Paper Reading 12 LLM-IR-Transformer Memory as a Differentiable Search Index(DSI)",
+        "url": "/2024/12/02/Paper-Reading-Note-12-Transformer-Memory-as-a-Differentiable-Search-Index(DSI)/"
+      },
+      {
+        "id": "N32",
+        "title": "Paper Reading 14 RAG- knnLM",
+        "url": "/2025/01/02/Paper-Reading-Note-14-RAG-%E6%96%B9%E6%B3%95%E4%BB%8B%E7%BB%8D/"
+      },
+      {
+        "id": "N35",
+        "title": "Paper Reading 16 LLM finetuning and forgetting - 2 Probing Performance SEQ*",
+        "url": "/2025/01/06/Paper-Reading-Note-16-LLM-fintuning-and-forgetting-2-SEQ/"
+      },
+      {
+        "id": "A11",
+        "title": "参数估计与假设检验",
+        "url": "https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E4%BA%8C%E5%8F%82%E6%95%B0%E4%BC%B0%E8%AE%A1%E4%B8%8E%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C.md"
+      },
+      {
+        "id": "A13",
+        "title": "贝叶斯估计与决策",
+        "url": "https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E5%9B%9B%E8%B4%9D%E5%8F%B6%E6%96%AF%E4%BC%B0%E8%AE%A1.md"
+      }
+    ],
+    "routes": [
+      {
+        "hash": "math-7",
+        "name": "数学路线",
+        "title": "从分数到长期表现"
+      },
+      {
+        "hash": "research-7",
+        "name": "研究路线",
+        "title": "教师信号传递了什么"
+      },
+      {
+        "hash": "research-8",
+        "name": "研究路线",
+        "title": "有提示就算学会了吗"
+      }
+    ],
+    "html": "<p>智能体读到昨天的完整解法后成功，是复制了答案、学会了程序，还是获得了额外推理时间？三种解释可能给出相同的任务分数。</p>\n<h3 id=\"提示多可靠才值得用\">提示多可靠才值得用</h3>\n<p>假设一条有用的提示能让成功率提高 10 个百分点，一条误导性提示会让成功率降低 20 个百分点。若有用提示的比例为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>p</mi><annotation encoding=\"application/x-tex\">p</annotation></semantics></math>，平均变化为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>10</mn><mi>p</mi><mo>−</mo><mn>20</mn><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mn>30</mn><mi>p</mi><mo>−</mo><mn>20</mn></mrow><annotation encoding=\"application/x-tex\">10p-20(1-p)=30p-20</annotation></semantics></math> 个百分点。即便六成提示有用，平均成功率仍下降 2 个百分点。只有当 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">p&gt;2/3</annotation></semantics></math> 时，平均收益才为正。</p>\n<p>这些数字是算例的假设。平均收益取决于提示有用的概率，也取决于一次错误的代价。即使平均收益为正，智能体也可能只是每次都读到了正确答案。</p>\n<h3 id=\"存下答案与学会规则\">存下答案与学会规则</h3>\n<p>假设智能体昨天读到“钥匙放在最上面的抽屉里”。今天钥匙没动，重复这条提示就足以成功。明天换了房间，如何按顺序搜索、怎样避免反复打开同一抽屉，才是可能迁移的程序。若模型参数保持原样，缓存和外部信息也全部清空，先前的提示就没有通道继续影响同一输入下的预测分布。教师辅助下答对题目与学生独立作答也有类似区别。</p>\n<h3 id=\"多少次复用才值得\">多少次复用才值得</h3>\n<p>在成功率相同、单次成本稳定的简化设定中，写入成本为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>W</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">W&gt;0</annotation></semantics></math>，基线单次成本为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>B</mi><annotation encoding=\"application/x-tex\">B</annotation></semantics></math>，启用记忆后单次成本为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>R</mi><annotation encoding=\"application/x-tex\">R</annotation></semantics></math>。严格节省要求 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>N</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>B</mi><mo>−</mo><mi>R</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>&gt;</mo><mi>W</mi></mrow><annotation encoding=\"application/x-tex\">N(B-R)&gt;W</annotation></semantics></math>。当 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>W</mi><mo>=</mo><mn>120</mn><mo>,</mo><mi>B</mi><mo>=</mo><mn>12</mn><mo>,</mo><mi>R</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">W=120,B=12,R=8</annotation></semantics></math>，第 30 次持平，第 31 次开始节省。若 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>R</mi><mo>≥</mo><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">R\\ge B</annotation></semantics></math>，不存在有限回收次数。</p>\n<p><strong>有效期也会改变答案。</strong> 如果规则只能使用 20 次就过期，基线花费 240，使用记忆反而花费 280。若成功率也发生变化，每次尝试的成本与每次成功的成本便是两个不同的量。</p>\n"
+  },
+  {
+    "id": "13",
+    "title": "保留独立数学分支的理由",
+    "series": "独立数学",
+    "nodes": [
+      "M13",
+      "M14",
+      "M16",
+      "M18",
+      "M19",
+      "M20",
+      "M21",
+      "M22",
+      "M23"
+    ],
+    "src": [
+      "A20",
+      "A23",
+      "A24",
+      "A25",
+      "A27",
+      "A40",
+      "O17",
+      "O18",
+      "O24",
+      "D09"
+    ],
+    "date": "2026-12-13",
+    "refs": [
+      {
+        "id": "A20",
+        "title": "数理逻辑",
+        "url": "https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A61%20%20%20%20%E6%95%B0%E7%90%86%E9%80%BB%E8%BE%91.md"
+      },
+      {
+        "id": "A23",
+        "title": "组合计数",
+        "url": "https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A64%20%E7%BB%84%E5%90%88%E6%95%B0%E5%AD%A6.md"
+      },
+      {
+        "id": "A24",
+        "title": "图论",
+        "url": "https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A65%20%20%20%20%20%E5%9B%BE%E8%AE%BA.md"
+      },
+      {
+        "id": "A25",
+        "title": "初等数论",
+        "url": "https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A66%20%E5%88%9D%E7%AD%89%E6%95%B0%E8%AE%BA.md"
+      },
+      {
+        "id": "A27",
+        "title": "二次型与合同变换",
+        "url": "https://github.com/zuti666/MathBase/blob/5303ea341e99448d40757396f7a58dbc9547bd7d/%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0%205%20%20%E4%BA%8C%E6%AC%A1%E5%9E%8B.md"
+      },
+      {
+        "id": "A40",
+        "title": "模矩阵与可逆性",
+        "url": "https://github.com/zuti666/Cryptography/blob/964a20413a6fe7495b07565322ec37b690e883cd/2%E5%A4%9A%E8%A1%A8%E4%BB%A3%E6%8D%A2%E5%AF%86%E7%A0%81/MoNiJuZhen.m"
+      },
+      {
+        "id": "O17",
+        "title": "三次样条插值",
+        "url": "https://github.com/zuti666/numerical-analysis-method/blob/361aa0638ef8ea0197d10f49b3bba41412010f5f/3%E6%95%B0%E6%8D%AE%E6%8F%92%E5%80%BC/%E4%B8%89%E6%AC%A1%E6%A0%B7%E6%9D%A1%E6%8F%92%E5%80%BC/SanCiYangTiao.m"
+      },
+      {
+        "id": "O18",
+        "title": "加权多项式拟合",
+        "url": "https://github.com/zuti666/numerical-analysis-method/blob/361aa0638ef8ea0197d10f49b3bba41412010f5f/4%E6%9B%B2%E7%BA%BF%E6%8B%9F%E5%90%88/%E5%8A%A0%E6%9D%83%E6%9C%80%E5%B0%8F%E6%96%B9%E5%B7%AE%E6%8B%9F%E5%90%88/wlsfit.m"
+      },
+      {
+        "id": "O24",
+        "title": "常微分方程与 RK4",
+        "url": "https://github.com/zuti666/numerical-analysis-method/blob/361aa0638ef8ea0197d10f49b3bba41412010f5f/10%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E6%95%B0%E5%80%BC%E8%A7%A3/RK4/RK4.m"
+      },
+      {
+        "id": "D09",
+        "title": "信号与滤波",
+        "url": "https://github.com/zuti666/Data-Science-Notes/blob/302b3041f256192347795fc615a21b100c912bf8/4.scipy/6.scipy-signal.ipynb"
+      }
+    ],
+    "routes": [
+      {
+        "hash": "math-8",
+        "name": "数学路线",
+        "title": "选读 · 独立数学支线"
+      }
+    ],
+    "html": "<p>建立联系需要一个清楚的共同对象。若两个研究方向只共享术语，就先放在各自的数学路径上。以下三条支线可以独立阅读。</p>\n<h3 id=\"代数中的可逆性\">代数中的可逆性</h3>\n<p>实数域中方阵可逆等价于行列式非零。在模 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>m</mi><annotation encoding=\"application/x-tex\">m</annotation></semantics></math> 的剩余类环中，行列式必须是单位，即 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mrow><mi mathvariant=\"normal\">gcd</mi><mo>&#8289;</mo></mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mrow><mi mathvariant=\"normal\">det</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>,</mo><mi>m</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">\\gcd(\\det A,m)=1</annotation></semantics></math>。例如 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mi mathvariant=\"normal\">diag</mi><mo>&#8289;</mo></mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><annotation encoding=\"application/x-tex\">A=\\operatorname{diag}(2,1)</annotation></semantics></math> 在实数域上可逆，在模 6 意义下不可逆，因为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>3</mn><mo>,</mo><mn>0</mn><msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>⊤</mi></msup></mrow><annotation encoding=\"application/x-tex\">(3,0)^\\top</annotation></semantics></math> 与零向量有相同的像。这个例子连接高等代数、初等数论和密码学课程中的模矩阵习题。它不提供持续学习的实证结论。</p>\n<h3 id=\"从插值到拟合\">从插值到拟合</h3>\n<p>插值要求逐点通过指定数据，最小二乘拟合则允许残差。给定 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>,</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>,</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><annotation encoding=\"application/x-tex\">(0,0),(1,1),(2,0)</annotation></semantics></math>，二次插值多项式是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mi>x</mi><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding=\"application/x-tex\">2x-x^2</annotation></semantics></math>，常数最小二乘解为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">1/3</annotation></semantics></math>。两者在这三个点上表现如何，并不能决定谁在新样本上误差更小。</p>\n<p>若关心某个目标分布上的平均平方误差，可以用来自该分布、独立于拟合过程的测试样本估计它，无须先指定显式噪声模型。比如在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">x=3</annotation></semantics></math> 处，两个预测分别为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>−</mi><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">-3</annotation></semantics></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">1/3</annotation></semantics></math>。真实值取其中哪一个，就能改变优劣次序。若还要区分观测噪声与拟合偏差，则需要额外假设或重复观测。</p>\n<h3 id=\"图结构与信号\">图结构与信号</h3>\n<p>有向依赖图中的边表示先修关系。用于学习次序的子图应当无环，而相似关系和横向比较可以双向。对信号滤波，先标明时间轴、采样频率和保留的量。对一条训练曲线做平滑能辅助观察，无法把观察到的趋势变成优化机制的证明。</p>\n<p><strong>一个小例子。</strong> 对三个相邻观测 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0,9,0</annotation></semantics></math>，中心点的三点滑动平均为 3，中值为 0。仅凭这段序列，无法判断 9 是一次测量误差，还是确实发生过的短时变化。</p>\n"
+  }
+]

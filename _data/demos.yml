@@ -1,0 +1,47 @@
+- key: forgetting
+  listed: '2026-12-13'
+  topics: [M11, C02]
+  name: Class competition
+  zh_title: 新类别能改变旧样本的预测吗？
+  title: Can a new class change an old prediction?
+  prompt: "Keep both old scores fixed. Move the new class above the true class to flip the prediction."
+  inputs:
+    - { label: New class logit, min: 0, max: 4, step: 0.1, value: 2.1 }
+- key: lora
+  listed: '2026-12-13'
+  topics: [M08, C03]
+  name: LoRA scale
+  zh_title: 相同权重为何产生不同的更新？
+  title: Same weight, different step
+  prompt: "Start at w = 1 with factors c and 1/c. Both take one simultaneous SGD step at η = 0.1."
+  inputs:
+    - { label: Factor scale c, min: 0.5, max: 4, step: 0.1, value: 2 }
+- key: curvature
+  listed: '2026-12-13'
+  topics: [M06, C04]
+  name: Loss curvature
+  zh_title: 沿下降方向走一步，损失一定会下降吗？
+  title: Will a downhill step lower the loss?
+  prompt: "Start at zero on L(x) = 0.01x + ½kx². Move left by the selected step length."
+  inputs:
+    - { label: Curvature k, min: 0, max: 5, step: 0.1, value: 1 }
+    - { label: Step length, min: 0.01, max: 0.3, step: 0.01, value: 0.1 }
+- key: memory
+  listed: '2026-12-13'
+  topics: [M01, C08]
+  name: Memory relevance
+  zh_title: 提示有多大概率能帮上忙才值得用？
+  title: How often must a hint be useful?
+  prompt: "Assume a helpful hint adds 10 percentage points and a misleading one loses 20."
+  inputs:
+    - { label: Relevant hints (%), min: 0, max: 100, step: 1, value: 60 }
+- key: cost
+  listed: '2026-12-13'
+  topics: [M12, C08]
+  name: Reuse cost
+  zh_title: 记忆复用多少次才能回本？
+  title: When does memory pay for itself?
+  prompt: "Each baseline attempt costs 12 units. Writing a memory costs 120 once. Compare at equal success rates."
+  inputs:
+    - { label: Uses, min: 1, max: 150, step: 1, value: 30 }
+    - { label: Cost per use with memory, min: 2, max: 16, step: 1, value: 8 }

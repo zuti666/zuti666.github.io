@@ -51,10 +51,10 @@ function drawNetwork(active,mode){
  const points=Object.entries(pt).map(([id,[x,y]])=>{
   const name=id[0]==='M'?'math':'research',index=focusKeys[name].indexOf(id);
   const target=mode===name&&index!==-1?station(name,index):'#'+id;
-  const isRoute=index>=0, on=active===id;
+  const isRoute=index>=0, on=active===id&&(!filtered||!feedReady||lit.size>0||location.hash==='#'+id);
   const shape=name==='math'?'<circle class="bead" r="'+(isRoute?15:9)+'"/>':'<rect class="bead" width="30" height="30" rx="8" x="-15" y="-15"/>';
   return '<a href="'+target+'" data-node="'+id+'" class="vertex '+name+(on?' picked':'')+(isRoute?' numbered':'')+(close.includes(id)?' near':'')+
-    (mode&&name!==mode&&!on?' dim':'')+'" aria-label="'+id+' '+esc(N[id].name)+'"'+(on?' aria-current="true"':'')+'>'+
+    (mode&&name!==mode&&!on?' dim':'')+(filtered&&feedReady?(lit.has(id)?' hit':' unlit'):'')+'" aria-label="'+id+' '+esc(N[id].name)+'"'+(on?' aria-current="true"':'')+'>'+
     '<title>'+id+' · '+esc(N[id].name)+' — '+esc(N[id].q)+'</title><g transform="translate('+x+' '+y+')">'+
     '<rect x="-47" y="-21" width="94" height="61" fill="transparent"/>'+
     (on?'<circle class="halo" r="22"/>':'')+shape+
@@ -78,10 +78,17 @@ function nodePaper(id){
 function detail(n,mode,i){
  const id=n.id,name=id[0]==='M'?'math':'research',step=mode?routes[mode][i]:null;
  const related=lessons.filter(l=>l.nodes.includes(id)),direct=step?step.chapters.map(k=>chapters[k]):related;
+ if(filtered&&feedReady&&!lit.size&&!mode&&location.hash!=='#'+id){
+  return '<aside class="concept-card math" id="detail" tabindex="-1"><div class="concept-head"><h2>没有对应节点</h2><p>'+
+   (selectedPosts.length?'本次筛选的文章还没有数学或研究标签。仍可按日期阅读这些原文。':'没有符合这些条件的笔记。')+
+   '</p><p><a href="'+esc(notesUrl())+'">返回笔记筛选 ↗</a>　<a href="/atlas/">浏览完整图谱</a></p></div></aside>';
+ }
  const refs=n.src.filter(k=>!sources[k].post);
- const list=posts.filter(p=>p.topics.includes(id));
- const link=p=>'<a class="linked-note" href="'+esc(postUrl(p.url))+'"><time>'+p.date+'</time><span>'+esc(p.label||p.title)+'</span></a>';
- const preview=5;
+ const list=(filtered&&feedReady?selectedPosts:posts).filter(p=>p.topics.includes(id)&&(filtered||p.kind!=='chapter'));
+ const link=p=>'<div class="node-line"><a class="linked-note" href="'+esc(postUrl(p.url))+'"><time>'+p.date+'</time><span>'+esc(p.kind==='post'?p.label||p.title:p.title)+'</span></a>'+
+  (p.revision?'<a class="node-extra" href="'+esc(postUrl(p.url))+'#revision">修订 · '+esc(p.revision.summary)+' ↗</a>':'')+
+  (p.demo?'<a class="node-extra" href="'+esc(p.demo.url)+'">交互算例 ↗</a>':'')+'</div>';
+ const preview=4;
  const more=list.length>preview?'<details><summary>展开其余 '+(list.length-preview)+' 篇笔记</summary>'+list.slice(preview).map(link).join('')+'</details>':'';
 
  return '<aside class="concept-card '+name+'" id="detail" aria-label="当前节点和笔记" tabindex="-1">'+
@@ -89,10 +96,10 @@ function detail(n,mode,i){
    '<h2>'+esc(n.name)+'</h2><p class="guiding">'+esc(n.q)+'</p><p>'+esc(n.desc)+'</p>'+
    '<div class="equation">'+esc(n.eq)+'</div></div>'+
    '<div class="node-notes"><div class="title"><h3>相关笔记 <small>'+list.length+'</small></h3>'+
-   (list.length?'<button type="button" data-filter="'+id+'">在下方筛选 ↓</button>':'')+'</div>'+
+   '<a class="all-linked" href="'+esc(notesUrl({topic:id}))+'">查看全部并搜索 ↗</a></div>'+
    (list.length?'<div class="linked-list">'+list.slice(0,preview).map(link).join('')+more+'</div>':
-    '<p class="hint">暂无直接关联的博客文章。可以从专题推导和课程资料读起。</p>')+
-   '<h3>专题推导</h3>'+direct.map(c=>reading(c.id)).join('')+
+    '<p class="hint">'+(filtered?'本次筛选下没有关联笔记。':'暂无直接关联的原文，可从专题推导和课程资料读起。')+'</p>')+
+   (!filtered?'<h3>专题推导</h3>'+direct.map(c=>reading(c.id)).join(''):'')+
    (nodePaper(id)?'<p class="paper">'+nodePaper(id)+'</p>':'')+
    (refs.length?'<details><summary>课程材料与原始资料 · '+refs.length+'</summary>'+refs.map(k=>src(k)).join('')+'</details>':'')+
    '<details><summary>关系与自检</summary><p>'+esc(n.test)+'</p>'+tags(name==='math'?'直接先修':'数学依据',n.pre)+
@@ -118,5 +125,11 @@ function network(n,mode='',i=0){
   '<select id="jump" aria-label="定位知识点或研究问题">'+picker.map(x=>'<option value="'+x.id+'" '+(n.id===x.id?'selected':'')+'>'+x.id+' · '+esc(labels[x.id])+'</option>').join('')+'</select></div>'+
   drawNetwork(n.id,mode)+
   '<div class="legend"><span>编号实线 · 阅读顺序</span><span>细线 · 层内关系</span><span>虚线 · 跨层应用</span><a href="#matrix">关系矩阵 ↗</a></div></div>'+
-  directions(mode,i)+'</div>'+detail(n,mode,i)+'</div>';
+  directions(mode,i)+
+  '<form class="jump-search" id="jump-form" action="/blog/"><strong>在「'+esc(labels[n.id])+'」中查找</strong>'+
+  '<input type="hidden" name="topic" value="'+n.id+'">'+
+  '<input name="q" type="search" placeholder="关键词" aria-label="笔记关键词" value="'+esc(state.q)+'">'+
+  '<input name="title" type="search" placeholder="标题" aria-label="笔记标题" value="'+esc(state.title)+'">'+
+  '<input name="month" type="month" aria-label="笔记月份" value="'+esc(state.month)+'">'+
+  '<button>查笔记 ↗</button></form></div>'+detail(n,mode,i)+'</div>';
 }

@@ -40,12 +40,11 @@ nav{gap:0 23px}nav a{margin:0;font-size:14px}
 </style></head>
 <body>
 <header>
-<div class="top"><a class="brand" href="/">Liying Wang</a><div><a href="/#research">Publications</a><a href="/atlas/" aria-current="page">Atlas</a><a href="/lab/">Notebook</a><a href="/journal/">Journal</a><a href="/project/">Projects</a><a href="/blog/">Blog</a><a href="/cv/">CV</a></div></div>
-<div class="intro"><div><div class="eyebrow">CONTINUAL LEARNING THROUGH MATHEMATICS</div><h1>持续学习与数学</h1><p>点击任一节点读概念和原文，也可以沿两条编号路径逐步阅读。</p></div><div class="stats" id="stats"></div></div>
-<nav id="tabs" aria-label="图谱视图"><a href="#graph">知识图谱</a><a href="#timeline">笔记时间线</a><a href="#notes">专题推导</a><a href="#matrix">关系矩阵</a><a href="#archive">原始资料</a><a href="#questions">开放问题</a><a href="/journal/">研究日志 ↗</a></nav>
+<div class="top"><a class="brand" href="/">Liying Wang</a><div><a href="/#research">Publications</a><a href="/atlas/" aria-current="page">Atlas</a><a href="/blog/">Notes</a><a href="/project/">Projects</a><a href="/cv/">CV</a></div></div>
+<div class="intro"><div><div class="eyebrow">CONTINUAL LEARNING THROUGH MATHEMATICS</div><h1>持续学习与数学</h1><p>从两条路径探索概念与问题，点选节点查看原文、算例和修订。</p></div><div class="stats" id="stats"></div></div>
+<nav id="tabs" aria-label="图谱视图"><a href="#graph">知识图谱</a><a href="#overview">研究总览</a><a href="#notes">专题推导</a><a href="#matrix">关系矩阵</a><a href="#archive">原始资料</a><a href="#questions">开放问题</a><a href="/blog/">查看笔记与搜索 ↗</a></nav>
 </header>
 <main id="stage" tabindex="-1"></main>
-<section id="chronology" hidden tabindex="-1" aria-label="按时间查阅笔记"></section>
 <noscript>请启用 JavaScript 以使用交互图谱，或<a href="https://github.com/zuti666/zuti666.github.io/blob/master/_atlas/reader.md">直接阅读 Markdown 合集</a>。</noscript>
 <footer><p>数学层按前置知识组织，持续学习层按研究问题组织。目录中的连接表示推导或应用关系，实验建议仍需验证。<a href="https://github.com/zuti666/zuti666.github.io/blob/master/_atlas/reader.md">阅读 Markdown 合集 ↗</a></p></footer>
 <template id="content">@@ARTICLES@@</template>
@@ -61,8 +60,8 @@ const demoLabel={curvature:'有限步长',lora:'LoRA 缩放',forgetting:'类别�
 const journalTopic={ '01':'curvature','02':'curvature','03':'curvature','04':'curvature','05':'curvature','06':'fisher','07':'fisher','08':'curvature','09':'lora','10':'fisher','11':'retention','12':'memory' };
 const station=(name,i)=>'#'+name+(i?'-'+(i+1):'');
 const num=i=>String(i+1).padStart(2,'0');
-const demoLink=k=>k?'<a class="example" href="/lab/#demo-'+k+'">动手算一遍 · '+demoLabel[k]+' ↗</a>':'';
-const historyLink=id=>journalTopic[id]?'<a href="/journal/?topic='+journalTopic[id]+'">研究日志 · 修订与反例 ↗</a>':'';
+const demoLink=k=>k?'<a class="example" href="/blog/#demo-'+k+'">动手算一遍 · '+demoLabel[k]+' ↗</a>':'';
+const historyLink=id=>journalTopic[id]?'<a href="/blog/?type=revision&series='+journalTopic[id]+'">修订与反例 ↗</a>':'';
 function routeLinks(field,id){
  const result=[];
  for(const [name,steps] of Object.entries(routes)){
@@ -89,6 +88,7 @@ const stats=[[M.length,'数学主题'],[C.length,'研究问题'],[lessons.length
 function showStats(){ $('#stats').innerHTML=stats.map(a=>'<span><b>'+a[0]+'</b>'+a[1]+'</span>').join('') }
 showStats();
 function split(left,right){return '<div class="split"><div class="rail-wrap" style="display:contents"><button class="mini" id="toggle" aria-expanded="false">浏览目录 ▾</button><aside class="rail">'+left+'</aside></div><div>'+right+'</div></div>'}
+@@search.js@@
 @@network.js@@
 @@timeline.js@@
 function book(id){
@@ -99,7 +99,7 @@ function book(id){
  '<div class="links extras">'+other+demoLink(demo)+(id==='12'?demoLink('cost'):'')+historyLink(id)+'</div>'+
  '<div class="pager">'+(i>0?'<a href="#read-'+lessons[i-1].id+'">← 上一篇</a>':'<a href="#notes">全部笔记</a>')+(i<lessons.length-1?'<a href="#read-'+lessons[i+1].id+'">下一篇 · '+(lessons[i+1].series)+' →</a>':'<a href="#notes">返回索引</a>')+'</div>'+tags('图谱中的位置',l.nodes)+'<h3>原文与练习</h3>'+l.src.map(s=>src(s)).join('')+'</section>';
  return split(menu,page)}
-function notes(){return '<div class="limit"><section class="box"><div class="eyebrow">01–07　 /　原稿重读</div><h2>从一次前向计算到 Fisher 信息</h2><p>先确定求导对象，再区分方向曲率、模型二阶项和梯度二阶矩。每篇末尾保留原始笔记与检查方法。</p>'+lessons.slice(0,7).map(c=>reading(c.id)).join('')+'</section><section class="box"><div class="eyebrow">08–13　 /　跨项目笔记</div><h2>从课程作业到研究判断</h2>'+lessons.slice(7).map(c=>reading(c.id)).join('')+'</section><section class="box"><h2>进一步探索</h2><p class="links"><a href="https://zuti666.github.io/lab/#experiments">五个交互算例 ↗</a><a href="https://zuti666.github.io/lab/#notes">English notes ↗</a><a href="#questions">开放问题与反例 ↗</a></p></section></div>'}
+function notes(){return '<div class="limit"><section class="box"><div class="eyebrow">01–07　 /　原稿重读</div><h2>从一次前向计算到 Fisher 信息</h2><p>先确定求导对象，再区分方向曲率、模型二阶项和梯度二阶矩。每篇末尾保留原始笔记与检查方法。</p>'+lessons.slice(0,7).map(c=>reading(c.id)).join('')+'</section><section class="box"><div class="eyebrow">08–13　 /　跨项目笔记</div><h2>从课程作业到研究判断</h2>'+lessons.slice(7).map(c=>reading(c.id)).join('')+'</section><section class="box"><h2>进一步探索</h2><p class="links"><a href="/blog/?type=demo">五个交互算例 ↗</a><a href="/blog/?type=notebook">English notes ↗</a><a href="#questions">开放问题与反例 ↗</a></p></section></div>'}
 function matrix(){
  let row=m=>'<tr><th><a href="#'+m.id+'">'+m.id+'　'+m.name+'</a></th>'+C.map(c=>'<td>'+(c.pre.includes(m.id)?'<a title="'+m.name+' → '+c.name+'" aria-label="'+m.name+' → '+c.name+'" href="#'+c.id+'">●</a>':'·')+'</td>').join('')+'</tr>';
  return '<section class="box"><h2>数学与持续学习的直接联系</h2><p class="hint">点选圆点进入对应研究问题。空白保留尚未建立直接联系的数学分支。</p><div>'+chips(C.map(c=>c.id))+'</div><div class="matrix"><table><thead><tr><th>数学主题</th>'+C.map(c=>'<th><a href="#'+c.id+'">'+c.id+'</a></th>').join('')+'</tr></thead><tbody>'+M.map(row).join('')+'</tbody></table></div></section><section class="box"><h2>研究问题间的联系</h2>'+cross.map(([a,b,r])=>'<div class="entry">'+chips([a,b])+'　'+r+'</div>').join('')+'</section>'}
@@ -144,7 +144,8 @@ function render(){
  const match=/^(math|research)(?:-(\d+))?$/.exec(key);
  let tab='graph';
  current=null;readingMode='';currentStep=0;
- if(key==='questions'){stage.innerHTML=questions();tab=key}
+ if(key==='overview'){stage.innerHTML=overview();tab=key}
+ else if(key==='questions'){stage.innerHTML=questions();tab=key}
  else if(key==='notes'){stage.innerHTML=notes();tab=key}
  else if(key.startsWith('read-')&&Object.hasOwn(chapters,id)){stage.innerHTML=book(id);adaptMath();tab='notes'}
  else if(key==='matrix'){stage.innerHTML=matrix();tab=key}
@@ -153,27 +154,32 @@ function render(){
   if(match && routes[match[1]][Number(match[2]||1)-1]){
    readingMode=match[1];currentStep=Number(match[2]||1)-1;
    current=N[focusKeys[readingMode][currentStep]];
-  }else current=/^[MC]\d\d$/.test(key)&&N[key]?N[key]:key==='timeline'&&Object.hasOwn(N,state.topic)?N[state.topic]:N.M01;
-  if(key==='timeline')tab=key;
-  stage.innerHTML=network(current,readingMode,currentStep);
+  }else{
+   const focus=state.topic||engine.conceptsFor(state.q).find(id=>lit.has(id))||[...lit][0];
+   current=/^[MC]\d\d$/.test(key)&&N[key]?N[key]:filtered&&focus?N[focus]:N.M01;
+  }
+  stage.innerHTML=context()+network(current,readingMode,currentStep)+shortcuts();
   mountMap();
  }
- connectTimeline();
+ directLinks();
  document.querySelectorAll('#tabs a').forEach(a=>{
   const selected=a.getAttribute('href')==='#'+tab;
   a.classList.toggle('on',selected);
   if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  });
- document.title=(tab==='timeline'?'笔记时间线':current?.name||stage.querySelector('h2')?.textContent||'图谱')+' · 持续学习与数学 · Liying Wang';
+ document.title=(current?.name||stage.querySelector('h2')?.textContent||'图谱')+' · 持续学习与数学 · Liying Wang';
  if($('#toggle'))$('#toggle').onclick=()=>$('#toggle').setAttribute('aria-expanded',String($('.rail').classList.toggle('open')));
  if($('.rail .active'))$('.rail').scrollTop=Math.max(0,$('.rail .active').offsetTop-188);
 }
 function visit(event){
+ if(web&&(location.hash==='#timeline'||/^#read-\d\d$/.test(location.hash))){
+  location.replace('/blog/'+location.search+(location.hash==='#timeline'?'':location.hash));
+  return;
+ }
  const fromMap=!!current;
  render();
  const compact=window.innerWidth<981;
- const anchor=location.hash==='#timeline'?'#chronology':
-   compact&&/^#[MC]\d\d$/.test(location.hash)&&current?'#detail':
+ const anchor=compact&&/^#[MC]\d\d$/.test(location.hash)&&current?'#detail':
    event&&current&&fromMap&&location.hash!=='#graph'?
       (compact?(readingMode?'.path-step':'#detail'):'#network'):'';
  if(anchor&&$(anchor)){

@@ -1,0 +1,34 @@
+{% assign entry = include.entry %}
+<details id="revision" class="post-revision">
+  <summary>
+    <span class="revision-type">英文修订说明</span>
+    <span class="revision-question" lang="en">{{ entry.question | escape }}</span>
+  </summary>
+  <div class="revision-body">
+    <p class="revision-origin">
+      <a lang="en" href="{{ '/blog/' | relative_url }}?type=revision&amp;series={{ entry.topic }}">{{ entry.series | escape }}</a>
+      · 此处为事后补注，<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y-%m-%d' }}</time> 是原文
+      <a href="#original-note">《{{ entry.original | escape }}》</a> 的发表日期。
+    </p>
+    <div lang="en">
+      <p>{{ entry.revision | escape }}</p>
+      <div class="revision-example{% if entry.id == 'downhill-step' %} with-sketch{% endif %}">
+        <div>
+          <strong>Check by hand</strong>
+          <p>{{ entry.example | escape }}</p>
+        </div>
+        {% if entry.id == 'downhill-step' %}{% include revision-sketch.html %}{% endif %}
+      </div>
+      <p class="revision-scope"><strong>Scope</strong> {{ entry.scope | escape }}</p>
+    </div>
+    <nav class="revision-actions" aria-label="修订与相关推导">
+      <a href="{{ '/blog/' | relative_url }}#read-{{ entry.chapter }}">中文推导 {{ entry.chapter }}</a>
+      {% if entry.link %}<a lang="en" href="{{ entry.link | relative_url }}">{{ entry.action | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
+      {% if entry.lines %}
+      {% assign revision_file = entry.source | url_encode | replace: '%2F', '/' | replace: '+', '%20' %}
+      <a lang="en" href="https://github.com/{{ site.repository }}/blob/{{ site.data.journal.snapshot }}/{{ revision_file }}#{{ entry.lines }}">Earlier formula <span aria-hidden="true">↗</span></a>
+      {% endif %}
+      <a href="{{ '/blog/' | relative_url }}?type=revision">全部修订</a>
+    </nav>
+  </div>
+</details>

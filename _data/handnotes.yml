@@ -1,0 +1,29 @@
+lora:
+  listed: '2026-12-13'
+  topics: [M08, C03]
+  zh_title: LoRA 究竟约束了什么？
+
+curvature:
+  listed: '2026-12-13'
+  topics: [M06, C04]
+  zh_title: 梯度何时无法可靠预测损失变化？
+
+forgetting:
+  listed: '2026-12-13'
+  topics: [M11, C02]
+  zh_title: 遗忘究竟发生在哪里？
+
+memory:
+  listed: '2026-12-13'
+  topics: [M01, C08]
+  zh_title: 智能体真的从记忆中学会了吗？
+
+weights:
+  listed: '2026-12-13'
+  topics: [M12, C08]
+  zh_title: 智能体何时应该更新权重？
+
+cost:
+  listed: '2026-12-13'
+  topics: [M12, C08]
+  zh_title: 记忆的成本

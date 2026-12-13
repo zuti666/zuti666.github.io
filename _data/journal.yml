@@ -11,6 +11,7 @@ topics:
 # Newest original first. Keep each day's series in reading order.
 entries:
   - id: fisher-product
+    summary: 用平移不变性找出 Fisher 乘积漏掉的概率权重
     topic: fisher
     series: Fisher II
     source: "_posts/math/2025-9-13- Finsher信息矩阵2.md"
@@ -25,6 +26,7 @@ entries:
     action: Compare Fisher and Hessian
 
   - id: mixed-term
+    summary: 同时更新特征与分类头，混合项为何需要系数 2
     topic: curvature
     series: Curvature V
     source: "_posts/math/2025-9-13- 理解二阶曲率5 二阶泰勒展开 特征空间-logit空间-概率空间-损失函数.md"
@@ -35,10 +37,11 @@ entries:
     example: Give both factors the value 1 + t. At t = 0.1 their product is 1.21. Keeping only half the mixed term gives 1.205.
     scope: Freezing either factor hides this interaction.
     chapter: "05"
-    link: /atlas/#read-09
+    link: /blog/#read-09
     action: Follow the product into LoRA
 
   - id: chain-rule
+    summary: 分类分数变化来自特征还是权重
     topic: curvature
     series: Curvature I
     source: "_posts/math/2025-9-12- 理解二阶曲率1 数据 模型与求导.md"
@@ -50,6 +53,7 @@ entries:
     chapter: "01"
 
   - id: soft-targets
+    summary: 软标签下的交叉熵与 KL 何时给出相同梯度
     topic: curvature
     series: Curvature II
     source: "_posts/math/2025-9-12- 理解二阶曲率2 KL损失与CE损失md.md"
@@ -61,6 +65,7 @@ entries:
     chapter: "02"
 
   - id: downhill-step
+    summary: 沿下降方向走，损失为什么反而增大
     topic: curvature
     series: Curvature III
     source: "_posts/math/2025-9-12- 理解二阶曲率3 权重 二阶泰勒展开.md"
@@ -71,10 +76,11 @@ entries:
     example: For L(x) = 0.01x + ½x², move from 0 to −0.1. The slope predicts −0.001. The quadratic adds 0.005, giving +0.004.
     scope: A curvature measurement at the starting point alone gives no bound along a general path.
     chapter: "03"
-    link: /lab/#demo-curvature
+    link: /blog/#demo-curvature
     action: Vary the step
 
   - id: model-curvature
+    summary: 从 logits 回到参数时遗漏的曲率
     topic: curvature
     series: Curvature IV
     source: "_posts/math/2025-9-12- 理解二阶曲率4  二阶泰勒展开 logit空间-概率空间-损失函数.md"
@@ -86,6 +92,7 @@ entries:
     chapter: "04"
 
   - id: lora-scale
+    summary: 相同权重的两种分解为何走向不同方向
     topic: lora
     series: LoRA
     source: "_posts/ContinualLearning/2025-5-3-ContinualLearning 6 Rethink SAM-LoRA.md"
@@ -95,10 +102,11 @@ entries:
     example: For loss ½w² and w = ba, start with (a, b) = (1, 1) or (2, ½). One simultaneous SGD step of size 0.1 gives w = 0.81 or 0.585.
     scope: This scalar example establishes scale dependence. It says little about accuracy on a new task.
     chapter: "09"
-    link: /lab/#demo-lora
+    link: /blog/#demo-lora
     action: Rescale the factors
 
   - id: fisher-score
+    summary: 得分期望为零，为何参数依然敏感
     topic: fisher
     series: Fisher I
     source: "_posts/math/2025-3-30- Finsher信息矩阵.md"
@@ -112,6 +120,7 @@ entries:
     action: See the FS-EWC preprint
 
   - id: cost-of-reuse
+    summary: 记忆需要复用多少次才能抵偿写入成本
     topic: memory
     series: Memory
     source: "_posts/LLM/2025-1-2-Paper Reading Note 14  RAG 方法介绍 .md"
@@ -121,10 +130,11 @@ entries:
     example: Suppose writing costs 120 units and each use saves 12 − 8 = 4 units. At 30 uses the totals tie. At 31 the saving reaches 4.
     scope: The calculation assumes equal quality and constant costs. Expiry can erase the advantage.
     chapter: "12"
-    link: /lab/#demo-cost
+    link: /blog/#demo-cost
     action: Adjust the costs
 
   - id: retrieved-hints
+    summary: 检索出的提示有多可靠才值得采用
     topic: memory
     series: Memory
     source: "_posts/LLM/2024-11-27-Paper Reading Note 7 LLM  RAG.md"
@@ -134,10 +144,11 @@ entries:
     example: Suppose good hints add 10 percentage points and bad ones cost 20. At 60% helpful hints, the expected change is 6 − 8 = −2 points.
     scope: These assumed effects leave open whether an agent can transfer a skill without the hint.
     chapter: "12"
-    link: /lab/#demo-memory
+    link: /blog/#demo-memory
     action: Change the mix
 
   - id: query-drift
+    summary: 旧索引不变，查询漂移何时改变排序
     topic: retention
     series: Retrieval
     source: "_posts/ContinualLearning/2024-9-25-Paper Reading 3  Continual Learning in Image Retrieva My summary.md"
@@ -151,6 +162,7 @@ entries:
     action: Read about query compensation
 
   - id: class-competition
+    summary: 旧类分数不变，预测为何翻转
     topic: retention
     series: Continual learning
     source: "_posts/ContinualLearning/2024-1-10-ContinualLearning 1 Introduction.md"
@@ -160,5 +172,5 @@ entries:
     example: The correct label scores 2.0 and its old rival scores 1.6. A new class wins at 2.1. At 2.0 the old label wins if ties favor old classes.
     scope: A change in the candidate set can explain this error. The example cannot establish feature drift.
     chapter: "11"
-    link: /lab/#demo-forgetting
+    link: /blog/#demo-forgetting
     action: Add a new class

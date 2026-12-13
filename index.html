@@ -51,16 +51,6 @@ description: Liying Wang is a PhD researcher in the LAMP group at CVC and UAB, s
   {% endfor %}
 </section>
 
-<section class="research-section notebook-preview profile-shell" id="notebook" aria-labelledby="notebook-title">
-  <div class="section-heading">
-    <h2 id="notebook-title">Research notebook</h2>
-    <a class="section-link" href="{{ '/lab/' | relative_url }}">Open notebook <span aria-hidden="true">↗</span></a>
-  </div>
-  <p>Can accuracy fall even when the features stay fixed? <a href="{{ '/lab/#demo-forgetting' | relative_url }}">Try adding one new class</a>.</p>
-  {% include notebook-links.html %}
-  <p class="trail"><a href="/journal/">Read the research journal</a></p>
-</section>
-
 {% assign featured_projects = site.data.projects | where: 'featured', true %}
 {% if featured_projects.size > 0 %}
 <section class="projects-section profile-shell" id="projects" aria-labelledby="projects-title">
@@ -85,18 +75,26 @@ description: Liying Wang is a PhD researcher in the LAMP group at CVC and UAB, s
 {% endif %}
 
 <section class="notes-section profile-shell" id="notes" aria-labelledby="notes-title">
-  <div class="section-heading"><h2 id="notes-title">Chinese notes</h2><a class="section-link" href="{{ '/blog/' | relative_url }}">Blog archive <span aria-hidden="true">↗</span></a></div>
-  <p class="section-intro" lang="zh"><a href="{{ '/atlas/#timeline' | relative_url }}">按日期检索中文笔记与论文阅读</a></p>
-  <div class="note-list">
-    {% for note in site.data.notes %}
-    {% assign note_post = site.posts | where: 'slug', note.post_slug | first %}
-    {% if note_post %}
-    <article class="note-item">
-      <time datetime="{{ note_post.date | date: '%Y-%m-%d' }}">{{ note_post.date | date: '%b %Y' }}</time>
-      <div><h3 lang="zh"><a href="{{ note_post.url | relative_url }}">{{ note.title | default: note_post.title }}</a></h3>{% if note.description %}<p>{{ note.description }}</p>{% endif %}</div>
-    </article>
-    {% endif %}
-    {% endfor %}
+  <div class="section-heading" id="notebook">
+    <h2 id="notes-title">Notes</h2>
+    <a class="section-link" href="{{ '/blog/' | relative_url }}">All notes <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="home-reading">
+    <div class="note-list">
+      {% for note in site.data.notes %}
+      {% assign note_post = site.posts | where: 'slug', note.post_slug | first %}
+      {% if note_post %}
+      <article class="note-item">
+        <time datetime="{{ note_post.date | date: '%Y-%m-%d' }}">{{ note_post.date | date: '%b %Y' }}</time>
+        <div><h3 lang="zh"><a href="{{ note_post.url | relative_url }}">{{ note.title | default: note_post.title }}</a></h3>{% if note.description %}<p>{{ note.description }}</p>{% endif %}</div>
+      </article>
+      {% endif %}
+      {% endfor %}
+    </div>
+    <div class="reading-guide">
+      <p>See how the ideas connect in the <a href="{{ '/atlas/' | relative_url }}">Atlas</a>, then follow the <a href="{{ '/blog/' | relative_url }}?type=notebook">worked examples</a> and <a href="{{ '/blog/' | relative_url }}?type=revision">revisions</a>.</p>
+      <a href="{{ '/blog/#demo-forgetting' | relative_url }}">Try the class competition demo <span aria-hidden="true">↗</span></a>
+    </div>
   </div>
 </section>
 

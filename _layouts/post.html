@@ -21,7 +21,7 @@ layout: default
           {% for cat in page.categories %}
           <span class="meta-info">
             <span class="octicon octicon-file-directory"></span>
-            <a href="{{ site.url }}/categories/#{{ cat }}" title="{{ cat }}">{{ cat }}</a>
+            <a href="{{ '/categories/' | relative_url }}#{{ cat | url_encode | replace: '+', '%20' }}" title="{{ cat | escape }}">{{ cat | escape }}</a>
           </span>
           {% endfor %}
           {% if site.components.word_count.enabled %}
@@ -46,16 +46,31 @@ layout: default
 <div class="columns">
   <div class="column three-fourths" >
     {% include content-header-ad.html %}
-    <article class="article-content markdown-body">
     {% include atlas-topics.html note=page %}
-    {% if atlas_ids.size > 0 or linked.chapters.size > 0 %}
-    <aside class="atlas-return" aria-label="关联推导与图谱">
-      <strong>持续学习与数学{% if linked.id %} · {{ linked.id }}{% endif %}</strong>
-      {% for code in atlas_ids %}<a href="{{ '/atlas/' | relative_url }}#{{ code }}">{{ atlas_terms[forloop.index0] | escape }}</a>{% endfor %}
-      {% for chapter in linked.chapters %}<a href="{{ '/atlas/' | relative_url }}#read-{{ chapter }}">专题笔记 {{ chapter }} ↗</a>{% endfor %}
-      <a href="{{ '/atlas/#timeline' | relative_url }}">全部笔记</a>
+    {% assign note_month = page.date | date: '%Y-%m' %}
+    {% assign note_tags = page.categories | concat: page.tags | uniq %}
+    {% assign revision_entry = site.data.journal.entries | where: 'source', page.path | first %}
+    <aside class="atlas-return" aria-label="笔记导航与知识图谱">
+      <nav class="post-trail" aria-label="按日期与标签浏览笔记">
+        <a data-back-filter hidden></a>
+        <a data-note-index href="{{ '/blog/' | relative_url }}">全部笔记</a>
+        <a href="{{ '/blog/' | relative_url }}?month={{ note_month }}">{{ page.date | date: '%Y 年 %m 月' }}</a>
+        <a data-note-map href="{{ '/atlas/' | relative_url }}?month={{ note_month }}#graph">同月图谱 <span aria-hidden="true">↗</span></a>
+        {% for note_tag in note_tags %}<a class="post-tag" title="在 Atlas 中查看同标签的笔记" href="{{ '/atlas/' | relative_url }}?tag={{ note_tag | url_encode | replace: '+', '%20' }}#graph">#{{ note_tag | escape }} ↗</a>{% endfor %}
+      </nav>
+      {% if atlas_ids.size > 0 or linked.chapters.size > 0 %}
+      <div class="post-concepts">
+        <strong>持续学习与数学{% if linked.id %} · {{ linked.id }}{% endif %}</strong>
+        {% for code in atlas_ids %}
+        <a class="post-concept" href="{{ '/atlas/' | relative_url }}#{{ code }}"><span>{{ code }}</span> {{ atlas_terms[forloop.index0] | escape }}</a>
+        {% endfor %}
+        {% for chapter in linked.chapters %}<a class="post-chapter" href="{{ '/blog/' | relative_url }}#read-{{ chapter }}">专题推导 {{ chapter }} <span aria-hidden="true">↗</span></a>{% endfor %}
+      </div>
+      {% endif %}
     </aside>
-    {% endif %}
+    {% if revision_entry %}{% include post-revision.html entry=revision_entry %}{% endif %}
+    <script defer src="{{ '/assets/js/post-return.js' | relative_url }}"></script>
+    <article id="original-note" class="article-content markdown-body">
     {{ content }}
     {% include copyright.html %}
     </article>

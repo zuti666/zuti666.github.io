@@ -1,155 +1,52 @@
 ---
-layout: profile
-section: journal
+layout: null
 permalink: /journal/
-title: Research journal · Liying Wang
-description: Revisit the original Chinese notes on continual learning through revised derivations, counterexamples and small calculations you can check by hand.
+sitemap: false
 ---
-{% assign journal = site.data.journal %}
-<div class="journal-page">
-  <div class="journal-shell">
-    <header class="journal-intro">
-      <div>
-        <p class="journal-kicker"><a href="{{ '/' | relative_url }}">Liying Wang</a> <span aria-hidden="true">/</span> Continual learning</p>
-        <h1>Research journal</h1>
-        <p class="journal-lead">What survives a model update? I revisit my original notes with small examples that test a claim or expose a mistake.</p>
-        <p class="journal-description">Dates belong to the original Chinese posts. The explanations and worked examples are later readings.</p>
-      </div>
-      <figure class="journal-sketch">
-        <figcaption>
-          <strong>A downhill step, a higher loss</strong>
-          <a href="{{ '/lab/#demo-curvature' | relative_url }}">Vary the step <span aria-hidden="true">↗</span></a>
-          <span class="journal-function">Change in L(x) = 0.01x + ½x² from 0 to −h</span>
-        </figcaption>
-        <svg viewBox="0 0 386 163" role="img" aria-labelledby="journal-plot-title journal-plot-description">
-          <title id="journal-plot-title">Predicted and actual change in a quadratic loss</title>
-          <desc id="journal-plot-description">Moving a distance h to the left from zero, the slope predicts minus 0.01 h. The true change adds half h squared. At h of 0.1 the prediction is minus 0.001 and the actual change is plus 0.004.</desc>
-          <!-- x = 20 + 2500h, y = 104 − 20000 ΔL. The quadratic is an exact Bézier. -->
-          <path d="M20 14V136 M20 104H270 M270 24V124" fill="none" stroke="#b8cbc7" />
-          <path d="M20 104 Q145 114 270 24 L270 124 Z" fill="#e1eeea" opacity=".8"/>
-          <path d="M20 104 Q145 114 270 24" fill="none" stroke="#096c63" stroke-width="2.6"/>
-          <path d="M20 104L270 124" fill="none" stroke="#b45631" stroke-width="2" stroke-dasharray="6 4"/>
-          <circle cx="270" cy="24" r="4" fill="#096c63"/>
-          <circle cx="270" cy="124" r="4" fill="#b45631"/>
-          <g font-size="13">
-            <g fill="#096c63"><text x="284" y="21">Actual</text><text x="284" y="38" font-weight="650">+0.004</text></g>
-            <g fill="#a14a28"><text x="284" y="119">Predicted</text><text x="284" y="136" font-weight="650">−0.001</text></g>
-            <g fill="#50666a"><text x="0" y="109">0</text><text x="16" y="155">0</text><text x="145" y="155" text-anchor="middle">Step length h</text><text x="270" y="155" text-anchor="middle">0.1</text></g>
-          </g>
-        </svg>
-      </figure>
-    </header>
-
-    <div class="journal-tools" hidden>
-      <div class="journal-topics" role="group" aria-label="Filter by topic">
-        <button type="button" data-topic="all" aria-pressed="true">All topics</button>
-        {% for topic in journal.topics %}
-        <button type="button" data-topic="{{ topic.id }}" aria-pressed="false">{{ topic.name | escape }}</button>
-        {% endfor %}
-      </div>
-      <div class="journal-order">
-        <span class="journal-count" role="status" aria-atomic="true"></span>
-        <select class="journal-sort" aria-label="Order by original post date">
-          <option value="newest">Newest first</option>
-          <option value="oldest">Oldest first</option>
-        </select>
-      </div>
-    </div>
-
-    <ol class="journal-timeline" aria-label="Research journal entries">
-      {% for entry in journal.entries %}
-      {% assign post = site.posts | where: 'path', entry.source | first %}
-      <li class="journal-item" id="{{ entry.id }}" data-topic="{{ entry.topic }}">
-        <div class="journal-date">
-          <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d %b %Y' }}</time>
-          <span class="journal-series">{{ entry.series | escape }}</span>
-        </div>
-        <article class="journal-article" aria-labelledby="journal-title-{{ entry.id }}">
-          <h2 id="journal-title-{{ entry.id }}"><a href="{{ '/journal/' | relative_url }}#{{ entry.id }}">{{ entry.question | escape }}</a></h2>
-          <div class="journal-content">
-            <div class="journal-text">
-              <p>{{ entry.revision | escape }}</p>
-              <div class="journal-origin">
-                <span>Original</span>
-                <a lang="zh" href="{{ post.url | relative_url }}">{{ entry.original | escape }}</a>
-                {% if entry.lines %}
-                {% assign file = entry.source | url_encode | replace: '%2F', '/' | replace: '+', '%20' %}
-                <a class="journal-history" href="https://github.com/{{ site.repository }}/blob/{{ journal.snapshot }}/{{ file }}#{{ entry.lines }}">Earlier formula <span aria-hidden="true">↗</span></a>
-                {% endif %}
-              </div>
-            </div>
-            <div class="journal-example">
-              <h3>Check by hand</h3>
-              <p>{{ entry.example | escape }}</p>
-            </div>
-          </div>
-          <p class="journal-scope">{{ entry.scope | escape }}</p>
-          <footer class="journal-actions">
-            <a href="{{ '/atlas/' | relative_url }}#read-{{ entry.chapter }}" hreflang="zh">Derivation {{ entry.chapter }} <span lang="zh">中文</span></a>
-            {% if entry.link %}<a href="{{ entry.link | relative_url }}">{{ entry.action | escape }} <span aria-hidden="true">→</span></a>{% endif %}
-          </footer>
-        </article>
-      </li>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <link rel="canonical" href="{{ '/blog/' | absolute_url }}?type=revision">
+  <title>Revised notes · Liying Wang</title>
+  <style>
+    body { margin: 4rem auto; padding: 0 1.5rem; max-width: 42rem; background: #f9f8f4; color: #142f38; font: 1rem/1.65 system-ui, sans-serif }
+    h1 { font: 2rem Georgia, serif }
+    a { color: #096c63; text-underline-offset: .2em }
+    li { margin: .55rem 0 }
+    li:target { background: #e6efea }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Research journal</h1>
+    <p>Each revision now appears with the original note. <a id="notes" href="{{ '/blog/' | relative_url }}?type=revision">Browse all revised notes →</a></p>
+    <ol>
+      {% for entry in site.data.journal.entries %}
+        {% assign post = site.posts | where: 'path', entry.source | first %}
+        {% if post %}
+        <li id="{{ entry.id }}"><a href="{{ post.url | relative_url }}#revision">{{ entry.question | escape }}</a></li>
+        {% endif %}
       {% endfor %}
     </ol>
-    <nav class="journal-next" aria-label="More from Liying Wang">
-      <a href="{{ '/atlas/#matrix' | relative_url }}" hreflang="zh">Explore the math atlas <span aria-hidden="true">→</span></a>
-      <a href="{{ '/#research' | relative_url }}">Publications</a>
-      <a href="{{ '/project/' | relative_url }}">Projects</a>
-      {% if site.data.profile.cv %}<a href="{{ '/cv/' | relative_url }}">CV</a>{% endif %}
-    </nav>
-  </div>
-</div>
-<script>
-(() => {
-  const page = document.querySelector('.journal-page');
-  const timeline = page.querySelector('.journal-timeline');
-  const entries = [...timeline.children];
-  const buttons = [...page.querySelectorAll('.journal-topics button')];
-  const order = page.querySelector('.journal-sort');
-  const count = page.querySelector('.journal-count');
-  const date = item => item.querySelector('time').dateTime;
-
-  function display(topic, sort) {
-    let visible = 0;
-    for (const button of buttons) {
-      button.setAttribute('aria-pressed', String(button.dataset.topic === topic));
-    }
-    order.value = sort;
-    const direction = sort === 'oldest' ? 1 : -1;
-    // Keep entries with the same original date in series order.
-    const sorted = entries.slice().sort((a, b) => direction * date(a).localeCompare(date(b)));
-    for (const item of sorted) {
-      item.hidden = topic !== 'all' && item.dataset.topic !== topic;
-      if (!item.hidden) visible++;
-      timeline.appendChild(item);
-    }
-    count.textContent = visible === 1 ? '1 entry' : visible + ' entries';
-  }
-
-  function restore() {
-    const url = new URL(location.href);
-    const filter = url.searchParams.get('topic');
-    const target = entries.find(item => '#' + item.id === url.hash);
-    const topic = buttons.some(b => b.dataset.topic === filter) ? filter : 'all';
-    display(target && target.dataset.topic !== topic ? 'all' : topic,
-            url.searchParams.get('order') === 'oldest' ? 'oldest' : 'newest');
-  }
-
-  function choose(topic) {
-    const url = new URL(location.href);
-    url.hash = '';
-    if (topic === 'all') url.searchParams.delete('topic');
-    else url.searchParams.set('topic', topic);
-    if (order.value === 'newest') url.searchParams.delete('order');
-    else url.searchParams.set('order', order.value);
-    history.replaceState(null, '', url);
-    display(topic, order.value);
-  }
-  buttons.forEach(button => button.addEventListener('click', () => choose(button.dataset.topic)));
-  order.addEventListener('change', () => choose(buttons.find(b => b.getAttribute('aria-pressed') === 'true').dataset.topic));
-  window.addEventListener('popstate', restore);
-  restore();
-  page.querySelector('.journal-tools').hidden = false;
-})();
-</script>
+  </main>
+  <script>
+    (() => {
+      const current = new URL(location.href);
+      const note = Array.from(document.querySelectorAll('li[id]')).find(row => '#' + row.id === current.hash);
+      if (note) {
+        location.replace(note.querySelector('a').href);
+        return;
+      }
+      const target = new URL(document.getElementById('notes').href);
+      const series = current.searchParams.get('topic');
+      const topics = {{ site.data.journal.topics | map: 'id' | jsonify }};
+      if (topics.includes(series)) target.searchParams.set('series', series);
+      if (current.searchParams.get('order') === 'oldest') target.searchParams.set('order', 'oldest');
+      location.replace(target.href);
+    })();
+  </script>
+</body>
+</html>

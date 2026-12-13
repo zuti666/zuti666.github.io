@@ -1,0 +1,124 @@
+{% assign reader_notes = site.notebook | sort: 'number' %}
+{% assign reader_kinds = 'note,demo' | split: ',' %}
+<div class="notebook profile-shell" lang="en">
+  <nav class="reader-trail" aria-label="Notebook navigation">
+    <a data-reader-return href="{{ '/blog/' | relative_url }}?type=notebook">← Notebook list</a>
+    <a href="{{ '/atlas/' | relative_url }}#overview">Atlas overview ↗</a>
+  </nav>
+  {% for reader_kind in reader_kinds %}
+    {% if reader_kind == 'note' %}
+      {% assign reader_series = reader_notes %}
+    {% else %}
+      {% assign reader_series = site.data.demos %}
+    {% endif %}
+    {% for item in reader_series %}
+      {% assign reader_id = reader_kind | append: '-' | append: item.key %}
+      {% assign reader_prev = forloop.index0 | minus: 1 %}
+      {% assign reader_next = forloop.index %}
+      {% if reader_kind == 'note' %}
+        {% assign meta = site.data.handnotes[item.key] %}
+      {% else %}
+        {% assign meta = item %}
+      {% endif %}
+      {% assign reader_month = meta.listed | slice: 0, 7 %}
+      {% case item.key %}
+        {% when 'lora' %}{% assign reader_chapter = '09' %}
+        {% when 'curvature' %}{% assign reader_chapter = '03' %}
+        {% when 'forgetting' %}{% assign reader_chapter = '11' %}
+        {% else %}{% assign reader_chapter = '12' %}
+      {% endcase %}
+      <article id="{{ reader_id }}" class="reader-view reader-{{ reader_kind }}" aria-labelledby="{{ reader_id }}-title" hidden>
+        <p class="book-label">
+          {% if reader_kind == 'note' %}Note {{ item.number }} · {{ item.topic | escape }}
+          {% else %}Interactive example · {{ item.name | escape }}{% endif %}
+        </p>
+        <h1 id="{{ reader_id }}-title" tabindex="-1">{{ item.title | escape }}</h1>
+        {% if reader_kind == 'note' %}
+          {% assign demo_key = item.related_demo | default: item.key %}
+          <p class="book-deck">{{ item.finding | escape }}</p>
+          <div class="entry-body">
+            {{ item.content | markdownify }}
+            <p class="takeaway">{{ item.takeaway | escape }}</p>
+          </div>
+          <div class="entry-links">
+            <a class="reader-switch" href="#demo-{{ demo_key }}">{% if item.related_demo %}Explore reuse costs{% else %}Try the calculation{% endif %} →</a>
+            {% if item.reading_path %}<a href="{{ item.reading_path | relative_url }}">{{ item.reading | escape }}</a>{% endif %}
+          </div>
+        {% else %}
+          <div class="demo-panel" data-demo="{{ item.key }}">
+            <div class="demo-controls">
+              <p>{{ item.prompt | escape }}</p>
+              {% for input in item.inputs %}
+              <label>{{ input.label | escape }}<span aria-hidden="true">{{ input.value }}</span>
+                <input id="{{ reader_id }}-{{ forloop.index }}" type="range" min="{{ input.min }}" max="{{ input.max }}" step="{{ input.step }}" value="{{ input.value }}">
+              </label>
+              {% endfor %}
+            </div>
+            <div class="demo-result">
+              <div class="plot" aria-hidden="true"></div>
+              <output aria-live="polite" for="{% for input in item.inputs %}{{ reader_id }}-{{ forloop.index }}{% unless forloop.last %} {% endunless %}{% endfor %}"></output>
+            </div>
+            <div class="demo-links">
+              <button type="button">Reset values</button>
+              <a class="reader-switch" href="#note-{{ item.key }}">Read the explanation →</a>
+            </div>
+          </div>
+          {% if item.key == 'cost' %}<a href="#note-weights">When should an agent update its weights?</a>{% endif %}
+        {% endif %}
+        <div class="reader-related">
+          <div class="entry-links" lang="zh">
+            {% for topic_id in meta.topics %}
+              <a href="{{ '/atlas/' | relative_url }}#{{ topic_id }}">{{ topic_id }} · {{ site.data.atlas_topics[topic_id] | escape }}</a>
+            {% endfor %}
+            <a href="{{ '/blog/' | relative_url }}#read-{{ reader_chapter }}">中文推导 {{ reader_chapter }}</a>
+          </div>
+          <div class="entry-links">
+            <a href="{{ '/atlas/' | relative_url }}?month={{ reader_month }}#graph"><time datetime="{{ meta.listed }}">{{ meta.listed | date: '%d %b %Y' }}</time> · Monthly graph</a>
+            <a href="#reading">Further reading</a>
+          </div>
+        </div>
+        <nav class="reader-pager" aria-label="{% if reader_kind == 'note' %}Adjacent notes{% else %}Adjacent examples{% endif %}">
+          {% unless forloop.first %}
+            {% assign previous_item = reader_series[reader_prev] %}
+            <a rel="prev" href="#{{ reader_kind }}-{{ previous_item.key }}"><span>← Previous</span>{{ previous_item.title | escape }}</a>
+          {% endunless %}
+          {% unless forloop.last %}
+            {% assign next_item = reader_series[reader_next] %}
+            <a rel="next" href="#{{ reader_kind }}-{{ next_item.key }}"><span>Next →</span>{{ next_item.title | escape }}</a>
+          {% endunless %}
+        </nav>
+      </article>
+    {% endfor %}
+  {% endfor %}
+
+  <article class="reader-view reader-note" id="reading" aria-labelledby="reading-title" hidden>
+    <p class="book-label">Research notebook</p>
+    <h1 id="reading-title" tabindex="-1">Further reading</h1>
+    <p class="book-deck">Two paths from the worked examples to the papers, with background notes in Chinese.</p>
+    <section class="reading-path">
+      <h2>Preserving earlier skills</h2>
+      <p>Start with the effect of a gradient step. Fisher information gives a different view of which parameter changes matter to the model’s predictions.</p>
+      <div class="entry-links">
+        <a href="#note-curvature">Loss curvature</a>
+        <a href="{{ '/2025/09/13/Finsher信息矩阵2/' | relative_url }}">Fisher information</a>
+        <a href="{{ '/#fs-ewc' | relative_url }}">FS-EWC paper ↗</a>
+        <a href="{{ '/atlas/' | relative_url }}#C05">Protection in the atlas</a>
+      </div>
+    </section>
+    <section class="reading-path">
+      <h2>Searching an existing index</h2>
+      <p>A classifier chooses among labels. A retrieval model ranks documents. When only the query encoder changes, can it still find the right document in an old index?</p>
+      <div class="entry-links">
+        <a href="#note-forgetting">Class competition</a>
+        <a href="{{ '/2024/09/25/Paper-Reading-3-Continual-Learning-in-Image-Retrieva-My-summary/' | relative_url }}">Image retrieval</a>
+        <a href="{{ '/#qdc' | relative_url }}">QDC paper and code ↗</a>
+        <a href="{{ '/atlas/' | relative_url }}#C06">Retrieval in the atlas</a>
+      </div>
+    </section>
+    <div class="reader-related entry-links">
+      <a href="{{ '/atlas/' | relative_url }}?month=2026-12#graph">December 2026 graph</a>
+      <a href="{{ '/blog/' | relative_url }}">All notes</a>
+      <a href="mailto:{{ site.data.profile.email }}">Discuss a counterexample</a>
+    </div>
+  </article>
+</div>

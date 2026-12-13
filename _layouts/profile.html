@@ -15,8 +15,8 @@
   <meta property="og:image" content="{{ site.data.profile.portrait | absolute_url }}">
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/profile.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-  {% if page.section == 'notebook' %}<link rel="stylesheet" href="{{ '/assets/css/notebook.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
-  {% if page.section == 'journal' %}<link rel="stylesheet" href="{{ '/assets/css/journal.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
+  {% if page.section == 'notes' %}<link rel="stylesheet" href="{{ '/assets/css/notebook.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
+  {% if page.section == 'notes' %}<link rel="stylesheet" href="{{ '/assets/css/notes.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
   <link rel="stylesheet" href="{{ '/assets/css/archive.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {% if page.url == '/' %}<link rel="stylesheet" href="{{ '/assets/css/atlas-entry.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
 </head>

@@ -46,7 +46,7 @@ function makeAtlas(searchFeed) {
     context.feed = searchFeed;
     return query => {
       context.query = query;
-      return Array.from(vm.runInNewContext('posts=feed;state.q=query;filterPosts().map(p=>p.source)', context));
+      return Array.from(vm.runInNewContext('state.q=query;engine.filter(feed,state,null).map(p=>p.source)', context));
     };
   }
   return (key, query = '') => {
@@ -60,7 +60,7 @@ function makeAtlas(searchFeed) {
 test('standalone page matches its template, catalog, routes and pinned sources', () => {
   const skeleton = html.replace(/^const data=.+;$/m, 'const data=@@DATA@@;')
     .replace(/<template id="content">[\s\S]*?<\/template>/, '<template id="content">@@ARTICLES@@</template>');
-  let template = source('_atlas/template.html');
+  let template = source('_atlas/template.html').replace('@@search.js@@', () => source('assets/js/note-search.js').trimEnd());
   for (const file of ['network.css', 'network.js', 'timeline.js']) {
     template = template.replace('@@' + file + '@@', () => source('_atlas/' + file).trimEnd());
   }
@@ -99,7 +99,10 @@ test('all 13 article bodies, formulas and source lists match the Markdown chapte
     const [ns, ss, series] = metadata.split('|').map(s => s.trim());
     const nodes = ns.split(/\s+/), src = ss.split(/\s+/);
     assert.equal(id, String(index + 1).padStart(2, '0'));
-    assert.deepEqual(chapters[index], { id, title, series, nodes, src }, id);
+    assert.deepEqual(chapters[index], { id, title, series, nodes, src, date: json('_atlas/published.json')[id] }, id);
+    const copy = json('atlas/chapters.json')[index];
+    assert.deepEqual(copy.nodes, nodes);
+    assert.equal(copy.html, articles[index][2]);
     const [article, actualId, markup] = articles[index];
     assert.equal(actualId, id);
     const body = lines.join('\n').trim();
@@ -146,7 +149,7 @@ test('both reading paths cover the graph, respect math prerequisites and reach a
         covered.add(id);
       }
       if (step.demo) {
-        assert.ok(hrefs.includes('/lab/#demo-' + step.demo), key);
+        assert.ok(hrefs.includes('/blog/#demo-' + step.demo), key);
         demos.add(step.demo);
       }
     }
@@ -212,7 +215,7 @@ test('topic links, legacy views, O11 and the two spectral examples remain naviga
     const extras = render('read-' + id).match(/<div class="links extras">([\s\S]*?)<\/div>/)[1];
     assert.ok(links(extras).includes('#read-' + partner), id + ' → ' + partner);
   }
-  for (const demo of ['memory', 'cost']) assert.ok(links(render('read-12')).includes('/lab/#demo-' + demo));
+  for (const demo of ['memory', 'cost']) assert.ok(links(render('read-12')).includes('/blog/#demo-' + demo));
 });
 
 test('Jekyll output links each original post back to its topics and chapters', { skip: !process.env.SITE_BUILD }, () => {
@@ -222,15 +225,24 @@ test('Jekyll output links each original post back to its topics and chapters', {
   const entry = page('/').match(/<section class="atlas-intro [\s\S]*?<\/section>/)[0];
   assert.ok(entry.includes('<svg') && entry.includes('class="atlas-entry"'));
   assert.deepEqual(links(entry), ['/atlas/']);
-  for (const href of ['/atlas/', '/journal/']) {
+  for (const href of ['/atlas/', '/blog/']) {
     assert.ok(home.includes(href), 'Homepage misses ' + href);
   }
-  const lab = page('/lab/');
+  assert.ok(!home.includes('/journal/') && !home.includes('/lab/'));
+  const lab = page('/blog/');
+  assert.ok(lab.includes('id="note-library"') && lab.includes('id="notebook-reader"'));
+  const library = JSON.parse(read(path.join(process.env.SITE_BUILD, 'atlas/library.json')));
+  assert.equal(library.notebook.length, 6);
+  assert.equal(library.demos.length, 5);
+  for (const n of library.notebook) {
+    assert.ok(lab.includes('id="note-'+n.key+'"') && n.title && n.body);
+    assert.ok(n.topics.every(k => library.topics[k]));
+  }
   for (const demo of demoIds) assert.ok(lab.includes('id="demo-' + demo + '"'), demo);
   const permalinks = new Set(Object.values(reverse).map(p => p.url));
   const originals = links(page('/journal/')).filter(h => h.startsWith('/20'));
   assert.ok(originals.length > 0);
-  for (const url of originals) assert.ok(permalinks.has(decodeURIComponent(url)), url);
+  for (const url of originals) assert.ok(permalinks.has(decodeURIComponent(url.split('#')[0])), url);
   const feed = JSON.parse(read(path.join(process.env.SITE_BUILD, 'atlas/posts.json')));
   const full = JSON.parse(read(path.join(process.env.SITE_BUILD, 'atlas/text.json')));
   const labels = json('_data/atlas_topics.json');
@@ -247,13 +259,13 @@ test('Jekyll output links each original post back to its topics and chapters', {
     assert.deepEqual(post.invalid, [], 'Unknown atlas codes in ' + post.url);
     assert.deepEqual(post.topics, [...new Set(post.topics)].filter(k => Object.hasOwn(labels, k)));
     const aside = page(post.url).match(/<aside class="atlas-return"[^>]*>([\s\S]*?)<\/aside>/);
-    const expected = post.topics.map(k => '/atlas/#' + k).concat((post.chapters || []).map(i => '/atlas/#read-' + i));
-    if (!expected.length) {
-      assert.equal(aside, null, post.url);
-      continue;
-    }
-    assert.ok(aside && links(aside[1]).includes('/atlas/#timeline'), post.url);
-    const actual = links(aside[1]).filter(h => h.startsWith('/atlas/#') && h !== '/atlas/#timeline');
+    const expected = post.topics.map(k => '/atlas/#' + k).concat((post.chapters || []).map(i => '/blog/#read-' + i));
+    const month=post.date.slice(0,7);
+    assert.ok(aside && links(aside[1]).includes('/blog/'), post.url);
+    assert.ok(links(aside[1]).includes('/atlas/?month='+month+'#graph'),post.url);
+    assert.ok(links(aside[1]).includes('/blog/?month='+month),post.url);
+    if(post.revision) assert.ok(page(post.url).includes('id="revision"'), post.url);
+    const actual = links(aside[1]).filter(h => h.startsWith('/atlas/#')||h.startsWith('/blog/#read-'));
     assert.deepEqual(actual, expected, post.url);
   }
   for (const item of Object.values(reverse)) {
@@ -284,6 +296,21 @@ test('Jekyll output links each original post back to its topics and chapters', {
   assert.ok(!bySource('N13').includes('C03'));
   assert.ok(!bySource('N25').includes('C01'));
   const search = makeAtlas(feed);
+  assert.equal(feed.filter(p=>p.revision).length, originals.length);
+  const api=vm.runInNewContext(source('assets/js/note-search.js')+';makeNoteIndex(vocabulary, names)',
+    {vocabulary:data.lexicon,names:labels,URLSearchParams});
+  const all=api.join(feed, library, json('atlas/chapters.json'));
+  assert.equal(all.length,feed.length+19);
+  const results=q=>api.filter(all,api.read(q),full);
+  assert.equal(results('type=revision').length,12);
+  assert.equal(results('type=notebook').length,6);
+  assert.equal(results('type=chapter').length,13);
+  assert.equal(results('type=demo').length,5);
+  assert.ok(results('title=Finsher').some(p=>p.source==='N61'));
+  assert.ok(results('tag=math&month=2025-09').some(p=>p.source==='N61'));
+  assert.equal(results('type=revision&series=fisher').length,2);
+  assert.ok(results('from=2025-03-30&to=2025-03-30&topic=M07').some(p=>p.source==='N55'));
+  assert.ok(results('month=2025-09').every(p=>p.date.startsWith('2025-09')));
   assert.ok(search('费舍尔信息').includes('N55'));
   assert.ok(search('Fihser').includes('N61'));
   assert.ok(search('Fisher MLE EWC').includes('N55'));

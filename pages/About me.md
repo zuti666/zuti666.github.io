@@ -16,7 +16,7 @@ PhD researcher at the **Computer Vision Center (CVC)** and **Universitat Autòno
 
 **{{ site.data.profile.question }}** {{ site.data.profile.summary }}
 
-My [research notebook]({{ '/lab/' | relative_url }}) explains these questions through small, interactive examples.
+The [Atlas]({{ '/atlas/' | relative_url }}) connects the mathematics to these questions. My [notes]({{ '/blog/' | relative_url }}) include derivations and interactive examples.
 
 [LinkedIn](https://www.linkedin.com/in/liying-wang-075026454/) · [WhatsApp](https://wa.me/34645962515) · [Academic email](mailto:liying@cvc.uab.cat) · [Personal email](mailto:li.ying.wang@outlook.com)
 

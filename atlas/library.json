@@ -1,0 +1,22 @@
+---
+layout: null
+sitemap: false
+---
+{% assign hand = site.notebook | sort: 'number' %}
+{
+ "topics": {{ site.data.atlas_topics | jsonify }},
+ "math": {{ site.data.atlas_math | jsonify }},
+ "cl": {{ site.data.atlas_cl | jsonify }},
+ "series": {{ site.data.journal.topics | jsonify }},
+ "notebook": [
+  {% for n in hand %}
+    {% assign meta = site.data.handnotes[n.key] %}
+    {"key":{{ n.key | jsonify }},"title":{{ meta.zh_title | default: n.title | jsonify }},"label":{{ n.title | jsonify }},"date":{{ meta.listed | date: "%Y-%m-%d" | jsonify }},"topics":{{ meta.topics | jsonify }},"excerpt":{{ n.finding | jsonify }},"body":{{ n.content | strip_html | normalize_whitespace | jsonify }},"url":"/blog/#note-{{ n.key }}"}{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+ ],
+ "demos":[
+  {% for d in site.data.demos %}
+    {"key":{{ d.key | jsonify }},"title":{{ d.zh_title | default: d.title | jsonify }},"label":{{ d.title | jsonify }},"url":"/blog/#demo-{{ d.key }}"}{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+ ]
+}
