@@ -1,0 +1,78 @@
+{%- comment -%}
+  Match one concept. Prefer metadata and titles. A body mention needs a second
+  occurrence or independent evidence. Overlapping aliases do not count twice.
+{%- endcomment -%}
+{%- assign ak_reason = '' -%}
+{%- assign ak_first = '' -%}
+{%- assign ak_first_term = '' -%}
+{%- assign ak_wordlist = ak_rule.aliases | concat: ak_rule.hints -%}
+{%- for phrase in ak_wordlist -%}
+  {%- assign ak_match_word = phrase -%}
+  {%- assign ak_word = phrase | downcase -%}
+  {%- assign ak_key = ak_word | remove: ' ' | remove: '-' -%}
+  {%- assign ak_hint = false -%}
+  {%- if forloop.index > ak_rule.aliases.size -%}{%- assign ak_hint = true -%}{%- endif -%}
+  {%- unless ak_keywords contains ak_key or ak_title contains ak_key or ak_body contains ak_key -%}{%- continue -%}{%- endunless -%}
+  {%- assign ak_initial = ak_word | slice: 0 -%}
+  {%- assign ak_latin = false -%}
+  {%- if ak_letters contains ak_initial and ak_word == ak_key -%}{%- assign ak_latin = true -%}{%- endif -%}
+  {%- comment -%}Old posts reuse a generic category as an SEO keyword.{%- endcomment -%}
+  {%- if ak_review and ak_manual == false -%}
+    {%- if ak_key == 'continuallearning' or ak_key == '持续学习' -%}{%- continue -%}{%- endif -%}
+  {%- endif -%}
+  {%- if ak_keywords contains ak_key -%}
+    {%- assign ak_raw = ak_meta -%}{%- assign ak_dense = ak_keywords -%}
+    {%- include atlas-count.html -%}
+    {%- if ak_hits > 0 -%}{%- assign ak_reason = 'keyword' -%}{%- break -%}{%- endif -%}
+  {%- endif -%}
+  {%- if ak_hint or ak_manual -%}{%- continue -%}{%- endif -%}
+  {%- if ak_title contains ak_key -%}
+    {%- assign ak_raw = ak_head -%}{%- assign ak_dense = ak_title -%}
+    {%- include atlas-count.html -%}
+    {%- if ak_hits > 0 -%}{%- assign ak_reason = 'title' -%}{%- break -%}{%- endif -%}
+  {%- endif -%}
+  {%- if ak_body contains ak_key -%}
+    {%- assign ak_raw = ak_text -%}{%- assign ak_dense = ak_body -%}
+    {%- include atlas-count.html -%}
+    {%- if ak_hits >= ak_minimum -%}{%- assign ak_reason = 'body' -%}{%- break -%}{%- endif -%}
+    {%- if ak_hits == 1 and ak_minimum == 2 -%}
+      {%- if ak_first == '' -%}
+        {%- assign ak_first = ak_key -%}
+        {%- assign ak_first_term = phrase -%}
+      {%- elsif ak_first contains ak_key or ak_key contains ak_first -%}
+        {%- continue -%}
+      {%- else -%}
+        {%- assign ak_reason = 'body' -%}{%- break -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign ak_matched = ak_match_word -%}
+{%- if ak_reason == '' and ak_approx contains ak_id -%}{%- assign ak_reason = 'spelling' -%}{%- endif -%}
+{%- if ak_reason == '' and ak_first != '' -%}
+  {%- assign cues = '本文介绍|本文讨论|本文分析|本文研究|本文推导|本文推演|本文证明|本文比较|这篇笔记讨论|这篇笔记介绍|我们推导|我们研究|westudy|weanalyze|wederive|weinvestigate' | split: '|' -%}
+  {%- for cue in cues -%}
+    {%- assign intro = cue | append: ak_first -%}
+    {%- if ak_lead contains intro -%}
+      {%- assign ak_reason = 'lead' -%}{%- assign ak_matched = ak_first_term -%}{%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- if ak_reason == '' and ak_first != '' -%}
+  {%- for phrase in ak_rule.context -%}
+    {%- assign clue = phrase | downcase | remove: ' ' | remove: '-' -%}
+    {%- unless ak_first contains clue or clue contains ak_first -%}
+      {%- if ak_body contains clue or ak_title contains clue -%}
+        {%- assign ak_word = phrase | downcase -%}
+        {%- assign ak_initial = ak_word | slice: 0 -%}
+        {%- if ak_letters contains ak_initial and ak_word == clue -%}
+          {%- assign ak_latin = true -%}
+          {%- assign ak_raw = ak_head | append: ' ' | append: ak_text -%}
+          {%- include atlas-count.html -%}
+          {%- if ak_hits == 0 -%}{%- continue -%}{%- endif -%}
+        {%- endif -%}
+        {%- assign ak_reason = 'context' -%}{%- assign ak_matched = ak_first_term -%}{%- break -%}
+      {%- endif -%}
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endif -%}

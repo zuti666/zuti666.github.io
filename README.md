@@ -40,18 +40,32 @@ An old image scores 2.0 for the correct class and 1.6 for its nearest rival. Add
 
 ### 写新博文
 
-照常在 `_posts/` 写 Markdown。在原有的 YAML 头部添加一行即可。下面这篇假设讨论 Taylor 展开、Fisher 和 EWC。
+照常在 `_posts/` 写 Markdown，保留原来的布局、标题和分类即可。发布后，GitHub Pages 在构建时从标题、标签、关键词和正文生成主题，更新[笔记时间线](https://zuti666.github.io/atlas/#timeline)、节点卡片和博文回链。无需记编号、维护索引、运行脚本或授权模型。
+
+想突出某些内容时，可以在原有 YAML 中加上这一行，已有 `keywords` 就直接补充。
 
 ```yaml
-atlas: [M06, M07, C05]
+keywords: [费舍尔信息矩阵, 弹性权重巩固, Taylor 展开]
 ```
 
-- 查[编号表](_data/atlas_topics.json)或图中的节点卡片。M 代表数学知识，C 代表持续学习问题。只选正文实际讨论的概念，有一项也可以。
-- 习惯用 `tags` 时，也可以把编号并入原来的列表，例如 `tags: [paper, M07, C05]`。保留原标签，避免重复声明 `tags`。加 `paper` 或 `论文阅读` 可进入[论文筛选](https://zuti666.github.io/atlas/?type=paper#timeline)。
-- 文章标题太长时，可选填 `atlas_label: Fisher 与历史保护` 作为卡片里的短标题。时间线保留文章原题和日期。
-- GitHub Pages 构建后，检查[节点卡片](https://zuti666.github.io/atlas/#M07)、文章开头的回链和[时间线](https://zuti666.github.io/atlas/#timeline)。未标注的文章也会进入时间线。正文检索由读者主动开启。
+- 也支持字符串、自然语言短语和普通 `tags`。用 `tags: [paper, LoRA, 灾难性遗忘]` 可以同时标记[论文阅读](https://zuti666.github.io/atlas/?type=paper#timeline)。
+- 关键词和标题中的明确术语直接关联。正文优先采用多处出现、别名共现、开头明确介绍或有上下文支持的概念。长综述需要更多证据。只有零星提及的文章仍能从时间线找到。
+- 少数需要人工修正的文章可用 `atlas: [交叉熵, 链式法则]` 指定主题，覆盖自动推断。原有的节点编号仍然有效。`atlas: false` 关闭本篇图谱关联，文章仍然公开。可选的 `atlas_label` 设置卡片短标题。
+- 使用 `search: false` 仅从全文索引排除正文。带有提取码、邀请码或访问密码提示的正文也会跳过。请勿在公开仓库存放私密内容。
+- 试试搜索[费舍尔信息](https://zuti666.github.io/atlas/?q=费舍尔信息#timeline)或[旧索引兼容](https://zuti666.github.io/atlas/?q=旧索引兼容#timeline)。点搜索框下方的相关概念可回到图中。勾选“同时搜索正文”后才下载全文索引。
 
-Jekyll 从已发布的 `site.posts` 更新索引，新博文无需修改图谱代码或运行 Python。修订旧文时，显式 `atlas` 替代历史推断，普通标签中的有效编号仍会合入。旧文映射见[论文与研究笔记](_data/atlas_papers.json)和[数学与其他旧文](_data/atlas_legacy.json)。历史 55 篇的[固定链接](_atlas/permalinks.json)用于专题引文和离线索引。
+### 匹配规则与维护
+
+[文章和图谱共用的构建逻辑](_includes/atlas-topics.html)只读取 Jekyll 已发布的文章。词库分为[数学](_data/atlas_math.json)与[持续学习](_data/atlas_cl.json)，支持中英文别名、缩写和大小写、空格、连字符变体。对较长的手写关键词容忍少量拼写偏差。匹配范围是现有概念，未识别的术语不会自动创建节点。[旧文校订](_data/atlas_review.json)保留人工确认的关系，排除旧模板残留或只用于比较的词。专题引用与正文主题分开维护。
+
+[公开索引](https://zuti666.github.io/atlas/posts.json)的 `concepts`、`matches` 和 `evidence` 分别给出统一概念名、匹配词和判断依据。用以下命令在本地查看。第一行只在调整词库后需要执行，修改词库后也需要重新生成图谱的搜索词表。
+
+```sh
+python -B -X utf8 _atlas/keywords.py --compile
+bundle exec jekyll build
+python -B -X utf8 _atlas/keywords.py --site _site --find Fisher
+python -B -X utf8 -m unittest discover -s _tests -p test_keywords.py
+```
 
 ### 修改图谱结构
 

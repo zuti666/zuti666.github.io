@@ -4,6 +4,8 @@ sitemap: false
 ---
 {
 {% for article in site.posts %}
-  {{ article.url | relative_url | jsonify }}:{{ article.content | strip_html | normalize_whitespace | jsonify }}{% unless forloop.last %},{% endunless %}
+  {% assign public_text = article.content | strip_html | normalize_whitespace %}
+  {% if public_text contains '提取码' or public_text contains '邀请码' or public_text contains '访问密码' or article.search == false %}{% assign public_text = '' %}{% endif %}
+  {{ article.url | relative_url | jsonify }}:{{ public_text | jsonify }}{% unless forloop.last %},{% endunless %}
 {% endfor %}
 }

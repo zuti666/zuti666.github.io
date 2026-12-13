@@ -13,27 +13,74 @@ function readFilters(){
 const state=readFilters();
 window.addEventListener('popstate',()=>Object.assign(state,readFilters()));
 const pageSize=8;
-const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[\s·–—_-]+/g,'');
+// Use the publication vocabulary for discovery as well. Text search remains
+// literal; spelling tolerance and aliases are scoped to known concepts.
+const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[\s·‐‑–—−_-]+/g,'');
 const topicList=()=>[...M,...C].sort((a,b)=>b.id[0].localeCompare(a.id[0])||a.id.localeCompare(b.id));
+const dictionary=Object.entries(data.lexicon||{}).flatMap(([code,items])=>items.map(term=>[code,norm(term)]));
+function nearWord(a,b){
+ if(a===b)return true;
+ if(Math.max(a.length,b.length)<6||Math.abs(a.length-b.length)>1)return false;
+ let i=0;
+ while(a[i]===b[i])i++;
+ if(a.length!==b.length)return a.length>b.length?a.slice(i+1)===b.slice(i):a.slice(i)===b.slice(i+1);
+ return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
+}
+function literal(text,word){
+ if(!word)return false;
+ if(!/^[a-z]{2,}$/.test(word))return norm(text).includes(word);
+ const v=String(text||'').normalize('NFKC').toLowerCase();
+ let i=-1;
+ while((i=v.indexOf(word,i+1))>=0){
+  if(!/[a-z]/.test(v.charAt(i-1)+v.charAt(i+word.length)))return true;
+ }
+ return false;
+}
+function conceptsFor(q){
+ const w=norm(q);
+ if(w.length<2)return [];
+ const exact=dictionary.filter(([,a])=>a===w);
+ if(exact.length)return [...new Set(exact.map(([k])=>k))];
+ const hits=dictionary.filter(([,a])=>a.length>=2&&literal(q,a));
+ const chosen=hits.filter(([,a])=>!hits.some(([,b])=>b.length>a.length&&b.includes(a)));
+ return [...new Set((chosen.length?chosen:dictionary.filter(([,a])=>nearWord(w,a))).map(([k])=>k))];
+}
 function filterPosts(){
- const words=state.q.trim().split(/\s+/).filter(Boolean).map(norm);
+ const q=state.q.trim(), tokens=q.split(/[\s,，、;；]+/).filter(Boolean);
+ const concepts=conceptsFor(q);
+ const terms=tokens.map(s=>({w:norm(s),ids:conceptsFor(s)}));
+ const panel=$('#recognized');
+ if(panel)panel.innerHTML=concepts.length?'<span>相关概念</span>'+concepts.map(id=>'<a class="chip '+id[0].toLowerCase()+'" href="#'+id+'">'+esc(labels[id])+'</a>').join(''):'';
+ const phrase=dictionary.some(([,a])=>a===norm(q));
  return posts.filter(p=>{
   if(state.topic && !p.topics.includes(state.topic))return false;
   if(state.year && !p.date.startsWith(state.year))return false;
   if(state.type==='mapped'&&!p.topics.length)return false;
   if(state.type==='other'&&p.topics.length)return false;
   if(state.type==='paper'&&!p.paper)return false;
-  const terms=[p.title,p.label,p.date,p.source,...p.tags,...p.categories,...p.topics.flatMap(id=>[id,N[id]?.name,labels[id]]),state.text&&fullText?fullText[p.url]:''].map(norm);
-  return words.every(w=>terms.some(t=>t.includes(w)));
+  if(!q)return true;
+  if(phrase&&concepts.some(id=>p.topics.includes(id)))return true;
+  const fields=[p.title,p.label,p.date,p.source,...(p.matches||[]),...(p.concepts||[]),...p.topics.flatMap(id=>[id,N[id]?.name,labels[id]]),state.text&&fullText?fullText[p.url]:''];
+  return terms.every(({w,ids})=>fields.some(t=>literal(t,w))||
+   (ids.length?ids.every(id=>p.topics.includes(id)):[p.keywords,...p.tags,...p.categories].some(t=>literal(t,w))));
  });
+}
+const evidenceNames={lead:'开篇介绍',body:'正文多次出现或多个相关术语',context:'正文与相关术语',keyword:'作者关键词',title:'文章标题',spelling:'关键词近似匹配',explicit:'作者指定',review:'旧文整理'};
+function conceptLinks(p){
+ return p.topics.map((id,i)=>{
+  const kind=evidenceNames[p.evidence?.[i]], term=p.matches?.[i];
+  const tip=kind?kind+' · '+term:N[id].name;
+  return '<a class="chip '+id[0].toLowerCase()+'" title="'+esc(tip)+'" href="#'+id+'">'+esc(p.concepts?.[i]||N[id].name)+'</a>';
+ }).join('');
 }
 function timeline(){
  return '<div class="chronicle"><div class="chron-main"><div class="title"><h2>笔记时间线</h2><span class="hint" id="result-count" aria-live="polite"></span></div>'+
   '<div id="results"></div><div id="pagination" class="pages" role="navigation" aria-label="笔记分页"></div></div>'+
   '<aside class="search-panel"><h3>搜索笔记</h3><div class="search-grid">'+
-  '<input type="search" id="words" autocomplete="off" placeholder="标题、主题、标签或编号" aria-label="搜索笔记" value="'+esc(state.q)+'">'+
+  '<input type="search" id="words" autocomplete="off" placeholder="输入概念或关键词，如费舍尔信息" aria-label="搜索笔记" value="'+esc(state.q)+'">'+
+  '<div id="recognized" aria-live="polite"></div>'+
   '<label class="text-check"><input id="full-text" type="checkbox" '+(state.text?'checked':'')+'> 同时搜索正文</label>'+
-  '<select id="topic-filter" aria-label="按节点筛选"><option value="">全部知识点与问题</option>'+topicList().map(n=>'<option value="'+n.id+'">'+n.id+' · '+esc(n.name)+'</option>').join('')+'</select>'+
+  '<select id="topic-filter" aria-label="按节点筛选"><option value="">全部知识点与问题</option>'+topicList().map(n=>'<option value="'+n.id+'">'+esc(n.name)+'</option>').join('')+'</select>'+
   '<select id="type-filter" aria-label="按内容筛选"><option value="">全部笔记</option><option value="paper">论文阅读</option><option value="mapped">已关联图谱</option><option value="other">其他文章</option></select>'+
   '<select id="year-filter" aria-label="选择年份"><option value="">所有年份</option>'+[...new Set(posts.map(p=>p.date.slice(0,4)))].sort().reverse().map(y=>'<option>'+y+'</option>').join('')+'</select></div>'+
   '<button data-clear type="button">清除筛选</button><div class="hint" id="feed-status"></div>'+
@@ -49,7 +96,7 @@ function drawList(update=false){
    const second=p.label&&p.label!==p.title?p.label:'';
    return '<article class="post-row"><time datetime="'+p.date+'">'+p.date+'</time><div><h3><a href="'+esc(postUrl(p.url))+'">'+esc(p.title)+'</a></h3>'+
     (second?'<p>'+esc(second)+'</p>':'')+'<div class="post-meta">'+(p.paper?'<span>论文阅读</span>':'')+
-    (p.topics.length?chips(p.topics):esc(p.categories.slice(0,2).join(' · ')))+'</div></div></article>'
+    (p.topics.length?conceptLinks(p):esc(p.categories.slice(0,2).join(' · ')))+'</div></div></article>'
  }).join(''):'<p class="empty">没有符合条件的笔记。<button data-clear type="button">查看全部笔记</button></p>';
  const button=(i,t,disabled=false)=>'<button type="button" data-page="'+i+'" '+(disabled?'disabled':'')+(page===i?' aria-current="page"':'')+'>'+t+'</button>';
  let items=[];

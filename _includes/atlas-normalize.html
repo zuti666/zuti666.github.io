@@ -1,0 +1,11 @@
+{%- comment -%}Keep separators here for acronym boundaries. Dense phrases are formed later.{%- endcomment -%}
+{%- assign ak_clean = include.value | strip_html | downcase | normalize_whitespace | replace: '–','-' | replace: '‑','-' | replace: '−','-' | replace: '—','-' | replace: '　',' ' | replace: '－','-' | replace: '‐','-' | replace: '_','-' -%}
+{%- assign ak_az = 'abcdefghijklmnopqrstuvwxyz0123456789' -%}
+{%- assign ak_wide = 'ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ０１２３４５６７８９' | split: '' -%}
+{%- for glyph in ak_wide -%}
+  {%- if ak_clean contains glyph -%}
+    {%- assign letter = ak_az | slice: forloop.index0 -%}
+    {%- assign ak_clean = ak_clean | replace: glyph,letter -%}
+  {%- endif -%}
+{%- endfor -%}
+{{- ak_clean -}}

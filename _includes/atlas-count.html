@@ -1,0 +1,23 @@
+{%- comment -%}
+  Called only for a potential hit. Check the original word on both sides for
+  Latin tokens, including tokens adjacent to Chinese. Stop once corroborated.
+  Split multiword phrases in normalized text, single words in unjoined text.
+{%- endcomment -%}
+{%- assign ak_hits = 0 -%}
+{%- if ak_latin -%}
+  {%- if ak_raw contains ak_word -%}
+    {%- assign ak_parts = ak_raw | prepend: ' ' | append: ' ' | split: ak_word -%}
+    {%- assign ak_prev = ak_parts.first -%}
+    {%- for part in ak_parts offset:1 -%}
+      {%- assign before = ak_prev | slice: -1 -%}
+      {%- assign after = part | slice: 0 -%}
+      {%- unless ak_letters contains before or ak_letters contains after -%}
+        {%- assign ak_hits = ak_hits | plus: 1 -%}
+        {%- if ak_hits >= ak_minimum -%}{%- break -%}{%- endif -%}
+      {%- endunless -%}
+      {%- assign ak_prev = part -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- else -%}
+  {%- assign ak_hits = ak_dense | append: ' ' | split: ak_key | size | minus: 1 -%}
+{%- endif -%}

@@ -14,7 +14,11 @@ def connect(data, root):
     def mapping(name):
         return json.loads((root.parent / "_data" / name).read_text(encoding="utf-8"))
 
-    papers, extra = mapping("atlas_papers.json"), mapping("atlas_legacy.json")
+    vocab = {**mapping("atlas_math.json"), **mapping("atlas_cl.json")}
+    assert set(vocab) == set(labels)
+    data['lexicon'] = {code: [term['keyword'], *term['aliases'], *term['hints']]
+                       for code, term in vocab.items()}
+    review = mapping("atlas_review.json")
     data['offline'] = {}
     index = {}
     for key, url in posts.items():
@@ -29,10 +33,9 @@ def connect(data, root):
                        for n in data['nodes'] if key in n['src']],
         }
         path = src['path']
-        info = papers.get(path, extra.get(path, {}))
-        codes = [] if path in papers else [t['id'] for t in index[path]['topics']]
+        info = review[path]
         data['offline'][key] = {
-            'topics': list(dict.fromkeys(codes + info.get('nodes', []))),
+            'topics': info['keep'],
             'label': info.get('label', ''),
             'paper': 'Paper Reading' in path,
         }

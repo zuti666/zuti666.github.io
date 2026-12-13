@@ -1,33 +1,77 @@
-{% comment %}Resolve one post for both the article and the chronological atlas feed.
-Explicit atlas IDs replace legacy inferences. Recognised standard tags can add IDs.
-Never infer mathematical labels from a title substring.{% endcomment %}
-{% assign atlas_post = include.note %}
-{% assign linked = site.data.atlas_posts[atlas_post.path] %}
-{% assign checked = site.data.atlas_papers[atlas_post.path] %}
-{% assign extra = site.data.atlas_legacy[atlas_post.path] %}
-{% assign atlas_label = atlas_post.atlas_label | default: checked.label | default: extra.label | default: '' %}
-{% assign atlas_ids = '' | split: ',' %}
-{% if atlas_post.atlas != nil %}
-  {% assign atlas_ids = atlas_post.atlas | join: ' ' | split: ' ' %}
-{% elsif checked %}
-  {% assign atlas_ids = checked.nodes %}
-{% else %}
-  {% if linked %}{% assign atlas_ids = linked.topics | map: 'id' %}{% endif %}
-  {% if extra %}{% assign atlas_ids = atlas_ids | concat: extra.nodes %}{% endif %}
-{% endif %}
-{% for tag in atlas_post.tags %}
-  {% assign code = tag | upcase %}
-  {% if site.data.atlas_topics[code] %}{% assign atlas_ids = atlas_ids | push: code %}{% endif %}
-{% endfor %}
-{% assign validated = '' | split: ',' %}
-{% assign invalid = '' | split: ',' %}
-{% for candidate in atlas_ids %}
-  {% assign code = candidate | strip | upcase %}
-  {% if site.data.atlas_topics[code] %}
-    {% assign validated = validated | push: code %}
-  {% else %}
-    {% assign invalid = invalid | push: code %}
-  {% endif %}
-{% endfor %}
-{% assign atlas_ids = validated | uniq %}
-{% assign atlas_title = atlas_post.title | default: atlas_label | default: atlas_post.slug | strip_html | normalize_whitespace %}
+{%- comment -%}
+  Shared, deterministic resolver for the article layout and /atlas/posts.json.
+  Inputs are Jekyll's published documents. Only IDs, public keywords and
+  evidence classes are emitted. No external service, post writes or site plugin.
+{%- endcomment -%}
+{%- assign atlas_post = include.note -%}
+{%- assign linked = site.data.atlas_posts[atlas_post.path] -%}
+{%- assign ak_review = site.data.atlas_review[atlas_post.path] -%}
+{%- assign atlas_label = atlas_post.atlas_label | default: ak_review.label | default: '' -%}
+{%- assign atlas_title = atlas_post.title | default: atlas_label | default: atlas_post.slug | strip_html | normalize_whitespace -%}
+{%- assign atlas_ids = '' | split: ',' -%}
+{%- assign atlas_terms = '' | split: ',' -%}
+{%- assign atlas_matches = '' | split: ',' -%}
+{%- assign atlas_reasons = '' | split: ',' -%}
+{%- assign invalid = '' | split: ',' -%}
+{%- assign ak_manual = false -%}
+{%- assign ak_exact = '' | split: ',' -%}
+{%- assign ak_letters = 'abcdefghijklmnopqrstuvwxyz' -%}
+{%- unless atlas_post.atlas == false -%}
+  {%- if atlas_post.atlas != nil -%}
+    {%- assign ak_manual = true -%}
+    {%- assign ak_input = atlas_post.atlas | join: ',' -%}
+    {%- assign ak_codes = ak_input | replace: ' ',',' | split: ',' -%}
+    {%- for item in ak_codes -%}
+      {%- assign key = item | upcase -%}
+      {%- assign lead = key | slice: 0 -%}
+      {%- assign digit = key | slice: 1 -%}
+      {%- if site.data.atlas_topics[key] -%}
+        {%- assign ak_exact = ak_exact | push: key -%}
+      {%- elsif key.size == 3 and '0123456789' contains digit -%}
+        {%- if lead == 'M' or lead == 'C' -%}{%- assign invalid = invalid | push: key -%}{%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- else -%}
+    {%- capture ak_input -%}{{ atlas_post.keywords | join: ',' }},{{ atlas_post.tags | join: ',' }}{%- endcapture -%}
+  {%- endif -%}
+  {%- for item in atlas_post.tags -%}
+    {%- assign key = item | upcase -%}
+    {%- if site.data.atlas_topics[key] -%}{%- assign ak_exact = ak_exact | push: key -%}{%- endif -%}
+  {%- endfor -%}
+  {%- capture ak_meta -%}{%- include atlas-normalize.html value=ak_input -%}{%- endcapture -%}
+  {%- assign ak_keywords = ak_meta | remove: ' ' | remove: '-' -%}
+  {%- include atlas-spelling.html -%}
+  {%- capture ak_head -%}{%- include atlas-normalize.html value=atlas_title -%}{%- endcapture -%}
+  {%- assign ak_title = ak_head | remove: ' ' | remove: '-' -%}
+  {%- comment -%}Discard code blocks and HTML attributes, including linked URLs.{%- endcomment -%}
+  {%- assign ak_blocks = atlas_post.content | split: '<pre' -%}
+  {%- capture ak_prose -%}
+    {%- for block in ak_blocks -%}
+      {%- if forloop.first -%}{{ block }} {% elsif block contains '</pre>' %}{{ block | split: '</pre>' | last }} {% endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- capture ak_text -%}{%- include atlas-normalize.html value=ak_prose -%}{%- endcapture -%}
+  {%- assign ak_body = ak_text | remove: ' ' | remove: '-' -%}
+  {%- comment -%}Long survey notes need more evidence than a short derivation.{%- endcomment -%}
+  {%- assign ak_lead = ak_body | slice: 0,250 -%}
+  {%- assign ak_minimum = ak_text.size | divided_by: 16000 | plus: 2 | at_most: 8 -%}
+  {%- for entry in site.data.atlas_topics -%}
+    {%- assign ak_id = entry[0] -%}
+    {%- assign ak_rule = site.data.atlas_math[ak_id] | default: site.data.atlas_cl[ak_id] -%}
+    {%- include atlas-match.html -%}
+    {%- unless ak_manual -%}
+      {%- if ak_reason == '' and ak_review.keep contains ak_id -%}{%- assign ak_reason = 'review' -%}{%- endif -%}
+      {%- if ak_review.skip contains ak_id -%}{%- assign ak_reason = '' -%}{%- endif -%}
+    {%- endunless -%}
+    {%- if ak_exact contains ak_id -%}{%- assign ak_reason = 'explicit' -%}{%- endif -%}
+    {%- if ak_reason != '' -%}
+      {%- assign atlas_ids = atlas_ids | push: ak_id -%}
+      {%- assign atlas_terms = atlas_terms | push: ak_rule.keyword -%}
+      {%- if ak_reason == 'review' or ak_reason == 'spelling' or ak_reason == 'explicit' -%}
+        {%- assign ak_matched = ak_rule.keyword -%}
+      {%- endif -%}
+      {%- assign atlas_matches = atlas_matches | push: ak_matched -%}
+      {%- assign atlas_reasons = atlas_reasons | push: ak_reason -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endunless -%}

@@ -1,0 +1,146 @@
+{
+  "M01": {
+    "keyword": "概率空间与测度",
+    "aliases": ["集合论", "测度论", "概率论", "样本空间", "概率空间", "概率测度", "条件概率", "set theory", "measure theory", "probability space", "conditional probability", "sigma algebra"],
+    "context": ["可测集", "事件族", "支撑集", "条件分布", "可数集", "sample space"],
+    "hints": ["概率", "集合", "测度", "probability", "序数"]
+  },
+  "M02": {
+    "keyword": "随机向量与二阶矩",
+    "aliases": ["随机向量", "二阶矩", "二阶中心矩", "协方差", "协变矩阵", "多元正态分布", "random vector", "second moment", "covariance", "multivariate Gaussian", "multivariate normal"],
+    "context": ["随机变量", "数学期望", "样本均值", "方差分解", "中心矩", "outer product"],
+    "hints": ["方差", "期望", "variance", "随机向量分布"]
+  },
+  "M03": {
+    "keyword": "投影、范数与谱",
+    "aliases": ["正交投影", "正交子空间", "矩阵范数", "谱范数", "内积空间", "泛函分析", "特征值分解", "二次型", "orthogonal projection", "orthogonal subspace", "spectral norm", "Frobenius norm"],
+    "context": ["特征向量", "特征值", "内积", "正交基", "Rayleigh 商", "eigenvector"],
+    "hints": ["线性代数", "范数", "正交", "linear algebra"]
+  },
+  "M04": {
+    "keyword": "链式法则与自动微分",
+    "aliases": ["链式法则", "链式求导", "复合函数求导", "雅可比", "雅克比矩阵", "反向传播", "自动微分", "chain rule", "Jacobian", "backpropagation", "automatic differentiation", "autograd"],
+    "context": ["偏导数", "复合映射", "计算图", "JVP", "VJP", "梯度传递"],
+    "hints": ["求导", "反向求导", "激活函数", "activation function", "backprop"]
+  },
+  "M05": {
+    "keyword": "似然、交叉熵与 KL",
+    "aliases": ["交叉熵", "相对熵", "KL", "Kullback Leibler", "cross entropy", "relative entropy", "负对数似然", "negative log likelihood", "NLL", "广义线性模型", "GLM", "Gibbs distribution"],
+    "context": ["对数似然", "softmax", "目标分布", "信息熵", "指数族", "JS 散度"],
+    "hints": ["似然", "信息论", "entropy", "CE loss", "KL散度"]
+  },
+  "M06": {
+    "keyword": "Taylor 展开与余项",
+    "aliases": ["泰勒展开", "泰勒公式", "泰勒余项", "泰勒级数", "Taylor expansion", "Taylor series", "Taylor 展开", "Taylor 公式", "二阶展开", "一阶近似", "积分余项"],
+    "context": ["一阶项", "二阶项", "余项", "线性近似", "梯度变化", "局部曲率"],
+    "hints": ["泰勒", "Taylor", "二阶曲率", "二阶近似"]
+  },
+  "M07": {
+    "keyword": "Fisher 信息与 Hessian",
+    "aliases": ["Fisher", "Finsher", "Fischer 信息", "Fisher 矩阵", "Fisher 信息", "费舍尔信息", "费舍尔矩阵", "费雪矩阵", "费氏信息", "费雪信息", "GGN", "广义高斯牛顿", "generalized Gauss Newton", "Hessian", "Hession 矩阵", "海森矩阵", "黑塞矩阵"],
+    "context": ["曲率矩阵", "梯度外积", "信息等式", "二阶导数矩阵", "score function", "经验信息矩阵", "EWC", "弹性权重巩固"],
+    "hints": ["曲率", "FIM", "信息矩阵", "高斯牛顿"]
+  },
+  "M08": {
+    "keyword": "低秩适配与因子分解",
+    "aliases": ["LoRA", "低秩适配", "低秩分解", "低秩矩阵", "低秩更新", "低秩微调", "low rank adaptation", "low rank factorization", "low rank update", "AdaLoRA", "QLoRA", "N-LoRA"],
+    "context": ["秩约束", "有效权重", "因子缩放", "等价分解", "rank constraint", "adapter matrix"],
+    "hints": ["低秩", "low rank", "因子几何"]
+  },
+  "M09": {
+    "keyword": "最陡方向与 HVP",
+    "aliases": ["最速下降", "最陡下降", "最陡上升", "最陡方向", "HVP", "Hessian vector product", "Hessian 向量积", "海森矩阵向量积", "steepest descent", "steepest ascent", "Lanczos"],
+    "context": ["方向曲率", "矩阵向量积", "中心差分", "单位方向", "方向导数", "探测半径"],
+    "hints": ["最速下降法", "梯度下降", "gradient descent", "曲率估计", "最大曲率"]
+  },
+  "M10": {
+    "keyword": "泛化风险与 PAC-Bayes",
+    "aliases": ["PAC-Bayes", "PAC Bayesian", "PAC 贝叶斯", "经验风险", "总体风险", "期望风险", "泛化界", "泛化误差", "empirical risk", "population risk", "generalization bound", "generalization error"],
+    "context": ["先验分布", "后验分布", "权重扰动", "随机预测器", "复杂度项", "generalization gap"],
+    "hints": ["泛化", "generalization", "统计学习理论", "风险最小化"]
+  },
+  "M11": {
+    "keyword": "相似度、排序与间隔",
+    "aliases": ["余弦相似度", "余弦距离", "相似度度量", "度量学习", "排序学习", "分类间隔", "排序间隔", "cosine similarity", "similarity metric", "metric learning", "learning to rank", "L2R"],
+    "context": ["正负样本", "候选集合", "相似性", "点积", "排序翻转", "score margin"],
+    "hints": ["相似度", "排序", "ranking", "margin", "similarity"]
+  },
+  "M12": {
+    "keyword": "任务序列与决策成本",
+    "aliases": ["反向迁移", "后向迁移", "前向迁移", "向后迁移", "BWT", "FWT", "backward transfer", "forward transfer", "平均遗忘", "遗忘率", "复用成本", "cost per success"],
+    "context": ["任务序列", "准确率矩阵", "最终准确率", "累计成本", "复用次数", "task sequence"],
+    "hints": ["遗忘度量", "遗忘指标", "任务矩阵", "记忆成本"]
+  },
+  "M13": {
+    "keyword": "函数、极限与积分",
+    "aliases": ["函数极限", "数列极限", "函数的极限", "无穷小", "连续可微", "微积分基本定理", "定积分", "积分换元", "极限与连续", "definite integral", "fundamental theorem of calculus", "real analysis"],
+    "context": ["函数连续性", "收敛性", "实数完备性", "微分与积分", "积分上下限", "极限存在"],
+    "hints": ["微积分", "极限", "积分", "数学分析", "calculus"]
+  },
+  "M14": {
+    "keyword": "抽样、估计与检验",
+    "aliases": ["抽样分布", "极大似然估计", "最大似然估计", "最大后验估计", "参数估计", "假设检验", "置信区间", "充分统计量", "MLE", "maximum likelihood estimation", "hypothesis testing", "confidence interval"],
+    "context": ["样本方差", "统计量", "无偏估计", "随机抽样", "标准误", "sampling distribution"],
+    "hints": ["抽样", "数理统计", "统计推断", "贝叶斯估计", "statistics"]
+  },
+  "M15": {
+    "keyword": "矩阵分解与谱估计",
+    "aliases": ["奇异值分解", "SVD", "QR 分解", "LU 分解", "矩阵条件数", "谱半径", "乘幂法", "幂迭代", "singular value decomposition", "QR decomposition", "condition number", "power iteration"],
+    "context": ["最大奇异值", "谱估计", "正交分解", "特征对残差", "病态矩阵", "spectral radius"],
+    "hints": ["幂法", "条件数", "矩阵分解", "数值线性代数"]
+  },
+  "M16": {
+    "keyword": "求根与拟牛顿法",
+    "aliases": ["牛顿迭代", "牛顿法", "拟牛顿", "割线法", "不动点迭代", "Newton Raphson", "Broyden", "BFGS", "L-BFGS", "DFP", "quasi Newton", "secant method"],
+    "context": ["非线性方程", "割线条件", "方程求根", "逆 Hessian", "驻点条件", "root finding"],
+    "hints": ["求根", "Newton", "拟牛顿法", "非线性方程组"]
+  },
+  "M17": {
+    "keyword": "线搜索与约束优化",
+    "aliases": ["线搜索", "一维搜索", "黄金分割搜索", "约束优化", "线性规划", "二次规划", "有效集法", "Wolfe 条件", "line search", "constrained optimization", "linear programming", "Armijo"],
+    "context": ["可行域", "步长选择", "不等式约束", "可行解", "拉格朗日乘子", "Wolfe conditions"],
+    "hints": ["约束最优化", "凸优化", "KKT", "运筹学"]
+  },
+  "M18": {
+    "keyword": "插值、样条与最小二乘",
+    "aliases": ["最小二乘", "最小平方法", "多项式拟合", "曲线拟合", "多项式插值", "拉格朗日插值", "三次样条", "样条插值", "least squares", "polynomial interpolation", "cubic spline", "curve fitting"],
+    "context": ["残差平方和", "拟合误差", "插值节点", "法线方程", "正规方程", "线性回归"],
+    "hints": ["拟合", "插值", "样条", "interpolation", "spline"]
+  },
+  "M19": {
+    "keyword": "数值积分与微分方程",
+    "aliases": ["数值积分", "数值求积", "常微分方程", "龙格库塔", "辛普森公式", "辛普生公式", "Simpson rule", "Romberg", "Runge Kutta", "RK4", "ODE", "numerical integration"],
+    "context": ["复合梯形", "求积公式", "初值问题", "局部截断误差", "步长加密", "quadrature"],
+    "hints": ["微分方程", "求积", "Simpson", "欧拉法"]
+  },
+  "M20": {
+    "keyword": "逻辑、组合与图论",
+    "aliases": ["数理逻辑", "命题逻辑", "组合计数", "图论", "博弈树", "图着色", "拓扑排序", "有向无环图", "邻接矩阵", "graph theory", "game tree", "topological sort"],
+    "context": ["连通性", "加权图", "全序关系", "深度优先", "排列组合", "子图"],
+    "hints": ["离散数学", "组合数学", "DAG", "combinatorics"]
+  },
+  "M21": {
+    "keyword": "代数结构与数论",
+    "aliases": ["初等数论", "代数结构", "抽象代数", "群论", "同余方程", "模逆元", "最大公约数", "欧几里得算法", "辗转相除法", "number theory", "abstract algebra", "modular inverse"],
+    "context": ["剩余类", "模运算", "可逆元", "互素", "同余类", "GCD"],
+    "hints": ["数论", "近世代数", "环论", "群环域"]
+  },
+  "M22": {
+    "keyword": "密码学中的离散数学",
+    "aliases": ["密码学", "有限域", "伽罗瓦域", "椭圆曲线", "模矩阵", "快速模幂", "置换密码", "cryptography", "finite field", "Galois field", "elliptic curve", "modular exponentiation"],
+    "context": ["布尔运算", "置换群", "矩阵可逆性", "曲线点", "模幂运算", "置换表"],
+    "hints": ["古典密码", "密码理论", "离散对数"]
+  },
+  "M23": {
+    "keyword": "信号处理与滤波",
+    "aliases": ["信号处理", "中值滤波", "均值滤波", "低通滤波", "高通滤波", "数字滤波器", "滑动平均滤波", "signal processing", "median filter", "low pass filter", "high pass filter", "digital filter"],
+    "context": ["采样频率", "滑动窗口", "时域", "频域", "线性卷积", "异常值"],
+    "hints": ["滤波", "滤波器", "数字信号", "时序平滑", "filtering"]
+  },
+  "M24": {
+    "keyword": "特征表示与近邻检索",
+    "aliases": ["特征缩放", "近邻检索", "最近邻", "近邻搜索", "主成分分析", "PCA", "t-SNE", "UMAP", "TF-IDF", "KNN", "nearest neighbor", "principal component analysis"],
+    "context": ["特征表示", "高维空间", "稀疏向量", "特征提取", "降维", "feature embedding"],
+    "hints": ["数据降维", "向量检索", "特征工程", "UAMP", "近邻"]
+  }
+}

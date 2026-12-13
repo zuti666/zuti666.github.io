@@ -1,0 +1,23 @@
+{%- comment -%}
+  For explicit keywords only. A long word must share an unambiguous one-character
+  deletion signature. Never autocorrect short acronyms or run this on prose.
+{%- endcomment -%}
+{%- assign ak_approx = '' | split: ',' -%}
+{%- assign ak_pieces = ak_meta | replace: '、',',' | replace: '，',',' | replace: ';',',' | replace: '；',',' | split: ',' -%}
+{%- for piece in ak_pieces limit:40 -%}
+  {%- assign ak_token = piece | remove: ' ' | remove: '-' -%}
+  {%- if ak_review and ak_manual == false and ak_token == 'continuallearning' -%}{%- continue -%}{%- endif -%}
+  {%- assign ak_n = ak_token | size -%}
+  {%- if ak_n < 5 or ak_n > 24 -%}{%- continue -%}{%- endif -%}
+  {%- assign ak_guess = site.data.atlas_spelling[ak_token] -%}
+  {%- unless ak_guess -%}
+    {%- for pos in (1..ak_n) -%}
+      {%- assign ak_len = pos | minus: 1 -%}
+      {%- assign ak_tail = ak_token | slice: pos,ak_n -%}
+      {%- assign ak_cut = ak_token | slice: 0,ak_len | append: ak_tail -%}
+      {%- assign ak_guess = site.data.atlas_spelling[ak_cut] -%}
+      {%- if ak_guess -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endunless -%}
+  {%- if ak_guess -%}{%- assign ak_approx = ak_approx | concat: ak_guess -%}{%- endif -%}
+{%- endfor -%}

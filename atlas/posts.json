@@ -5,7 +5,7 @@ sitemap: false
 [
 {% for note in site.posts %}
   {% include atlas-topics.html note=note %}
-  {"title":{{ atlas_title | jsonify }},"url":{{ note.url | relative_url | jsonify }},"date":"{{ note.date | date: '%Y-%m-%d' }}","label":{{ atlas_label | jsonify }},"paper":{% if note.path contains 'Paper Reading' or note.tags contains 'paper' or note.tags contains '论文阅读' %}true{% else %}false{% endif %},"topics":{{ atlas_ids | jsonify }},"tags":{{ note.tags | jsonify }},"categories":{{ note.categories | jsonify }},"source":{{ linked.id | jsonify }},"chapters":{{ linked.chapters | jsonify }},"invalid":{{ invalid | jsonify }}}
+  {"title":{{ atlas_title | jsonify }},"url":{{ note.url | relative_url | jsonify }},"date":"{{ note.date | date: '%Y-%m-%d' }}","label":{{ atlas_label | jsonify }},"paper":{% if note.path contains 'Paper Reading' or note.tags contains 'paper' or note.tags contains '论文阅读' %}true{% else %}false{% endif %},"topics":{{ atlas_ids | jsonify }},"concepts":{{ atlas_terms | jsonify }},"matches":{{ atlas_matches | jsonify }},"evidence":{{ atlas_reasons | jsonify }},"keywords":{{ note.keywords | join: ", " | jsonify }},"tags":{{ note.tags | jsonify }},"categories":{{ note.categories | jsonify }},"source":{{ linked.id | jsonify }},"chapters":{{ linked.chapters | jsonify }},"invalid":{{ invalid | jsonify }}}
   {% unless forloop.last %},{% endunless %}
 {% endfor %}
 ]

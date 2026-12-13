@@ -1,0 +1,87 @@
+{
+  "C01": {
+    "keyword": "知识获取、保持与遗忘评估",
+    "aliases": [
+      "灾难性遗忘", "遗忘度量", "遗忘指标", "平均遗忘率", "知识保持率",
+      "后向迁移", "前向迁移", "获取与保持", "catastrophic forgetting",
+      "average forgetting", "forgetting measure", "backward transfer",
+      "forward transfer", "BWT", "FWT"
+    ],
+    "context": ["任务准确率矩阵", "旧任务性能", "新任务学习", "最终平均准确率", "knowledge retention", "task sequence"],
+    "hints": ["持续学习评估", "持续学习", "continual learning", "遗忘评估", "灾难遗忘", "遗忘", "forgetting"]
+  },
+  "C02": {
+    "keyword": "分类头、表征与新旧类竞争",
+    "aliases": [
+      "旧类竞争", "新旧类偏差", "类别竞争", "旧类受限准确率", "新类偏置",
+      "分类器偏移", "分类器偏置", "冻结旧分类器", "原型漂移", "类间干扰",
+      "classifier bias", "classifier drift", "prototype drift", "class competition", "bias towards new classes"
+    ],
+    "context": ["旧类样本", "新类别", "类原型", "余弦分类器", "old classes", "classification head"],
+    "hints": ["类增量学习", "class-incremental learning", "分类头", "表征探针", "CIL"]
+  },
+  "C03": {
+    "keyword": "LoRA 与连续低秩适配",
+    "aliases": [
+      "LoRA", "O-LoRA", "QLoRA", "AdaLoRA", "低秩适配",
+      "低秩微调", "低秩适应", "正交低秩", "增量适配器", "low-rank adaptation",
+      "low-rank fine-tuning", "low-rank adapter", "orthogonal adaptation"
+    ],
+    "context": ["正交子空间", "低秩因子", "适配器路由", "冻结主干", "orthogonal subspace", "adapter fusion"],
+    "hints": ["参数高效微调", "parameter-efficient fine-tuning", "PEFT", "增量适配"]
+  },
+  "C04": {
+    "keyword": "权重扰动、平坦性与梯度响应",
+    "aliases": [
+      "权重扰动", "平坦极小值", "平坦最小值", "损失平坦性", "锐度感知最小化",
+      "梯度范数感知最小化", "SAM-LoRA", "Flat-LoRA", "sharpness-aware minimization",
+      "gradient norm aware minimization", "flat minima", "flat minimum", "weight perturbation",
+      "flat loss landscape", "loss landscape sharpness"
+    ],
+    "context": ["扰动半径", "扰动方向", "梯度差分", "局部锐度", "perturbation radius", "gradient variation"],
+    "hints": ["SAM", "GAM", "ASAM", "平坦性", "梯度响应"]
+  },
+  "C05": {
+    "keyword": "EWC 与历史保护",
+    "aliases": [
+      "EWC", "FS-EWC", "弹性权重巩固", "弹性权重整合", "弹性权重固化",
+      "Fisher 正则化", "Fisher 加权惩罚", "elastic weight consolidation",
+      "Fisher regularization", "Fisher-weighted penalty"
+    ],
+    "context": ["参数重要性", "旧任务损失", "对角 Fisher", "二次惩罚项", "parameter importance", "old task loss", "Fisher 信息矩阵", "费舍尔信息", "Fisher 矩阵", "Fisher information"],
+    "hints": ["历史保护", "旧任务保护", "权重巩固", "weight consolidation"]
+  },
+  "C06": {
+    "keyword": "检索漂移与旧索引兼容",
+    "aliases": [
+      "QDC", "CL2R", "C2LR", "查询漂移补偿", "检索漂移", "旧索引兼容", "旧图库兼容", "旧库不重编", "旧索引不重建", "兼容旧索引",
+      "向后兼容检索", "向后兼容训练", "兼容表示学习", "query drift compensation",
+      "backward-compatible retrieval", "backward-compatible representation learning",
+      "compatible lifelong learning representations", "backward-compatible training", "cross-model retrieval"
+    ],
+    "context": ["旧文档向量", "旧模型特征", "查询编码器", "重新索引", "old gallery", "frozen document encoder"],
+    "hints": ["BCT", "检索兼容", "索引兼容", "查询漂移", "query drift"]
+  },
+  "C07": {
+    "keyword": "顺序蒸馏与无数据知识迁移",
+    "aliases": [
+      "顺序蒸馏", "序列蒸馏", "顺序知识蒸馏", "逐个模型聚合", "无数据蒸馏", "无数据知识蒸馏",
+      "无样本蒸馏", "零样本知识蒸馏", "DFKD", "sequential distillation",
+      "sequential knowledge distillation", "data-free distillation", "data-free knowledge distillation",
+      "zero-shot knowledge distillation", "continual knowledge distillation"
+    ],
+    "context": ["教师模型", "学生模型", "合成样本", "教师序列", "synthetic inputs", "teacher logits"],
+    "hints": ["知识蒸馏", "knowledge distillation", "顺序聚合", "多教师蒸馏"]
+  },
+  "C08": {
+    "keyword": "智能体记忆与参数巩固",
+    "aliases": [
+      "智能体记忆", "智能体长期记忆", "智能体的记忆", "情景记忆", "程序性记忆",
+      "记忆参数化", "记忆内化", "经验巩固", "agent memory", "agentic memory",
+      "memory for agents", "episodic memory", "procedural memory", "memory internalization",
+      "memory-augmented agent"
+    ],
+    "context": ["记忆写入", "记忆检索", "技能迁移", "经验复用", "memory retrieval", "skill transfer"],
+    "hints": ["外部记忆", "参数记忆", "长期记忆", "memory consolidation", "long-term memory"]
+  }
+}

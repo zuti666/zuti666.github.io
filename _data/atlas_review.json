@@ -1,0 +1,694 @@
+{
+  "_posts/ContinualLearning/2024-01-12-ContinualLearning 2 Methods.md": {
+    "label": "持续学习方法 · 回放、LwF 与 EWC",
+    "keep": [
+      "M05",
+      "C01",
+      "C02",
+      "C05"
+    ],
+    "skip": [
+      "C08"
+    ]
+  },
+  "_posts/ContinualLearning/2024-08-12-Paper Reading Note 1 Learning a Similarity Metric Discriminatively with Application to Face Verification 2005.md": {
+    "label": "人脸验证 · 孪生网络与对比损失",
+    "keep": [
+      "M03",
+      "M06",
+      "M11",
+      "M24"
+    ],
+    "skip": [
+      "M13"
+    ]
+  },
+  "_posts/ContinualLearning/2024-1-10-ContinualLearning 1 Introduction.md": {
+    "label": "持续学习入门 · 用房价回归看遗忘",
+    "keep": [
+      "M12",
+      "C01"
+    ]
+  },
+  "_posts/ContinualLearning/2024-1-14-Continual Learning 3 Future directions.md": {
+    "label": "持续学习方向 · 元学习、强化学习与自监督",
+    "keep": [
+      "M12",
+      "C01"
+    ]
+  },
+  "_posts/ContinualLearning/2024-9-20-Paper Reading Note 2 SDC-ADC-LDC.md": {
+    "label": "原型漂移补偿 · SDC、ADC 与 LDC",
+    "keep": [
+      "M11",
+      "C01",
+      "C02",
+      "M24"
+    ],
+    "skip": [
+      "M01",
+      "M05"
+    ]
+  },
+  "_posts/ContinualLearning/2024-9-25-Paper Reading 3  Continual Learning in Image Retrieva My summary.md": {
+    "label": "图像检索 · 图库排序与图像分类",
+    "keep": [
+      "M11",
+      "C02",
+      "M24"
+    ]
+  },
+  "_posts/ContinualLearning/2024-9-25-Paper Reading 4  Distributed continual learning.md": {
+    "label": "分布式持续学习 · 终端模型的顺序聚合",
+    "keep": [
+      "M12",
+      "C01",
+      "C07"
+    ]
+  },
+  "_posts/ContinualLearning/2024-9-25-Paper Reading Note 3  Continual Learning in Image Retrieva MMD(AI).md": {
+    "label": "细粒度图像检索 · MMD 分布对齐与蒸馏",
+    "keep": [
+      "M05",
+      "M11",
+      "C01",
+      "M24"
+    ]
+  },
+  "_posts/ContinualLearning/2024-9-26-Paper Reading Note 3  Continual Learning in Image Retrieva C2LR(AI).md": {
+    "label": "兼容表示学习 · CL2R 与固定单纯形原型",
+    "keep": [
+      "M03",
+      "M11",
+      "C01",
+      "C02",
+      "C06"
+    ],
+    "skip": [
+      "C08"
+    ]
+  },
+  "_posts/ContinualLearning/2024-9-27-Paper Reading Note 3  Continual Learning in Image Retrieva BCT(AI) .md": {
+    "label": "图像检索 · BCT 与旧图库兼容",
+    "keep": [
+      "M11",
+      "C01",
+      "C06",
+      "M24"
+    ],
+    "skip": [
+      "C05",
+      "M05"
+    ]
+  },
+  "_posts/ContinualLearning/2025-3-10-ContinualLearning 6 Rethink Optimer.md": {
+    "label": "多任务 LoRA · 子空间路由与权重扰动",
+    "keep": [
+      "M07",
+      "M08",
+      "C03",
+      "C04",
+      "C05",
+      "M14"
+    ],
+    "skip": [
+      "M04"
+    ]
+  },
+  "_posts/ContinualLearning/2025-5-13-ContinualLearning 6 Try to Analyse Noise.md": {
+    "label": "PAC-Bayes · 经验风险与边际似然",
+    "keep": [
+      "M05",
+      "M10",
+      "M14"
+    ],
+    "skip": [
+      "M08",
+      "C03",
+      "M02"
+    ],
+    "note": "旧模板包含 LoRA，正文主题为风险与噪声。"
+  },
+  "_posts/ContinualLearning/2025-5-14-ContinualLearning 6 Try to Analyse Noise2.md": {
+    "label": "权重扰动 · Dropout、SWA、SAM 与 RWP 的后验假设",
+    "keep": [
+      "M02",
+      "M05",
+      "M07",
+      "M10",
+      "C04"
+    ],
+    "skip": [
+      "M08",
+      "C03"
+    ],
+    "note": "旧模板包含 LoRA，正文主题为风险与噪声。"
+  },
+  "_posts/ContinualLearning/2025-5-15-ContinualLearning 8 From Begin Math.md": {
+    "label": "PAC-Bayes · 模型选择与模型平均",
+    "keep": [
+      "M01",
+      "M05",
+      "M10"
+    ],
+    "skip": [
+      "M08",
+      "C03"
+    ],
+    "note": "旧模板包含 LoRA，正文主题为风险与噪声。"
+  },
+  "_posts/ContinualLearning/2025-5-3-ContinualLearning 6 Rethink SAM-LoRA.md": {
+    "label": "SAM 与 LoRA · 扰动方向及因子更新",
+    "keep": [
+      "M07",
+      "M08",
+      "M09",
+      "C03",
+      "C04"
+    ],
+    "skip": [
+      "M03"
+    ]
+  },
+  "_posts/Exp_Note/2025-10-9-Finetune.md": {
+    "label": "SAM 与 SGD 下的全模型和分类头微调",
+    "keep": [
+      "C04",
+      "C02"
+    ]
+  },
+  "_posts/GAN/2021-11-15- Introduction to GAN.md": {
+    "label": "判别器评分与高分负样本",
+    "keep": [
+      "M11"
+    ]
+  },
+  "_posts/GAN/2021-11-16- Development of GAN.md": {
+    "label": "分布支撑集与 JS 散度",
+    "keep": [
+      "M01",
+      "M05"
+    ]
+  },
+  "_posts/GAN/2021-11-16- Mathmatical base abot KL .md": {
+    "label": "从极大似然估计到 KL 散度",
+    "keep": [
+      "M14",
+      "M05"
+    ],
+    "skip": [
+      "M10"
+    ]
+  },
+  "_posts/GAN/2022-01-11- GANLecture2 Conditional GAN.md": {
+    "label": "条件生成与判别概率",
+    "keep": [
+      "M01"
+    ]
+  },
+  "_posts/GAN/2022-01-12- GANLecture3 Unsupervised Contional Generation.md": {
+    "label": "跨域映射的复合与特征一致性",
+    "keep": [
+      "M04",
+      "M24"
+    ]
+  },
+  "_posts/GAN/2022-02-11- GANLecture4 BasicTheory.md": {
+    "label": "从极大似然到 GAN 的散度目标",
+    "keep": [
+      "M05"
+    ]
+  },
+  "_posts/GAN/2022-03-11- GANLecture5 General Framework.md": {
+    "label": "f 散度与生成模型的目标函数",
+    "keep": [
+      "M05"
+    ]
+  },
+  "_posts/GAN/2022-04-11-GANLecture6 Tips for Improving GAN.md": {
+    "label": "判别器的 Lipschitz 约束与谱归一化",
+    "keep": [
+      "M17",
+      "M03",
+      "M01"
+    ]
+  },
+  "_posts/GAN/2022-05-11-GANLecture7 Feature Extraction.md": {
+    "label": "对抗式特征学习与表征解耦",
+    "keep": [
+      "M24"
+    ]
+  },
+  "_posts/GAN/2022-06-11-GANLecture8 Intelligent Photo Editing.md": {
+    "label": "图像编辑中的特征变化方向",
+    "keep": [
+      "M24"
+    ]
+  },
+  "_posts/GAN/2022-07-11-GANLecture9 Squence Generation.md": {
+    "label": "离散序列采样与梯度传递",
+    "keep": [
+      "M04"
+    ]
+  },
+  "_posts/GAN/2022-08-11-GANLecture10 Evaluation & Concluding Remarks.md": {
+    "label": "生成分布的估计与似然评价",
+    "keep": [
+      "M14",
+      "M05"
+    ]
+  },
+  "_posts/GAN/2023-09-01- Generativa AI 01 Introduction.md": {
+    "label": "生成模型的分布与似然目标",
+    "keep": [
+      "M01",
+      "M05"
+    ]
+  },
+  "_posts/GAN/2023-10-01- Generativa AI 03 Diffsion Model.md": {
+    "label": "扩散模型的似然下界与去噪目标",
+    "keep": [
+      "M05"
+    ]
+  },
+  "_posts/GAN/2023-10-01- Math base about Information Theory and Entropy .md": {
+    "label": "从信息熵到交叉熵与分布差异",
+    "keep": [
+      "M05",
+      "M01"
+    ]
+  },
+  "_posts/GAN/2023-9-11- Geneerative AI 02 VAE.md": {
+    "label": "变分自编码器的条件分布与 KL 项",
+    "keep": [
+      "M05",
+      "M01"
+    ]
+  },
+  "_posts/GameTheory/2021-10-1- Mixed strategy solution in matrix game.md": {
+    "label": "混合策略的期望收益与线性规划",
+    "keep": [
+      "M17",
+      "M01"
+    ]
+  },
+  "_posts/GameTheory/2021-11-1- Extensive Form Games .md": {
+    "label": "扩展型博弈的树结构与信息集",
+    "keep": [
+      "M20"
+    ]
+  },
+  "_posts/GameTheory/2021-12-1- CFR Introduction.md": {
+    "label": "博弈树上的到达概率与反事实价值",
+    "keep": [
+      "M20",
+      "M01"
+    ]
+  },
+  "_posts/GameTheory/2022-1-1- CFR and Paper-Scissors-Rock.md": {
+    "label": "石头剪刀布的博弈树与策略概率",
+    "keep": [
+      "M20",
+      "M01"
+    ]
+  },
+  "_posts/LLM/2024-11-25-Note  LLM. learning.md": {
+    "label": "大模型课程 · 预训练与选择题似然评测",
+    "keep": [
+      "M05",
+      "C01"
+    ]
+  },
+  "_posts/LLM/2024-11-25-Paper Reading 5  continual learning  LLM 1.md": {
+    "label": "预训练表示 · 通用性、语法与语义遗忘指标",
+    "keep": [
+      "M12",
+      "C01",
+      "C02",
+      "C05"
+    ]
+  },
+  "_posts/LLM/2024-11-25-Paper Reading Note 6  continual learning  LLM 2.md": {
+    "label": "大模型持续学习 · 跨阶段与跨领域的知识迁移",
+    "keep": [
+      "M08",
+      "M12",
+      "C01",
+      "C03"
+    ]
+  },
+  "_posts/LLM/2024-11-27-Paper Reading Note 7 LLM  RAG.md": {
+    "label": "RAG 综述 · 检索相关性与回答质量",
+    "keep": [
+      "M11",
+      "C08",
+      "M24"
+    ]
+  },
+  "_posts/LLM/2024-11-29-Paper Reading Note 8 LLM-（Information Retrieval）IR.md": {
+    "label": "大模型与信息检索 · 查询改写、召回与重排",
+    "keep": [
+      "M11",
+      "M24"
+    ]
+  },
+  "_posts/LLM/2024-11-30-Paper Reading Note 9  First-stage Retrieval L2R .md": {
+    "label": "首阶段检索 · L2R 负样本选择与排序对齐",
+    "keep": [
+      "M03",
+      "M11",
+      "C06",
+      "M24"
+    ]
+  },
+  "_posts/LLM/2024-12-1-Paper Reading Note 10  Continual Learning of Long Topic Sequences in Neural Information Retrieval .md": {
+    "label": "神经排序 · 长主题序列与分布漂移",
+    "keep": [
+      "M11",
+      "M12",
+      "C01"
+    ]
+  },
+  "_posts/LLM/2024-12-1-Paper Reading Note 11 Studying Catastrophic Forgetting in Neural  Ranking Modelsl .md": {
+    "label": "神经排序 · 用 REM 与 ΔMAP 衡量跨域遗忘和适应",
+    "keep": [
+      "M11",
+      "M12",
+      "C01",
+      "C05",
+      "M14"
+    ],
+    "skip": [
+      "M05"
+    ]
+  },
+  "_posts/LLM/2024-12-2-Paper Reading Note 12 Transformer Memory as a Differentiable Search Index(DSI) .md": {
+    "label": "可微检索索引 · DSI 的文档标识编码",
+    "keep": [
+      "C08",
+      "M24"
+    ],
+    "skip": [
+      "M05"
+    ]
+  },
+  "_posts/LLM/2024-12-6-Coding - mteb-runing.md": {
+    "label": "MTEB 代码 · 分维度对比损失与旧模型一致性",
+    "keep": [
+      "M11",
+      "M24"
+    ]
+  },
+  "_posts/LLM/2024-12-6-Coding - mteb.md": {
+    "label": "MTEB 代码 · 分块检索与 Top-k 指标",
+    "keep": [
+      "M11",
+      "M24"
+    ]
+  },
+  "_posts/LLM/2025-1-2-Paper Reading Note 13  Retrieval-Augmented Generation for  AI-Generated Content .md": {
+    "label": "多模态 RAG · 文本、代码与图像生成",
+    "keep": [
+      "C08",
+      "M24"
+    ]
+  },
+  "_posts/LLM/2025-1-2-Paper Reading Note 14  RAG 方法介绍 .md": {
+    "label": "RAG 方法 · 文本、特征与输出概率的融合",
+    "keep": [
+      "M11",
+      "C08",
+      "M24"
+    ]
+  },
+  "_posts/LLM/2025-1-6-Paper Reading Note 15 LLM fintuning and forgetting Question.md": {
+    "label": "大模型微调 · 规模、分类器偏移与适配方法",
+    "keep": [
+      "M12",
+      "C01",
+      "C02",
+      "C03"
+    ]
+  },
+  "_posts/LLM/2025-1-6-Paper Reading Note 15 LLM fintuning and forgetting-Ppaer List.md": {
+    "label": "大模型微调与遗忘 · 论文阅读清单",
+    "keep": [
+      "C01"
+    ]
+  },
+  "_posts/LLM/2025-1-6-Paper Reading Note 16 LLM fintuning and forgetting-2 SEQ.md": {
+    "label": "SEQ* · 表征探针、冻结旧分类器与余弦分类",
+    "keep": [
+      "M11",
+      "M12",
+      "C01",
+      "C02"
+    ],
+    "skip": [
+      "M24"
+    ]
+  },
+  "_posts/LLM/2025-1-7-Paper Reading Note 17 LLM fintuning and forgetting-3 Experiment Explore.md": {
+    "label": "遗忘研究 · 模型规模与预训练数据量",
+    "keep": [
+      "M12",
+      "C01"
+    ]
+  },
+  "_posts/LLM/2025-1-8-Paper Reading Note 18  LLM fintuning and forgetting-4 Instruction Finetuning.md": {
+    "label": "指令微调 · 零样本学习与持续微调导读",
+    "keep": [
+      "C01"
+    ]
+  },
+  "_posts/LLM/2025-1-8-Paper Reading Note 18  LLM fintuning and forgetting-5 Orthogonal subspace.md": {
+    "label": "正交子空间 · 从 OGD 到 O-LoRA",
+    "keep": [
+      "M03",
+      "M08",
+      "C01",
+      "C03",
+      "M15"
+    ],
+    "skip": [
+      "M24",
+      "M07",
+      "C05"
+    ]
+  },
+  "_posts/LLM/2025-2-21-Paper Reading Note 19  LLM fintuning and forgetting-6 Flat Minima .md": {
+    "label": "平坦极小值 · SAM、SWA 与低秩适配",
+    "keep": [
+      "M06",
+      "M07",
+      "M08",
+      "M10",
+      "C03",
+      "C04",
+      "M23"
+    ],
+    "skip": [
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M15",
+      "M17",
+      "M24",
+      "C01"
+    ]
+  },
+  "_posts/OperatioResearch/2022-9-9- Introduction.md": {
+    "label": "图着色、路径规划与约束优化",
+    "keep": [
+      "M20",
+      "M17"
+    ]
+  },
+  "_posts/math/2022-10-01- 广义线性模型GLM.md": {
+    "label": "高斯线性模型与最小二乘拟合",
+    "keep": [
+      "M05",
+      "M14",
+      "M18"
+    ]
+  },
+  "_posts/math/2023-08-02- activation function.md": {
+    "label": "Sigmoid、Softmax 与交叉熵求导",
+    "keep": [
+      "M04",
+      "M05"
+    ]
+  },
+  "_posts/math/2023-10-11- 最小二乘法.md": {
+    "label": "最小二乘拟合、QR 分解与高斯似然",
+    "keep": [
+      "M03",
+      "M05",
+      "M14",
+      "M15",
+      "M18"
+    ]
+  },
+  "_posts/math/2023-10-13- 概率论.md": {
+    "label": "抽样统计量与分布函数的积分换元",
+    "keep": [
+      "M01",
+      "M02",
+      "M13",
+      "M14"
+    ]
+  },
+  "_posts/math/2023-10-15- 测度论.md": {
+    "label": "测度的可数可加性与级数极限",
+    "keep": [
+      "M01",
+      "M13"
+    ]
+  },
+  "_posts/math/2024-03-08- 集合论1基数 从集合到无穷.md": {
+    "keep": [
+      "M01"
+    ]
+  },
+  "_posts/math/2024-03-10- 集合论2序数 集合的排序.md": {
+    "label": "归纳法、全序关系与良序集",
+    "keep": [
+      "M01",
+      "M20"
+    ]
+  },
+  "_posts/math/2024-03-12- 集合论3公理化 罗素悖论到集合的严谨定义.md": {
+    "label": "罗素悖论与集合公理",
+    "keep": [
+      "M01",
+      "M20"
+    ]
+  },
+  "_posts/math/2024-03-16-  泛函分析1 简介.md": {
+    "keep": [
+      "M03"
+    ],
+    "skip": [
+      "M23",
+      "M01"
+    ]
+  },
+  "_posts/math/2024-11-10-  数据降维与可视化2 t-SNE.md": {
+    "label": "t-SNE 的邻居概率与 KL 散度",
+    "keep": [
+      "M05",
+      "M11",
+      "M24"
+    ]
+  },
+  "_posts/math/2024-11-11-  数据降维与可视化3 UMAP.md": {
+    "label": "UMAP 中的加权邻接图",
+    "keep": [
+      "M05",
+      "M11",
+      "M20",
+      "M24"
+    ]
+  },
+  "_posts/math/2024-11-9-  数据降维与可视化1 PCA.md": {
+    "keep": [
+      "M03",
+      "M11",
+      "M24"
+    ]
+  },
+  "_posts/math/2025-3-30- Finsher信息矩阵.md": {
+    "label": "极大似然估计与对数似然的二阶展开",
+    "keep": [
+      "M02",
+      "M05",
+      "M06",
+      "M07",
+      "C05",
+      "M14"
+    ]
+  },
+  "_posts/math/2025-5-27- Gibbs distribution.md": {
+    "keep": [
+      "M05",
+      "M10"
+    ],
+    "skip": [
+      "M03"
+    ]
+  },
+  "_posts/math/2025-9-12- 理解二阶曲率1 数据 模型与求导.md": {
+    "label": "从特征到分类头的分数计算",
+    "keep": [
+      "M04",
+      "C02",
+      "M14"
+    ],
+    "skip": [
+      "M01",
+      "M05",
+      "M11"
+    ]
+  },
+  "_posts/math/2025-9-12- 理解二阶曲率2 KL损失与CE损失md.md": {
+    "label": "交叉熵对分类层参数的链式求导",
+    "keep": [
+      "M04",
+      "M05"
+    ]
+  },
+  "_posts/math/2025-9-12- 理解二阶曲率3 权重 二阶泰勒展开.md": {
+    "keep": [
+      "M03",
+      "M06",
+      "M07",
+      "M09",
+      "M15"
+    ],
+    "skip": [
+      "M17"
+    ]
+  },
+  "_posts/math/2025-9-12- 理解二阶曲率4  二阶泰勒展开 logit空间-概率空间-损失函数.md": {
+    "keep": [
+      "M04",
+      "M05",
+      "M06",
+      "M07"
+    ],
+    "skip": [
+      "M01"
+    ],
+    "note": "标题的概率空间指分类概率向量。"
+  },
+  "_posts/math/2025-9-13- Finsher信息矩阵2.md": {
+    "label": "Fisher 的雅可比变换与微分积分交换",
+    "keep": [
+      "M02",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M13"
+    ],
+    "skip": [
+      "M01",
+      "M03",
+      "M14"
+    ]
+  },
+  "_posts/math/2025-9-13- 理解二阶曲率5 二阶泰勒展开 特征空间-logit空间-概率空间-损失函数.md": {
+    "keep": [
+      "M04",
+      "M06",
+      "M07",
+      "C02"
+    ],
+    "skip": [
+      "M01",
+      "M03"
+    ],
+    "note": "标题的概率空间指分类概率向量。"
+  }
+}

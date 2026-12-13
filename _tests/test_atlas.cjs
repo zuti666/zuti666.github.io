@@ -26,7 +26,7 @@ const demoIds = ['curvature', 'forgetting', 'lora', 'memory', 'cost'];
 
 // Exercise the actual hash router without a browser. Only the elements used by
 // the renderer are needed here. Visual layout and native MathML are out of scope.
-function makeAtlas() {
+function makeAtlas(searchFeed) {
   const stage = { querySelector: () => null };
   const fields = {
     '#stage': stage, '#stats': {}, '#list': {}, '#query': { value: '' }, '#repo': { value: '' },
@@ -42,6 +42,13 @@ function makeAtlas() {
   };
   const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
   vm.runInNewContext(script, context, { filename: 'atlas/index.html', timeout: 2000 });
+  if (searchFeed) {
+    context.feed = searchFeed;
+    return query => {
+      context.query = query;
+      return Array.from(vm.runInNewContext('posts=feed;state.q=query;filterPosts().map(p=>p.source)', context));
+    };
+  }
   return (key, query = '') => {
     context.location.hash = '#' + key;
     fields['#query'].value = query;
@@ -255,10 +262,33 @@ test('Jekyll output links each original post back to its topics and chapters', {
     assert.deepEqual(post.chapters, item.chapters, item.id);
     assert.ok(page(post.url).includes('持续学习与数学 · ' + item.id));
   }
-  for (const name of ['atlas_papers', 'atlas_legacy']) {
-    for (const [file, info] of Object.entries(json('_data/' + name + '.json'))) {
-      assert.ok(fs.existsSync(path.join(root, file)), file);
-      assert.ok(info.nodes.every(k => Object.hasOwn(labels, k)), file);
-    }
+  for (const [file, info] of Object.entries(json('_data/atlas_review.json'))) {
+    assert.ok(fs.existsSync(path.join(root, file)), file);
+    const skip = info.skip || [];
+    assert.ok(info.keep.every(k => Object.hasOwn(labels, k) && !skip.includes(k)), file);
+    assert.ok(skip.every(k => Object.hasOwn(labels, k)), file);
   }
+  for (const row of feed) {
+    for (const field of ['concepts', 'matches', 'evidence']) {
+      assert.equal(row[field].length, row.topics.length, row.url);
+      assert.ok(row[field].every(Boolean), row.url);
+    }
+    if (row.source) assert.ok(data.offline[row.source], row.source);
+  }
+  const bySource = key => feed.find(row => row.source === key).topics;
+  assert.ok(bySource('N55').includes('C05'));
+  assert.ok(!bySource('N58').some(k => ['C05', 'C07', 'M07'].includes(k)));
+  assert.ok(bySource('N25').includes('C06') && !bySource('N29').includes('C06'));
+  assert.ok(bySource('N39').includes('M23'));
+  assert.ok(!bySource('N02').includes('M07'));
+  assert.ok(!bySource('N13').includes('C03'));
+  assert.ok(!bySource('N25').includes('C01'));
+  const search = makeAtlas(feed);
+  assert.ok(search('费舍尔信息').includes('N55'));
+  assert.ok(search('Fihser').includes('N61'));
+  assert.ok(search('Fisher MLE EWC').includes('N55'));
+  assert.ok(!search('Fisher').includes('N02'));
+  assert.ok(search('旧库不重编').includes('N25'));
+  assert.ok(!search('LoRA').includes('N14'), 'An old SEO category must not override topic review');
+  assert.ok(search('LoRA').includes('N15'));
 });
